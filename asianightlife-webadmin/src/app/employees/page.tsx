@@ -1,10 +1,10 @@
 import { EmployeeTable } from "@/components/dashboard/tables/employee-table";
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout";
 import type { Employee } from "@/lib/types";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createAdminClient } from "@/lib/supabase/server";
 
 export default async function EmployeesPage() {
-    const supabase = await createClient();
+    const supabase = createAdminClient() || await createClient();
     const { data: employeesData, error, count } = await supabase
         .from('employee_profiles')
         .select('*', { count: 'exact' })
