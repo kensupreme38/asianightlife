@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Clock, MessageCircle, Send } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { BookingForm } from "@/components/venue/BookingForm";
+import { VenueQuickFacts } from "@/components/venue/VenueQuickFacts";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -125,6 +126,8 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
             </Button>
         </div>
       </header>
+
+      <VenueQuickFacts venue={venue} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Description */}

@@ -113,7 +113,16 @@
     "vipRooms": "Phòng VIP",
     "cardPayment": "Thanh toán bằng thẻ",
     "discover": "Khám phá {venueName} - {address}",
-    "lastUpdated": "Cập nhật lần cuối: {date}"
+    "lastUpdated": "Cập nhật lần cuối: {date}",
+    "quickFacts": {
+      "title": "Thông Tin Nhanh",
+      "category": "Loại hình",
+      "startingPrice": "Giá từ",
+      "hours": "Giờ mở cửa",
+      "address": "Địa chỉ",
+      "booking": "Đặt bàn",
+      "contactConcierge": "Liên hệ concierge để biết giá"
+    }
   },
   "dj": {
     "title": "Bình chọn DJ",

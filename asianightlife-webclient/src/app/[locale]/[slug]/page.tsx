@@ -5,6 +5,7 @@ import { getCountryById } from "@/lib/countries";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata } from "@/lib/seo";
 import { generateCitySEOContent } from "@/lib/seo-content";
+import { localizeCity } from "@/lib/seo-i18n";
 import type { Metadata } from "next";
 
 type Props = {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getCityBySlug(slug);
   if (!city) return { title: "Not Found" };
 
-  const seo = generateCitySEOContent(city);
+  const seo = generateCitySEOContent(city, locale);
   return generatePageMetadata({
     locale,
     path: `/${slug}`,
@@ -32,11 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CityLandingPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const city = getCityBySlug(slug);
   if (!city) notFound();
 
-  const seo = generateCitySEOContent(city);
+  const localizedCity = localizeCity(city, locale);
+  const seo = generateCitySEOContent(city, locale);
   const baseUrl = "https://asianightlife.sg";
   const pageUrl = `${baseUrl}/${slug}`;
 
@@ -53,11 +55,11 @@ export default async function CityLandingPage({ params }: Props) {
     },
   };
 
-  const faqLd = city.faqs.length
+  const faqLd = localizedCity.faqs.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: city.faqs.map((faq) => ({
+        mainEntity: localizedCity.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -89,7 +91,7 @@ export default async function CityLandingPage({ params }: Props) {
             {
               "@type": "ListItem" as const,
               position: 4,
-              name: city.heroTitle,
+              name: localizedCity.heroTitle,
               item: pageUrl,
             },
           ]
@@ -97,7 +99,7 @@ export default async function CityLandingPage({ params }: Props) {
             {
               "@type": "ListItem" as const,
               position: 3,
-              name: city.heroTitle,
+              name: localizedCity.heroTitle,
               item: pageUrl,
             },
           ]),
@@ -106,7 +108,7 @@ export default async function CityLandingPage({ params }: Props) {
 
   return (
     <>
-      <CityLandingClient city={city} />
+      <CityLandingClient city={localizedCity} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}

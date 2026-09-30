@@ -1,5 +1,6 @@
 import { TripsIndexClient } from "@/components/trips/TripsIndexClient";
 import { generatePageMetadata } from "@/lib/seo";
+import { getStaticPageSEO } from "@/lib/seo-i18n/static-pages";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -8,13 +9,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const seo = getStaticPageSEO("trips", locale);
   return generatePageMetadata({
     locale,
     path: "/trips",
-    title: "Flight + Nightlife Trip Packages | Asia Night Life",
-    description:
-      "Singapore to HCMC, Bangkok, Vietnam bachelor trips and KK weekend packages. Plan your nightlife getaway.",
-    keywords: "singapore to hcmc nightlife, bangkok trip, vietnam bachelor party",
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
   });
 }
 

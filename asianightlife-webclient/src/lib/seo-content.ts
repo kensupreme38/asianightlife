@@ -1,7 +1,12 @@
-/**
- * SEO Content Generator
- * Generates unique, SEO-optimized content for pages
- */
+import type { CityConfig } from "./cities";
+import type { CountryConfig } from "./countries";
+import type { CategoryConfig } from "./categories";
+import {
+  citySEOForLocale,
+  countrySEOForLocale,
+  categorySEOForLocale,
+  venueSEOForLocale,
+} from "./seo-i18n";
 
 export interface SEOContent {
   title: string;
@@ -10,46 +15,47 @@ export interface SEOContent {
   heading: string;
 }
 
-/**
- * Generate SEO content for venue pages
- */
+function toSEOContent(bundle: {
+  seoTitle: string;
+  seoDescription: string;
+  seoKeywords: string[];
+  heroTitle: string;
+}): SEOContent {
+  return {
+    title: bundle.seoTitle,
+    description: bundle.seoDescription,
+    keywords: bundle.seoKeywords,
+    heading: bundle.heroTitle,
+  };
+}
+
 export function generateVenueSEOContent(
   name: string,
   category: string,
   country: string,
   address: string,
   price?: string,
-  description?: string
+  description?: string,
+  locale = "en",
+  cityName?: string
 ): SEOContent {
-  const keywords = [
-    name.toLowerCase(),
-    category.toLowerCase(),
-    country.toLowerCase(),
-    'ktv',
-    'karaoke',
-    'nightlife',
-    'entertainment',
-    'booking',
-    'venue',
-    'asia night life',
-  ];
-
-  const title = `${name} – ${category} in ${country} | Asia Night Life`;
-  
-  const generatedDescription = description || 
-    `Book ${name} - ${category} in ${country}. Located at ${address}. ${price ? `Price range: ${price}.` : ''} Discover pricing, hours, amenities, and book your entertainment venue now at Asia Night Life.`;
-
+  const city = cityName || country;
+  const seo = venueSEOForLocale(locale, {
+    name,
+    category,
+    cityName: city,
+    country,
+    price,
+    description,
+  });
   return {
-    title,
-    description: generatedDescription,
-    keywords,
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords.split(", "),
     heading: `${name} - ${category}`,
   };
 }
 
-/**
- * Generate SEO content for DJ pages
- */
 export function generateDJSEOContent(
   name: string,
   country?: string,
@@ -58,21 +64,22 @@ export function generateDJSEOContent(
 ): SEOContent {
   const keywords = [
     name.toLowerCase(),
-    'dj',
-    'disc jockey',
-    'music',
-    'nightlife',
-    'voting',
-    'asia night life',
+    "dj",
+    "disc jockey",
+    "music",
+    "nightlife",
+    "voting",
+    "asia night life",
   ];
 
   if (country) keywords.push(country.toLowerCase());
-  if (genres) keywords.push(...genres.map(g => g.toLowerCase()));
+  if (genres) keywords.push(...genres.map((g) => g.toLowerCase()));
 
-  const title = `${name} - DJ Profile${country ? ` in ${country}` : ''} | Asia Night Life`;
-  
-  const generatedDescription = bio || 
-    `Discover ${name}'s DJ profile${country ? ` from ${country}` : ''}${genres && genres.length > 0 ? ` specializing in ${genres.join(', ')}` : ''}. View profile, vote, and see rankings on Asia Night Life's DJ voting platform.`;
+  const title = `${name} - DJ Profile${country ? ` in ${country}` : ""} | Asia Night Life`;
+
+  const generatedDescription =
+    bio ||
+    `Discover ${name}'s DJ profile${country ? ` from ${country}` : ""}${genres && genres.length > 0 ? ` specializing in ${genres.join(", ")}` : ""}. View profile, vote, and see rankings on Asia Night Life's DJ voting platform.`;
 
   return {
     title,
@@ -82,58 +89,41 @@ export function generateDJSEOContent(
   };
 }
 
-import type { CityConfig } from "./cities";
-import type { CountryConfig } from "./countries";
-
-/**
- * Generate SEO content for city landing pages
- */
-export function generateCitySEOContent(city: CityConfig): SEOContent {
-  return {
-    title: city.seoTitle,
-    description: city.seoDescription,
-    keywords: city.seoKeywords,
-    heading: city.heroTitle,
-  };
+export function generateCitySEOContent(city: CityConfig, locale = "en"): SEOContent {
+  return toSEOContent(citySEOForLocale(city, locale));
 }
 
-/**
- * Generate SEO content for country landing pages
- */
-export function generateCountrySEOContent(country: CountryConfig): SEOContent {
-  return {
-    title: country.seoTitle,
-    description: country.seoDescription,
-    keywords: country.seoKeywords,
-    heading: country.heroTitle,
-  };
+export function generateCountrySEOContent(country: CountryConfig, locale = "en"): SEOContent {
+  return toSEOContent(countrySEOForLocale(country, locale));
 }
 
-/**
- * Generate SEO content for category pages
- */
 export function generateCategorySEOContent(
-  category: string,
+  category: CategoryConfig | string,
+  locale = "en",
   country?: string
 ): SEOContent {
-  const keywords = [
-    category.toLowerCase(),
-    'ktv',
-    'karaoke',
-    'nightlife',
-    'entertainment',
-    country?.toLowerCase() || '',
-    'asia night life',
-  ].filter(Boolean);
+  if (typeof category === "string") {
+    const keywords = [
+      category.toLowerCase(),
+      "ktv",
+      "karaoke",
+      "nightlife",
+      "entertainment",
+      country?.toLowerCase() || "",
+      "asia night life",
+    ].filter(Boolean);
 
-  const location = country ? ` in ${country}` : '';
-  const title = `${category} Venues${location} | Asia Night Life`;
-  const description = `Discover the best ${category.toLowerCase()} venues${location}. Browse listings, compare prices, and book your entertainment venue at Asia Night Life.`;
+    const location = country ? ` in ${country}` : "";
+    const title = `${category} Venues${location} | Asia Night Life`;
+    const description = `Discover the best ${category.toLowerCase()} venues${location}. Browse listings, compare prices, and book your entertainment venue at Asia Night Life.`;
 
-  return {
-    title,
-    description,
-    keywords,
-    heading: `${category} Venues${location}`,
-  };
+    return {
+      title,
+      description,
+      keywords,
+      heading: `${category} Venues${location}`,
+    };
+  }
+
+  return toSEOContent(categorySEOForLocale(category, locale));
 }

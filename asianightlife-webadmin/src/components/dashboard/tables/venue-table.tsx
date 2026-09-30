@@ -14,6 +14,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { MarkdownDescriptionField } from "@/components/dashboard/markdown-description-field";
+import { ImageUrlField } from "@/components/dashboard/image-url-field";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
@@ -22,6 +23,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { useToast } from "@/hooks/use-toast";
 import { getSchema } from "@/lib/schemas";
+import { generateSlug } from "@/lib/slug-utils";
+import { sanitizeVenueMediaSlug, VENUES_MEDIA_ROOT } from "@/lib/media-paths";
 import { ADMIN_CATEGORIES, ADMIN_COUNTRIES, getCitiesForCountry } from "@/lib/venue-filters";
 import type { Venue, FormFieldConfig, ColumnConfig } from "@/lib/types";
 
@@ -72,6 +75,7 @@ const venueFormFields: FormFieldConfig<Venue>[] = [
 ] as any;
 
 const venueColumns: ColumnConfig<Venue>[] = [
+  { accessor: "main_image_url", header: "Image" },
   { accessor: "name", header: "Venue" },
   { accessor: "country", header: "Country" },
   { accessor: "city", header: "City" },
@@ -80,6 +84,32 @@ const venueColumns: ColumnConfig<Venue>[] = [
   { accessor: "status", header: "Status" },
   { accessor: "created_at", header: "Created" },
 ];
+
+function venueThumbSrc(item: Venue): string | undefined {
+  const main = item.main_image_url?.trim();
+  if (main) return main;
+  const first = item.images?.find((url) => typeof url === "string" && url.trim());
+  return first?.trim();
+}
+
+function VenueThumb({ src, alt }: { src?: string | null; alt?: string | null }) {
+  if (!src?.trim()) {
+    return (
+      <div className="flex h-12 w-16 items-center justify-center rounded-md border bg-muted text-[10px] text-muted-foreground">
+        No image
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt || "Venue image"}
+      className="h-12 w-16 rounded-md border object-cover bg-muted"
+      loading="lazy"
+    />
+  );
+}
 
 export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
   const { toast } = useToast();
@@ -103,6 +133,14 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
   });
 
   const watchedCountry = form.watch("country");
+  const watchedSlug = form.watch("slug");
+  const watchedName = form.watch("name");
+
+  const venueMediaFolderPath = React.useMemo(() => {
+    const raw = (watchedSlug || generateSlug(watchedName || "")).trim();
+    const slug = sanitizeVenueMediaSlug(raw);
+    return slug ? `${VENUES_MEDIA_ROOT}/${slug}` : "";
+  }, [watchedSlug, watchedName]);
 
   const mapApiResponseToVenue = (apiData: any): Venue => ({
     id: String(apiData.id || ""),
@@ -391,6 +429,24 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
                                     />
                                   );
                                 })()
+                              ) : field.name === "main_image_url" ? (
+                                <div className="space-y-1">
+                                  <ImageUrlField
+                                    value={formField.value || ""}
+                                    onChange={formField.onChange}
+                                    folder={venueMediaFolderPath || VENUES_MEDIA_ROOT}
+                                    browseFolder={venueMediaFolderPath || undefined}
+                                  />
+                                  {venueMediaFolderPath ? (
+                                    <p className="text-xs text-muted-foreground">
+                                      Thư mục media: <code>{venueMediaFolderPath}</code>
+                                    </p>
+                                  ) : (
+                                    <p className="text-xs text-muted-foreground">
+                                      Nhập tên/slug venue để liên kết thư mục media
+                                    </p>
+                                  )}
+                                </div>
                               ) : field.name === "description" ? (
                                 <MarkdownDescriptionField
                                   ref={formField.ref}
@@ -443,7 +499,10 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
             ) : data.length ? (
               data.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="font-medium">{item.name}</TableCell>
+                  <TableCell>
+                    <VenueThumb src={venueThumbSrc(item)} alt={item.name} />
+                  </TableCell>
+                  <TableCell className="font-medium max-w-[240px] truncate">{item.name}</TableCell>
                   <TableCell>{item.country || "-"}</TableCell>
                   <TableCell>{item.city || "-"}</TableCell>
                   <TableCell>{item.category || "-"}</TableCell>

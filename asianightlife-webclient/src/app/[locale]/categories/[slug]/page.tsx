@@ -4,6 +4,7 @@ import { CATEGORY_SLUGS, getCategoryBySlug } from "@/lib/categories";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata } from "@/lib/seo";
 import { generateCategorySEOContent } from "@/lib/seo-content";
+import { localizeCategory } from "@/lib/seo-i18n";
 import type { Metadata } from "next";
 
 type Props = {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = getCategoryBySlug(slug);
   if (!category) return { title: "Not Found" };
 
-  const seo = generateCategorySEOContent(category.id);
+  const seo = generateCategorySEOContent(category, locale);
   return generatePageMetadata({
     locale,
     path: `/categories/${slug}`,
@@ -31,11 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CategoryLandingPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const seo = generateCategorySEOContent(category.id);
+  const localizedCategory = localizeCategory(category, locale);
+  const seo = generateCategorySEOContent(category, locale);
   const baseUrl = "https://asianightlife.sg";
   const pageUrl = `${baseUrl}/categories/${slug}`;
 
@@ -47,11 +49,11 @@ export default async function CategoryLandingPage({ params }: Props) {
     url: pageUrl,
   };
 
-  const faqLd = category.faqs.length
+  const faqLd = localizedCategory.faqs.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: category.faqs.map((faq) => ({
+        mainEntity: localizedCategory.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -65,13 +67,13 @@ export default async function CategoryLandingPage({ params }: Props) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
       { "@type": "ListItem", position: 2, name: "Entertainment", item: `${baseUrl}/#country-selector` },
-      { "@type": "ListItem", position: 3, name: category.heroTitle, item: pageUrl },
+      { "@type": "ListItem", position: 3, name: localizedCategory.heroTitle, item: pageUrl },
     ],
   };
 
   return (
     <>
-      <CategoryLandingClient category={category} />
+      <CategoryLandingClient category={localizedCategory} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}

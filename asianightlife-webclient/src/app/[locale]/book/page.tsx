@@ -1,5 +1,6 @@
 import { BookingFunnelClient } from "@/components/book/BookingFunnelClient";
 import { generatePageMetadata } from "@/lib/seo";
+import { getStaticPageSEO } from "@/lib/seo-i18n/static-pages";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -8,13 +9,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const seo = getStaticPageSEO("book", locale);
   return generatePageMetadata({
     locale,
     path: "/book",
-    title: "Book Nightlife — Choose City, Venue & Confirm | Asia Night Life",
-    description:
-      "4-step booking funnel: choose your city, pick a venue, set date and group size, then confirm via WhatsApp concierge.",
-    keywords: "book ktv, nightlife booking, whatsapp booking, asia night life",
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
   });
 }
 

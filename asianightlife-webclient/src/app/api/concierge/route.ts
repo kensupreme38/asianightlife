@@ -10,6 +10,7 @@ import { answerConciergeQuestion } from "@/ai/flows/concierge-chat";
 import { normalizeConciergeMarkdown } from "@/lib/concierge-markdown";
 import { CITIES } from "@/lib/cities";
 import { fetchActiveVenues, type VenueRow } from "@/lib/venues-db";
+import { fetchConciergeSettings } from "@/lib/site-settings";
 
 const CITY_LIST = CITIES.map((c) => `${c.name} (${c.country})`).join(", ");
 
@@ -17,6 +18,20 @@ type VenueFields = Pick<
   VenueRow,
   "id" | "name" | "country" | "category" | "price" | "address" | "slug" | "hours"
 >;
+
+function applyCustomRules(
+  question: string,
+  rules: Array<{ keywords: string[]; response: string }>
+): string | null {
+  const q = question.toLowerCase();
+  for (const rule of rules) {
+    if (!rule.keywords?.length || !rule.response) continue;
+    if (rule.keywords.some((kw) => q.includes(kw.toLowerCase()))) {
+      return rule.response;
+    }
+  }
+  return null;
+}
 
 function ruleBasedAnswer(question: string, venues: VenueFields[]): string {
   const q = question.toLowerCase();
@@ -118,14 +133,22 @@ export async function POST(request: Request) {
     );
 
     const venueContext = buildVenueContextForQuestion(trimmed, venues);
+    const settings = await fetchConciergeSettings();
 
-    if (hasGeminiApiKey()) {
+    const customRuleAnswer = settings?.custom_rules?.length
+      ? applyCustomRules(trimmed, settings.custom_rules)
+      : null;
+
+    const useGemini = hasGeminiApiKey() && settings?.gemini_enabled !== false;
+
+    if (useGemini) {
       try {
         const { answer } = await answerConciergeQuestion({
           question: trimmed,
           locale: typeof locale === "string" ? locale : undefined,
           citiesContext: buildCitiesContext(),
           venueContext,
+          promptOverride: settings?.gemini_prompt || undefined,
         });
         return NextResponse.json({
           answer: normalizeConciergeMarkdown(answer),
@@ -138,8 +161,15 @@ export async function POST(request: Request) {
       }
     } else if (process.env.NODE_ENV === "development") {
       console.warn(
-        "[POST /api/concierge] GEMINI_API_KEY not set — using rule-based fallback."
+        "[POST /api/concierge] Gemini disabled or GEMINI_API_KEY not set — using fallback."
       );
+    }
+
+    if (customRuleAnswer) {
+      return NextResponse.json({
+        answer: normalizeConciergeMarkdown(customRuleAnswer),
+        source: "custom_rule",
+      });
     }
 
     return NextResponse.json({

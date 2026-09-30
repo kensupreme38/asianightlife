@@ -6,9 +6,15 @@ import {
   Briefcase,
   Music,
   Building2,
+  FileText,
   LogOut,
   LayoutDashboard,
   UserCog,
+  Star,
+  Calendar,
+  ThumbsUp,
+  Bot,
+  ImageIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -62,6 +68,36 @@ const menuItems = [
     title: "KTV Venues",
     url: "/venues",
     icon: Building2,
+  },
+  {
+    title: "Blog",
+    url: "/blog",
+    icon: FileText,
+  },
+  {
+    title: "Reviews",
+    url: "/reviews",
+    icon: Star,
+  },
+  {
+    title: "Bookings",
+    url: "/bookings",
+    icon: Calendar,
+  },
+  {
+    title: "DJ Votes",
+    url: "/votes",
+    icon: ThumbsUp,
+  },
+  {
+    title: "Concierge",
+    url: "/concierge",
+    icon: Bot,
+  },
+  {
+    title: "Media",
+    url: "/media",
+    icon: ImageIcon,
   },
 ]
 

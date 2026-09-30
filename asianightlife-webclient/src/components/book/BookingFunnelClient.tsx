@@ -67,6 +67,31 @@ export function BookingFunnelClient() {
     return lines.join("\n");
   };
 
+  const saveBooking = async () => {
+    try {
+      await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          city_name: city?.name,
+          city_slug: selectedCitySlug,
+          venue_id: selectedVenueId || null,
+          venue_name: selectedVenue?.name,
+          booking_date: selectedDate ? format(selectedDate, "yyyy-MM-dd") : null,
+          booking_time: selectedTime,
+          pax: parseInt(pax),
+          whatsapp_sent: true,
+        }),
+      });
+    } catch {
+      // Non-blocking — WhatsApp is primary channel
+    }
+  };
+
+  const handleWhatsAppClick = () => {
+    saveBooking();
+  };
+
   const canProceed = () => {
     if (step === 1) return !!selectedCitySlug;
     if (step === 2) return !!selectedVenueId;
@@ -254,6 +279,7 @@ export function BookingFunnelClient() {
                 href={whatsappMessageUrl(buildWhatsAppMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsAppClick}
               >
                 <MessageCircle className="h-5 w-5 mr-2" />
                 {t("book.confirmWhatsApp")}

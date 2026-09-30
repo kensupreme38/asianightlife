@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { resolveVenueBySlug } from "@/lib/venue-server";
 import { getVenueUrl } from "@/lib/venue-url";
 import { privatePageRobots, generateHreflangAlternates } from "@/lib/seo";
+import { venueSEOForLocale } from "@/lib/seo-i18n";
 
 type VenueDetailPageProps = {
   params: Promise<{ slug: string; locale: string }>;
@@ -39,13 +40,19 @@ export async function generateMetadata({ params }: VenueDetailPageProps): Promis
     address: v.address ?? "",
   });
 
-  const title = `${v.name} – ${v.category} | Asia Night Life`;
-  const description = `Book ${v.name} - ${v.category} in ${v.country}. Reserve via WhatsApp.`;
+  const seo = venueSEOForLocale(locale, {
+    name: v.name,
+    category: v.category,
+    cityName: v.country,
+    country: v.country,
+    price: v.price,
+    description: v.description,
+  });
 
   return {
-    title,
-    description,
+    title: seo.title,
+    description: seo.description,
     alternates: generateHreflangAlternates(canonicalPath),
-    openGraph: { title, description, url: canonicalPath, type: "website" },
+    openGraph: { title: seo.title, description: seo.description, url: canonicalPath, type: "website" },
   };
 }

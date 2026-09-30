@@ -35,10 +35,16 @@ const countryExtras: Record<
   >
 > = {
   Singapore: {
-    seoTitle: "Singapore Nightlife – KTVs, Clubs & VIP Lounges | Asia Night Life",
+    seoTitle: "Singapore Nightlife 2026 – KTVs, Clarke Quay Clubs & VIP Lounges | Asia Night Life",
     seoDescription:
-      "Explore verified KTVs, nightclubs, live houses and VIP lounges across Singapore. Compare venues, check pricing and book via WhatsApp concierge 24/7.",
-    seoKeywords: ["singapore nightlife", "singapore ktv", "singapore clubs", "book ktv singapore"],
+      "Explore verified KTVs, nightclubs, live houses and VIP lounges across Singapore. Clarke Quay, Orchard, Marina Bay. Book via WhatsApp concierge 24/7.",
+    seoKeywords: [
+      "singapore nightlife",
+      "singapore ktv",
+      "singapore clubs",
+      "book ktv singapore",
+      "clarke quay nightlife",
+    ],
     heroTitle: "Singapore Nightlife",
     heroSubtitle: "KTVs • Clubs • Live Houses • VIP Lounges",
     intro:
@@ -57,10 +63,16 @@ const countryExtras: Record<
     ],
   },
   Vietnam: {
-    seoTitle: "Vietnam Nightlife – HCMC, Hanoi KTVs & Clubs | Asia Night Life",
+    seoTitle: "Vietnam Nightlife 2026 – Saigon, Hanoi KTVs & Clubs | Asia Night Life",
     seoDescription:
-      "Discover nightlife across Vietnam — Ho Chi Minh City, Hanoi and more. Book KTVs, live houses and VIP lounges with verified listings.",
-    seoKeywords: ["vietnam nightlife", "saigon ktv", "hanoi nightlife", "vietnam clubs"],
+      "Discover nightlife across Vietnam — Ho Chi Minh City District 1, Hanoi Old Quarter and more. Book verified KTVs, live houses and VIP lounges.",
+    seoKeywords: [
+      "vietnam nightlife",
+      "saigon ktv",
+      "hanoi nightlife",
+      "vietnam clubs",
+      "ho chi minh nightlife",
+    ],
     heroTitle: "Vietnam Nightlife",
     heroSubtitle: "Saigon • Hanoi • Coastal Cities • KTV",
     intro:

@@ -4,6 +4,7 @@ import { COUNTRY_SLUGS, getCountryBySlug } from "@/lib/countries";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata } from "@/lib/seo";
 import { generateCountrySEOContent } from "@/lib/seo-content";
+import { localizeCountry } from "@/lib/seo-i18n";
 import type { Metadata } from "next";
 
 type Props = {
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = getCountryBySlug(slug);
   if (!country) return { title: "Not Found" };
 
-  const seo = generateCountrySEOContent(country);
+  const seo = generateCountrySEOContent(country, locale);
   return generatePageMetadata({
     locale,
     path: `/countries/${slug}`,
@@ -31,11 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CountryLandingPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
   const country = getCountryBySlug(slug);
   if (!country) notFound();
 
-  const seo = generateCountrySEOContent(country);
+  const localizedCountry = localizeCountry(country, locale);
+  const seo = generateCountrySEOContent(country, locale);
   const baseUrl = "https://asianightlife.sg";
   const pageUrl = `${baseUrl}/countries/${slug}`;
 
@@ -51,11 +53,11 @@ export default async function CountryLandingPage({ params }: Props) {
     },
   };
 
-  const faqLd = country.faqs.length
+  const faqLd = localizedCountry.faqs.length
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: country.faqs.map((faq) => ({
+        mainEntity: localizedCountry.faqs.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -69,13 +71,13 @@ export default async function CountryLandingPage({ params }: Props) {
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
       { "@type": "ListItem", position: 2, name: "Countries", item: `${baseUrl}/#country-selector` },
-      { "@type": "ListItem", position: 3, name: country.name, item: pageUrl },
+      { "@type": "ListItem", position: 3, name: localizedCountry.heroTitle, item: pageUrl },
     ],
   };
 
   return (
     <>
-      <CountryLandingClient country={country} />
+      <CountryLandingClient country={localizedCountry} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}

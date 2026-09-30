@@ -51,6 +51,23 @@ export const djSchema = z.object({
   performanceCount: z.number().optional(),
 });
 
+export const blogPostSchema = z.object({
+  id: z.string().optional(),
+  slug: z.string().optional(),
+  title: z.string().min(2, { message: "Title must be at least 2 characters." }),
+  description: z.string().optional().or(z.literal("")),
+  keywords: z.string().optional().or(z.literal("")),
+  category: z.enum(["tips", "trends", "itinerary", "culture"]),
+  read_time: z.string().optional().or(z.literal("")),
+  published_at: z.string().optional().or(z.literal("")),
+  cover_image: z.string().url({ message: "Please enter a valid image URL." }).optional().or(z.literal("")),
+  cover_image_alt: z.string().optional().or(z.literal("")),
+  author: z.string().optional().or(z.literal("")),
+  content: z.string().optional().or(z.literal("")),
+  related_city_slug: z.string().optional().or(z.literal("")),
+  status: z.enum(["draft", "published"]).optional(),
+});
+
 export const venueSchema = z.object({
   id: z.string().optional(),
   name: z.string().min(2, { message: "Venue name must be at least 2 characters." }),
@@ -108,6 +125,35 @@ export const loginSchema = z.object({
   password: z.string().min(1, { message: "Password is required." }),
 });
 
+export const venueReviewSchema = z.object({
+  id: z.string().optional(),
+  venue_id: z.string().optional().or(z.literal("")),
+  venue_slug: z.string().optional().or(z.literal("")),
+  author: z.string().min(1, { message: "Author is required." }),
+  rating: z.coerce.number().min(1).max(5),
+  review_text: z.string().min(1, { message: "Review text is required." }),
+  source: z.enum(["verified", "telegram", "user", "whatsapp"]).optional(),
+  status: z.enum(["published", "pending", "hidden"]).optional(),
+  review_date: z.string().optional().or(z.literal("")),
+});
+
+export const bookingSchema = z.object({
+  id: z.string().optional(),
+  full_name: z.string().optional().or(z.literal("")),
+  phone: z.string().optional().or(z.literal("")),
+  city_name: z.string().optional().or(z.literal("")),
+  city_slug: z.string().optional().or(z.literal("")),
+  venue_id: z.string().optional().or(z.literal("")),
+  venue_name: z.string().optional().or(z.literal("")),
+  booking_date: z.string().optional().or(z.literal("")),
+  booking_time: z.string().optional().or(z.literal("")),
+  pax: z.coerce.number().optional(),
+  referral_code: z.string().optional().or(z.literal("")),
+  status: z.enum(["pending", "confirmed", "cancelled", "completed"]).optional(),
+  whatsapp_sent: z.boolean().optional(),
+  notes: z.string().optional().or(z.literal("")),
+});
+
 export function getSchema(entityName: string) {
   switch (entityName) {
     case 'User':
@@ -118,8 +164,14 @@ export function getSchema(entityName: string) {
       return djSchema;
     case 'Venue':
       return venueSchema;
+    case 'BlogPost':
+      return blogPostSchema;
     case 'AdminUser':
       return adminUserSchema;
+    case 'VenueReview':
+      return venueReviewSchema;
+    case 'Booking':
+      return bookingSchema;
     default:
       throw new Error(`Unknown entity: ${entityName}`);
   }

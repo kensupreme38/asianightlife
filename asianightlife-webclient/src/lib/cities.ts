@@ -59,10 +59,17 @@ export const CITIES: CityConfig[] = [
     countryCode: "sg",
     flag: "🇸🇬",
     filterKey: "singapore",
-    seoTitle: "Singapore Nightlife – Best KTVs, Clubs & VIP Lounges | Asia Night Life",
+    seoTitle: "Singapore Nightlife 2026 – Top KTVs, Clarke Quay Clubs & Bars | Asia Night Life",
     seoDescription:
-      "Book verified KTVs, clubs, live houses and VIP lounges in Singapore. Compare prices, read reviews, and reserve via WhatsApp concierge 24/7.",
-    seoKeywords: ["singapore ktv booking", "singapore nightlife", "singapore clubs", "ktv singapore", "vip room singapore"],
+      "Book verified KTVs, nightclubs, live houses and VIP lounges in Singapore. Clarke Quay, Orchard, Boat Quay. Compare prices and reserve via WhatsApp concierge 24/7.",
+    seoKeywords: [
+      "singapore nightlife",
+      "singapore ktv booking",
+      "clarke quay clubs",
+      "best bars singapore",
+      "orchard ktv",
+      "book club singapore",
+    ],
     heroTitle: "Singapore Nightlife",
     heroSubtitle: "KTVs • Clubs • Live Houses • VIP Lounges",
     intro:
@@ -81,10 +88,17 @@ export const CITIES: CityConfig[] = [
     countryCode: "vn",
     flag: "🇻🇳",
     filterKey: "ho chi minh city",
-    seoTitle: "Ho Chi Minh City Nightlife – District 1 KTVs & Clubs | Asia Night Life",
+    seoTitle: "Ho Chi Minh City Nightlife 2026 – District 1 KTVs & Saigon Clubs | Asia Night Life",
     seoDescription:
-      "Discover HCMC nightlife in District 1, District 3 and beyond. Book KTVs, live houses and VIP lounges with verified listings and WhatsApp concierge.",
-    seoKeywords: ["hcmc nightlife", "saigon ktv", "district 1 nightlife", "ho chi minh clubs", "vietnam nightlife"],
+      "Discover HCMC nightlife in District 1, District 3 and beyond. Book verified KTVs, live houses and VIP lounges with transparent pricing and WhatsApp concierge.",
+    seoKeywords: [
+      "hcmc nightlife",
+      "saigon ktv",
+      "district 1 nightlife",
+      "ho chi minh clubs",
+      "vietnam nightlife",
+      "karaoke saigon",
+    ],
     heroTitle: "Ho Chi Minh City Nightlife",
     heroSubtitle: "Saigon • District 1 • Live Houses • KTV",
     intro:
@@ -207,10 +221,10 @@ export const CITIES: CityConfig[] = [
     countryCode: "vn",
     flag: "🇻🇳",
     filterKey: "hanoi",
-    seoTitle: "Hanoi Nightlife – Old Quarter Bars & KTV Guide | Asia Night Life",
+    seoTitle: "Hanoi Nightlife 2026 – Old Quarter Bars & KTV Guide | Asia Night Life",
     seoDescription:
-      "Explore Hanoi nightlife from the Old Quarter to Tay Ho. Book KTVs, live houses and lounges with verified listings.",
-    seoKeywords: ["hanoi nightlife", "hanoi ktv", "old quarter bars", "vietnam nightlife hanoi"],
+      "Explore Hanoi nightlife from the Old Quarter to Tay Ho. Book verified KTVs, live houses and lounges with WhatsApp booking in English and Vietnamese.",
+    seoKeywords: ["hanoi nightlife", "hanoi ktv", "old quarter bars", "vietnam nightlife hanoi", "hanoi clubs"],
     heroTitle: "Hanoi Nightlife",
     heroSubtitle: "Old Quarter • Tay Ho • Live Houses",
     intro:

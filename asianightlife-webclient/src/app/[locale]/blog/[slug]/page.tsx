@@ -1,19 +1,22 @@
 import { notFound } from "next/navigation";
 import { BlogDetailClient } from "@/components/blog/BlogDetailClient";
-import { BLOG_SLUGS, getBlogPostBySlug, getRelatedBlogPosts } from "@/lib/blog";
+import { fetchBlogPostBySlug, fetchBlogSlugs, fetchRelatedBlogPosts } from "@/lib/blog-db";
+import { BLOG_SLUGS } from "@/lib/blog";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ slug: string; locale: string }> };
 
-export function generateStaticParams() {
-  return staticParamsForSlugs(BLOG_SLUGS);
+export async function generateStaticParams() {
+  const slugs = await fetchBlogSlugs();
+  const merged = Array.from(new Set([...slugs, ...BLOG_SLUGS]));
+  return staticParamsForSlugs(merged);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, locale } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await fetchBlogPostBySlug(slug);
   if (!post) return { title: "Not Found" };
 
   return generatePageMetadata({
@@ -33,13 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug, locale } = await params;
-  const post = getBlogPostBySlug(slug);
+  const post = await fetchBlogPostBySlug(slug);
   if (!post) notFound();
 
   const defaultLocale = "en";
   const canonicalUrl = locale === defaultLocale
     ? `${SITE_URL}/blog/${slug}`
     : `${SITE_URL}/${locale}/blog/${slug}`;
+
+  const relatedPosts = await fetchRelatedBlogPosts(slug);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -70,7 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <BlogDetailClient post={post} relatedPosts={getRelatedBlogPosts(slug)} />
+      <BlogDetailClient post={post} relatedPosts={relatedPosts} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}

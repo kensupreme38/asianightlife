@@ -113,7 +113,16 @@
     "vipRooms": "VIP Rooms",
     "cardPayment": "Card Payment",
     "discover": "Discover {venueName} - {address}",
-    "lastUpdated": "Listing last updated: {date}"
+    "lastUpdated": "Listing last updated: {date}",
+    "quickFacts": {
+      "title": "Venue Quick Facts",
+      "category": "Venue type",
+      "startingPrice": "Starting price",
+      "hours": "Opening hours",
+      "address": "Address",
+      "booking": "Booking",
+      "contactConcierge": "Contact concierge for pricing"
+    }
   },
   "dj": {
     "title": "DJ Voting",

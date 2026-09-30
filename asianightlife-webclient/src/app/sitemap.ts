@@ -3,6 +3,7 @@ import { CITY_SLUGS } from "@/lib/cities";
 import { COUNTRY_SLUGS } from "@/lib/countries";
 import { CATEGORY_SLUGS } from "@/lib/categories";
 import { GUIDE_SLUGS } from "@/lib/guides";
+import { fetchBlogSlugs } from "@/lib/blog-db";
 import { BLOG_SLUGS } from "@/lib/blog";
 import { TRAVEL_SLUGS } from "@/lib/travel-packages";
 import { getVenueUrl } from "@/lib/venue-url";
@@ -54,6 +55,16 @@ async function collectVenuePaths(): Promise<VenueSitemapEntry[]> {
   return entries;
 }
 
+async function collectBlogPaths(): Promise<{ path: string; lastModified?: Date }[]> {
+  try {
+    const slugs = await fetchBlogSlugs();
+    const merged = Array.from(new Set([...slugs, ...BLOG_SLUGS]));
+    return merged.map((slug) => ({ path: `/blog/${slug}` }));
+  } catch {
+    return BLOG_SLUGS.map((slug) => ({ path: `/blog/${slug}` }));
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const buildDate = new Date();
@@ -74,7 +85,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...COUNTRY_SLUGS.map((s) => `/countries/${s}`),
     ...CATEGORY_SLUGS.map((s) => `/categories/${s}`),
     ...GUIDE_SLUGS.map((s) => `/guides/${s}`),
-    ...BLOG_SLUGS.map((s) => `/blog/${s}`),
     ...TRAVEL_SLUGS.map((s) => `/trips/${s}`),
   ];
 
@@ -97,6 +107,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: lastModified ?? buildDate,
         changeFrequency: "weekly",
         priority: 0.8,
+      });
+    }
+  }
+
+  const blogPaths = await collectBlogPaths();
+  for (const { path, lastModified } of blogPaths) {
+    for (const locale of locales) {
+      entries.push({
+        url: localeUrl(locale, path),
+        lastModified: lastModified ?? buildDate,
+        changeFrequency: "weekly",
+        priority: 0.75,
       });
     }
   }

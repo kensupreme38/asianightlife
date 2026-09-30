@@ -51,6 +51,8 @@ export function CityLandingClient({ city }: CityLandingClientProps) {
             alt={`${city.name} nightlife`}
             fill
             className="object-cover"
+            sizes="(max-width: 768px) 100vw, 1200px"
+            quality={75}
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/85 to-background/50 md:bg-gradient-to-r md:from-background/95 md:via-background/70 md:to-background/30" />

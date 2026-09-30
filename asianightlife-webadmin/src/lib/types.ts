@@ -49,6 +49,25 @@ export type DJ = {
   performanceCount?: number; // Alias for votes_count
 };
 
+export type BlogPostRow = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  keywords?: string[];
+  category: 'tips' | 'trends' | 'itinerary' | 'culture';
+  read_time?: string;
+  published_at?: string;
+  cover_image?: string;
+  cover_image_alt?: string;
+  author?: string;
+  content: string;
+  related_city_slug?: string;
+  status?: 'draft' | 'published';
+  created_at?: string;
+  updated_at?: string;
+};
+
 export type Venue = {
   id: string;
   name: string;
@@ -99,4 +118,59 @@ export type AdminUser = {
   created_at?: string;
   updated_at?: string;
   avatar?: string; // For ManageableEntity compatibility
+};
+
+export type VenueReview = {
+  id: string;
+  venue_id?: string;
+  venue_slug?: string;
+  author: string;
+  rating: number;
+  review_text: string;
+  source: 'verified' | 'telegram' | 'user' | 'whatsapp';
+  status: 'published' | 'pending' | 'hidden';
+  review_date?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type Booking = {
+  id: string;
+  full_name?: string;
+  phone?: string;
+  city_name?: string;
+  city_slug?: string;
+  venue_id?: string;
+  venue_name?: string;
+  booking_date?: string;
+  booking_time?: string;
+  pax?: number;
+  referral_code?: string;
+  status: 'pending' | 'confirmed' | 'cancelled' | 'completed';
+  whatsapp_sent?: boolean;
+  notes?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type DJVote = {
+  id: string;
+  dj_id: number;
+  user_id: string;
+  dj_name?: string;
+  created_at?: string;
+};
+
+export type MediaFolder = {
+  name: string;
+  path: string;
+  label?: string;
+};
+
+export type MediaFile = {
+  name: string;
+  path?: string;
+  url: string;
+  size?: number;
+  created_at?: string;
 };

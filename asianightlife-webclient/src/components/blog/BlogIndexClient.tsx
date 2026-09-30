@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Link } from "@/i18n/routing";
-import { BLOG_CATEGORIES, BLOG_POSTS } from "@/lib/blog";
+import { BLOG_CATEGORIES, type BlogPost } from "@/lib/blog";
 import { BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PageBreadcrumbBar } from "@/components/layout/Breadcrumbs";
@@ -15,16 +15,20 @@ import { cn } from "@/lib/utils";
 
 type CategoryFilter = "all" | (typeof BLOG_CATEGORIES)[number];
 
-export function BlogIndexClient() {
+type BlogIndexClientProps = {
+  posts: BlogPost[];
+};
+
+export function BlogIndexClient({ posts }: BlogIndexClientProps) {
   const t = useTranslations();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
 
   const sortedPosts = useMemo(
     () =>
-      [...BLOG_POSTS].sort(
+      [...posts].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       ),
-    []
+    [posts]
   );
 
   const filteredPosts = useMemo(() => {

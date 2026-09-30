@@ -186,3 +186,37 @@ export async function resolveVenueRecordBySlug(slug: string): Promise<VenueRecor
 
   return null;
 }
+
+export type VenueReviewForSchema = {
+  author: string;
+  rating: number;
+  review_text: string;
+  review_date?: string | null;
+};
+
+/** Published reviews for JSON-LD AggregateRating / Review schema */
+export async function fetchPublishedVenueReviews(
+  venueSlug: string
+): Promise<VenueReviewForSchema[]> {
+  try {
+    const supabase = await createVenuesReader();
+    const { data, error } = await supabase
+      .from("venue_reviews")
+      .select("author, rating, review_text, review_date")
+      .eq("status", "published")
+      .eq("venue_slug", venueSlug)
+      .order("review_date", { ascending: false })
+      .limit(10);
+
+    if (error || !data?.length) return [];
+
+    return data.map((r) => ({
+      author: String(r.author ?? "Guest"),
+      rating: Number(r.rating) || 5,
+      review_text: String(r.review_text ?? ""),
+      review_date: (r.review_date as string) ?? null,
+    }));
+  } catch {
+    return [];
+  }
+}

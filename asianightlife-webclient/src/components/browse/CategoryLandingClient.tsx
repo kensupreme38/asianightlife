@@ -43,7 +43,9 @@ export function CategoryLandingClient({ category }: CategoryLandingClientProps) 
             alt={category.name}
             fill
             className="object-cover"
-            priority
+            sizes="(max-width: 768px) 100vw, 1200px"
+            quality={75}
+            loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/85 to-background/50 md:bg-gradient-to-r md:from-background/95 md:via-background/70 md:to-background/30" />
 

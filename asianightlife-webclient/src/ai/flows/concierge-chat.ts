@@ -10,6 +10,7 @@ const ConciergeInputSchema = z.object({
     .describe("User locale code, e.g. en, vi, zh — reply in this language when possible."),
   citiesContext: z.string().describe("Supported cities and landing page paths."),
   venueContext: z.string().describe("Relevant active venues from the database with paths for links."),
+  promptOverride: z.string().optional().describe("Admin-configured system prompt override."),
 });
 
 export type ConciergeInput = z.infer<typeof ConciergeInputSchema>;
@@ -64,6 +65,22 @@ const conciergeChatFlow = ai.defineFlow(
     outputSchema: ConciergeOutputSchema,
   },
   async (input) => {
+    if (input.promptOverride?.trim()) {
+      const filled = input.promptOverride
+        .replace(/\{\{question\}\}/g, input.question)
+        .replace(/\{\{locale\}\}/g, input.locale || "en")
+        .replace(/\{\{citiesContext\}\}/g, input.citiesContext)
+        .replace(/\{\{venueContext\}\}/g, input.venueContext);
+
+      const { text } = await ai.generate({
+        prompt: filled,
+        output: { format: "text" },
+      });
+
+      if (!text?.trim()) throw new Error("Empty Gemini response");
+      return { answer: text.trim() };
+    }
+
     const { output } = await conciergePrompt({
       ...input,
       locale: input.locale || "en",
