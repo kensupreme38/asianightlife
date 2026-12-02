@@ -112,7 +112,7 @@ export function buildVenueFaqJsonLd(
           name: `Làm sao đặt bàn tại ${venue.name}?`,
           acceptedAnswer: {
             "@type": "Answer",
-            text: `Liên hệ Asia Night Life qua WhatsApp +65 8266 8669 hoặc dùng form đặt bàn trên trang. Concierge xác nhận trong 15–30 phút.`,
+            text: `Liên hệ Asia Night Life qua WhatsApp +65 8591 8191 hoặc dùng form đặt bàn trên trang. Concierge xác nhận trong 15–30 phút.`,
           },
         },
         {
@@ -146,7 +146,7 @@ export function buildVenueFaqJsonLd(
         name: `How do I book ${venue.name}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `Contact Asia Night Life via WhatsApp at +65 8266 8669 or use the booking form on this page. Our concierge confirms availability, packages and pricing within 15–30 minutes.`,
+          text: `Contact Asia Night Life via WhatsApp at +65 8591 8191 or use the booking form on this page. Our concierge confirms availability, packages and pricing within 15–30 minutes.`,
         },
       },
       {

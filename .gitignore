@@ -52,3 +52,5 @@ next-env.d.ts
 # firebase
 firebase-debug.log
 firestore-debug.log
+
+.supabase-new-db-password.txt

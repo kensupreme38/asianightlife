@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   MapPin,
@@ -132,7 +132,7 @@ export const BookingGuide = () => {
         {
           icon: Phone,
           title: t('bookingGuide.bookByPhone'),
-          description: "+65 8266 8669",
+          description: "+65 8591 8191",
         },
         {
           icon: Headset,

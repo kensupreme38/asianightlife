@@ -49,7 +49,7 @@ Asia Night Life (asianightlife.sg) is a Singapore-based nightlife booking concie
 We aim to be the most reliable nightlife booking platform in Southeast Asia. Every listing is reviewed for accuracy. If a venue is closed or unavailable, we suggest alternatives in the same city and budget range.
 
 **Operating entity:** Asia Night Life Platform  
-**Concierge:** WhatsApp +65 8266 8669 | Telegram @asianightlifeanl  
+**Concierge:** WhatsApp +65 8591 8191 | Telegram @asianightlifeanl  
 **Website:** [asianightlife.sg](https://asianightlife.sg)
 `,
   },
@@ -63,7 +63,7 @@ We aim to be the most reliable nightlife booking platform in Southeast Asia. Eve
 Our team responds to booking enquiries **within 15–30 minutes** during peak hours, and faster off-peak.
 
 ### WhatsApp (Recommended)
-**+65 8266 8669**  
+**+65 8591 8191**  
 Fastest way to check availability, packages and room types.
 
 ### Telegram
@@ -137,7 +137,7 @@ We may update these Terms at any time. Continued use of the Site constitutes acc
 
 ## 10. Contact
 
-Questions about these Terms: WhatsApp **+65 8266 8669**.
+Questions about these Terms: WhatsApp **+65 8591 8191**.
 
 *Last updated: June 2025*
 `,
@@ -178,7 +178,7 @@ Booking-related messages are retained as long as needed for customer service and
 
 ## 6. Your Rights
 
-Depending on your jurisdiction, you may request access, correction or deletion of your personal data. Contact us via WhatsApp **+65 8266 8669**.
+Depending on your jurisdiction, you may request access, correction or deletion of your personal data. Contact us via WhatsApp **+65 8591 8191**.
 
 ## 7. Security
 
@@ -194,7 +194,7 @@ We may update this Privacy Policy periodically. The "last updated" date will ref
 
 ## 10. Contact
 
-Privacy enquiries: WhatsApp **+65 8266 8669** or Telegram **@asianightlifeanl**.
+Privacy enquiries: WhatsApp **+65 8591 8191** or Telegram **@asianightlifeanl**.
 
 *Last updated: June 2025*
 `,
@@ -246,7 +246,7 @@ If you experience an issue during your visit, message us **immediately** via Wha
 
 ## Contact
 
-Booking policy questions: WhatsApp **+65 8266 8669**.
+Booking policy questions: WhatsApp **+65 8591 8191**.
 
 *Last updated: June 2025*
 `,

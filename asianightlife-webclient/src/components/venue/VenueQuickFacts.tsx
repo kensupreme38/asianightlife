@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useTranslations } from "next-intl";
 import { Clock, DollarSign, MapPin, Tag, Phone } from "lucide-react";
@@ -33,7 +33,7 @@ export function VenueQuickFacts({ venue }: VenueQuickFactsProps) {
     {
       icon: Phone,
       label: t("booking"),
-      value: venue.phone ? `${venue.phone} · WhatsApp 24/7` : "WhatsApp +65 8266 8669",
+      value: venue.phone ? `${venue.phone} · WhatsApp 24/7` : "WhatsApp +65 8591 8191",
     },
   ];
 

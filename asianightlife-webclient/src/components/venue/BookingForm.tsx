@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -124,7 +124,7 @@ export const BookingForm = ({
 
     // Open WhatsApp with booking details
     window.open(
-      `https://api.whatsapp.com/send/?phone=6582668669&text=${encodeURIComponent(message)}&type=phone_number&app_absent=0`,
+      `https://wa.me/6585918191?text=${encodeURIComponent(message)}`,
       "_blank"
     );
 

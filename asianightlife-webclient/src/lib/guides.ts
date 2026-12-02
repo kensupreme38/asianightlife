@@ -268,7 +268,7 @@ Visiting KTVs and clubs in Southeast Asia for the first time? This guide covers 
 ## Getting Help
 
 Our concierge is available 24/7:
-- **WhatsApp**: +65 8266 8669
+- **WhatsApp**: +65 8591 8191
 - **Telegram**: @asianightlifeanl`,
   },
 ];

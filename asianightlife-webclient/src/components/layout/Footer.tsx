@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { useState } from "react";
@@ -120,7 +120,7 @@ export const Footer = () => {
                 />
                 <div>
                   <p className="font-semibold">WhatsApp</p>
-                  <p className="text-sm text-muted-foreground">+65 8266 8669</p>
+                  <p className="text-sm text-muted-foreground">+65 8591 8191</p>
                 </div>
               </Link>
 
