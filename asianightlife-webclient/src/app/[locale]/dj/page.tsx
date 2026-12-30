@@ -1,8 +1,10 @@
-import { Suspense } from "react";
 import DJClient from "@/components/dj/DJClient";
-import Loading from "../loading";
-import { generatePageMetadata } from "@/lib/seo";
+import { setRequestLocale } from "next-intl/server";
+import { buildLocaleUrl, generatePageMetadata } from "@/lib/seo";
+import { fetchActiveDJs } from "@/lib/dj-server";
 import type { Metadata } from "next";
+
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,
@@ -10,7 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  
+
   const titles: Record<string, string> = {
     en: "Best DJs Rankings & Profiles | Asia Night Life",
     vi: "Bảng Xếp Hạng & Hồ Sơ DJ Xuất Sắc Nhất | Asia Night Life",
@@ -42,10 +44,57 @@ export async function generateMetadata({
   });
 }
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const djs = await fetchActiveDJs();
+  const pageUrl = buildLocaleUrl(locale, "/dj");
+  const homeUrl = buildLocaleUrl(locale, "");
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
+      { "@type": "ListItem", position: 2, name: "DJs", item: pageUrl },
+    ],
+  };
+
+  const itemListLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Asia Night Life DJ Rankings",
+    numberOfItems: djs.length,
+    itemListElement: djs.slice(0, 20).map((dj, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: buildLocaleUrl(locale, `/dj/${dj.id}`),
+      name: dj.name,
+      item: {
+        "@type": "Person",
+        name: dj.name,
+        url: buildLocaleUrl(locale, `/dj/${dj.id}`),
+        jobTitle: "DJ",
+      },
+    })),
+  };
+
   return (
-    <Suspense fallback={<Loading />}>
-      <DJClient />
-    </Suspense>
+    <>
+      <DJClient initialDJs={djs} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
+      />
+    </>
   );
 }

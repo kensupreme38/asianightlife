@@ -17,10 +17,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { useTranslations } from 'next-intl';
 
-export default function DJClient() {
+export default function DJClient({ initialDJs }: { initialDJs?: DJ[] }) {
   const t = useTranslations();
-  const [djs, setDJs] = useState<DJ[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const hasInitial = Array.isArray(initialDJs);
+  const [djs, setDJs] = useState<DJ[]>(initialDJs ?? []);
+  const [isLoading, setIsLoading] = useState(!hasInitial);
   const [sortBy, setSortBy] = useState<string>("votes");
   const [countryFilter, setCountryFilter] = useState<string>("all");
   const [userProfile, setUserProfile] = useState<{ id: string } | null>(null);
@@ -29,8 +30,10 @@ export default function DJClient() {
   const { currentUser } = useAuth();
 
   useEffect(() => {
-    fetchDJs();
-  }, []);
+    if (!hasInitial) {
+      fetchDJs();
+    }
+  }, [hasInitial]);
 
   useEffect(() => {
     if (!currentUser) {

@@ -1,4 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import VenueDetailClient from "@/components/venue/VenueDetailClient";
 import { getCityByCode } from "@/lib/cities";
 import { getCountryById } from "@/lib/countries";
@@ -8,10 +9,12 @@ import {
   fetchPublishedVenueReviews,
 } from "@/lib/venue-server";
 import { getVenueUrl } from "@/lib/venue-url";
-import { generatePageMetadata, privatePageRobots, SITE_URL } from "@/lib/seo";
+import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { venueSEOForLocale } from "@/lib/seo-i18n";
 import { buildVenueJsonLd, buildVenueFaqJsonLd } from "@/lib/venue-schema";
 import type { Metadata } from "next";
+
+export const revalidate = 300;
 
 type Props = {
   params: Promise<{ slug: string; venueSlug: string; locale: string }>;
@@ -20,10 +23,20 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, venueSlug, locale } = await params;
   const city = getCityByCode(slug);
-  if (!city) return { title: "Not Found" };
+  if (!city) {
+    return {
+      title: "404 - Page Not Found | Asia Night Life",
+      robots: { index: false, follow: true },
+    };
+  }
 
   const v = await resolveVenueBySlug(venueSlug);
-  if (!v) return { title: "Venue not found", robots: privatePageRobots };
+  if (!v) {
+    return {
+      title: "404 - Venue Not Found | Asia Night Life",
+      robots: { index: false, follow: true },
+    };
+  }
 
   const seo = venueSEOForLocale(locale, {
     name: v.name,
@@ -52,6 +65,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CityVenuePage({ params }: Props) {
   const { slug, venueSlug, locale } = await params;
+  setRequestLocale(locale);
+
   const city = getCityByCode(slug);
   if (!city) notFound();
 
@@ -72,8 +87,8 @@ export default async function CityVenuePage({ params }: Props) {
     permanentRedirect(canonicalPath);
   }
 
-  const baseUrl = SITE_URL;
-  const venueUrl = `${baseUrl}${canonicalPath}`;
+  const venueUrl = buildLocaleUrl(locale, canonicalPath);
+  const homeUrl = buildLocaleUrl(locale, "");
   const reviews = await fetchPublishedVenueReviews(v.pathSlug);
 
   const venueLd = buildVenueJsonLd({
@@ -89,12 +104,12 @@ export default async function CityVenuePage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: baseUrl },
+      { "@type": "ListItem", position: 1, name: "Home", item: homeUrl },
       {
         "@type": "ListItem",
         position: 2,
         name: "Countries",
-        item: `${baseUrl}/#country-selector`,
+        item: `${SITE_URL}/#country-selector`,
       },
       ...(country
         ? [
@@ -102,7 +117,7 @@ export default async function CityVenuePage({ params }: Props) {
               "@type": "ListItem" as const,
               position: 3,
               name: country.name,
-              item: `${baseUrl}/countries/${country.slug}`,
+              item: buildLocaleUrl(locale, `/countries/${country.slug}`),
             },
             {
               "@type": "ListItem" as const,

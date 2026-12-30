@@ -29,6 +29,8 @@ interface UseVenuesProps {
   offset?: number;
   page?: number;
   pageSize?: number;
+  initialVenues?: Venue[];
+  initialTotal?: number;
 }
 
 export const useVenues = ({
@@ -40,18 +42,32 @@ export const useVenues = ({
   offset,
   page,
   pageSize,
+  initialVenues,
+  initialTotal,
 }: UseVenuesProps = {}) => {
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-  const [venues, setVenues] = useState<Venue[]>([]);
-  const [totalCount, setTotalCount] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const hasInitial = Array.isArray(initialVenues);
+  const [venues, setVenues] = useState<Venue[]>(initialVenues ?? []);
+  const [totalCount, setTotalCount] = useState(
+    initialTotal ?? (initialVenues ? initialVenues.length : 0)
+  );
+  const [isLoading, setIsLoading] = useState(!hasInitial);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const hasDataRef = useRef(false);
-  const filterKeyRef = useRef("");
+  const hasDataRef = useRef(hasInitial && (initialVenues?.length ?? 0) > 0);
+  const initialRequestKey = `${selectedCountry}|${selectedCity}|${selectedCategory}|${debouncedSearchQuery}|${page ?? 1}`;
+  const skipFirstFetchRef = useRef(hasInitial);
+  const initialKeyRef = useRef(initialRequestKey);
+  const filterKeyRef = useRef(`${selectedCountry}|${selectedCity}|${selectedCategory}|${debouncedSearchQuery}`);
 
   const filterKey = `${selectedCountry}|${selectedCity}|${selectedCategory}|${debouncedSearchQuery}`;
 
   useEffect(() => {
+    if (skipFirstFetchRef.current && initialRequestKey === initialKeyRef.current) {
+      skipFirstFetchRef.current = false;
+      return;
+    }
+    skipFirstFetchRef.current = false;
+
     const controller = new AbortController();
     let cancelled = false;
 
@@ -141,6 +157,7 @@ export const useVenues = ({
     page,
     pageSize,
     filterKey,
+    initialRequestKey,
   ]);
 
   return {

@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,28 +21,38 @@ import { useTranslations } from "next-intl";
 
 interface DJDetailClientProps {
   id: string;
+  initialDJ?: (DJ & { user_id?: string | null }) | null;
 }
 
-export default function DJDetailClient({ id }: DJDetailClientProps) {
+export default function DJDetailClient({ id, initialDJ }: DJDetailClientProps) {
   const t = useTranslations();
-  const [dj, setDJ] = useState<DJ & { user_id?: string } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [dj, setDJ] = useState<(DJ & { user_id?: string | null }) | null>(initialDJ ?? null);
+  const [isLoading, setIsLoading] = useState(!initialDJ);
   const [hasVoted, setHasVoted] = useState(false);
   const [isVoting, setIsVoting] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
   const { currentUser } = useAuth();
-  const searchParams = useSearchParams();
-  const searchQuery = useMemo(() => searchParams?.get("q") || "", [searchParams]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setSearchQuery(new URLSearchParams(window.location.search).get("q") || "");
+    }
+  }, []);
 
   const handleSearchChange = useCallback((query: string) => {
-    const newParams = new URLSearchParams(searchParams?.toString() ?? "");
+    const newParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
     if (query) {
       newParams.set("q", query);
     } else {
       newParams.delete("q");
     }
-    router.push(`/?${newParams.toString()}`);
-  }, [router, searchParams]);
+    const qs = newParams.toString();
+    router.push(qs ? `/?${qs}` : "/");
+  }, [router]);
 
   const handleShare = useCallback(async () => {
     if (typeof window === "undefined" || !dj) return;
@@ -110,8 +120,10 @@ export default function DJDetailClient({ id }: DJDetailClientProps) {
   }, [id, currentUser]);
 
   useEffect(() => {
-    fetchDJ();
-  }, [fetchDJ]);
+    if (!initialDJ) {
+      fetchDJ();
+    }
+  }, [fetchDJ, initialDJ]);
 
   useEffect(() => {
     if (!currentUser) {

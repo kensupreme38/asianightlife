@@ -7,6 +7,7 @@ import { CountrySelector } from "@/components/home/CountrySelector";
 import { VenueGrid } from "@/components/home/VenueGrid";
 import { CitiesSection } from "@/components/home/CitiesSection";
 import { LazyBookingGuide } from "@/components/lazy/BookingGuide";
+import type { Venue } from "@/hooks/use-venues";
 
 type HomeComponentProps = {
   selectedCountry: string;
@@ -15,6 +16,8 @@ type HomeComponentProps = {
   searchQuery: string;
   onClearFilters?: () => void;
   onSearchChange: (query: string) => void;
+  initialVenues?: Venue[];
+  initialTotal?: number;
 };
 
 const HomeComponent = memo(
@@ -25,6 +28,8 @@ const HomeComponent = memo(
     searchQuery,
     onClearFilters,
     onSearchChange,
+    initialVenues,
+    initialTotal,
   }: HomeComponentProps) => {
     return (
       <div className="min-h-screen bg-background">
@@ -47,6 +52,8 @@ const HomeComponent = memo(
               selectedCategory={selectedCategory}
               searchQuery={searchQuery}
               onClearFilters={onClearFilters}
+              initialVenues={initialVenues}
+              initialTotal={initialTotal}
             />
           </section>
           <CitiesSection />

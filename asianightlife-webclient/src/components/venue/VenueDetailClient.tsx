@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useMemo, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import { useRouter } from "@/i18n/routing";
 import { useTranslations } from 'next-intl';
 import { ArrowLeft, Share2 } from "lucide-react";
@@ -54,25 +53,19 @@ const VenueDetailClient = ({
   initialVenue?: VenueRecord;
 }) => {
   const t = useTranslations();
-  const [hasMounted, setHasMounted] = useState(false);
   const [apiVenue, setApiVenue] = useState<any>(initialVenue ?? null);
   const [loadStatus, setLoadStatus] = useState<"loading" | "done">(initialVenue ? "done" : "loading");
-  const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
 
-  const params = useMemo(() => {
-    return new URLSearchParams(searchParams?.toString() ?? "");
-  }, [searchParams]);
-
-  const searchQuery = params.get("q") || "";
-
   useEffect(() => {
-    // Mount immediately for venue detail pages
-    setHasMounted(true);
+    if (typeof window !== "undefined") {
+      setSearchQuery(new URLSearchParams(window.location.search).get("q") || "");
+    }
   }, []);
 
   useEffect(() => {
-    if (!hasMounted || !id) return;
+    if (!id) return;
     if (initialVenue) return;
 
     let cancelled = false;
@@ -103,20 +96,24 @@ const VenueDetailClient = ({
     return () => {
       cancelled = true;
     };
-  }, [hasMounted, id, initialVenue]);
+  }, [id, initialVenue]);
 
   const handleSearchChange = (query: string) => {
-    const newParams = new URLSearchParams(params.toString());
+    const newParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
     if (query) {
       newParams.set("q", query);
     } else {
       newParams.delete("q");
     }
-    router.push(`/?${newParams.toString()}`);
+    const qs = newParams.toString();
+    router.push(qs ? `/?${qs}` : "/");
   };
 
   const venue = useMemo(() => {
-    if (!hasMounted || loadStatus !== "done") return null;
+    if (loadStatus !== "done") return null;
 
     if (apiVenue) {
       return {
@@ -145,7 +142,7 @@ const VenueDetailClient = ({
     }
 
     return null;
-  }, [id, hasMounted, apiVenue, loadStatus]);
+  }, [id, apiVenue, loadStatus]);
 
   const handleShare = useCallback(async () => {
     if (typeof window === "undefined" || !venue) return;
@@ -176,10 +173,6 @@ const VenueDetailClient = ({
   }, [venue]);
 
   const [bookingOpen, setBookingOpen] = useState(false);
-
-  if (!hasMounted) {
-    return null;
-  }
 
   if (loadStatus === "loading") {
     return (

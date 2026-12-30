@@ -1,7 +1,6 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import {
@@ -47,7 +46,6 @@ export const BookingForm = ({
   venueAddress,
 }: BookingFormProps) => {
   const t = useTranslations();
-  const searchParams = useSearchParams();
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedTime, setSelectedTime] = useState("19:00:00");
   const [logoError, setLogoError] = useState(false);
@@ -60,16 +58,17 @@ export const BookingForm = ({
     referralCode: "",
   });
 
-  // Load referral code from URL query params
+  // Load referral code from URL query params on client without CSR bailout
   useEffect(() => {
-    const referralCodeFromUrl = searchParams?.get("referral_code");
+    if (typeof window === "undefined") return;
+    const referralCodeFromUrl = new URLSearchParams(window.location.search).get("referral_code");
     if (referralCodeFromUrl) {
       setFormData((prev) => ({
         ...prev,
         referralCode: referralCodeFromUrl,
       }));
     }
-  }, [searchParams]);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

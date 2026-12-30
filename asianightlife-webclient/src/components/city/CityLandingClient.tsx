@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MapPin, MessageCircle, Send, BookOpen, ChevronRight } from "lucide-react";
 import type { CityConfig } from "@/lib/cities";
+import type { Venue } from "@/hooks/use-venues";
 import { GUIDES } from "@/lib/guides";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
 import { useTranslations } from "next-intl";
@@ -112,6 +113,8 @@ export function CityLandingClient({ city }: CityLandingClientProps) {
             selectedCategory="all"
             searchQuery=""
             ignoreUrlPage
+            initialVenues={initialVenues}
+            initialTotal={initialTotal}
           />
         </section>
 

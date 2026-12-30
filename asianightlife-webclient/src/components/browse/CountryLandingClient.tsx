@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle, Send, Building2, LayoutGrid } from "lucide-react";
 import type { CountryConfig } from "@/lib/countries";
+import type { Venue } from "@/hooks/use-venues";
 import {
   BROWSE_ALL_CITIES_IMAGE,
   BROWSE_ALL_CATEGORIES_IMAGE,
@@ -28,9 +29,11 @@ import { countryBreadcrumbs } from "@/lib/breadcrumbs";
 
 interface CountryLandingClientProps {
   country: CountryConfig;
+  initialVenues?: Venue[];
+  initialTotal?: number;
 }
 
-export function CountryLandingClient({ country }: CountryLandingClientProps) {
+export function CountryLandingClient({ country, initialVenues, initialTotal }: CountryLandingClientProps) {
   const t = useTranslations();
   const stats = useVenueStats();
   const [selectedCity, setSelectedCity] = useState("all");

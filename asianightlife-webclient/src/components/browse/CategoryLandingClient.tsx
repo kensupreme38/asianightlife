@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MessageCircle, Send, Globe } from "lucide-react";
 import type { CategoryConfig } from "@/lib/categories";
+import type { Venue } from "@/hooks/use-venues";
 import { COUNTRIES } from "@/lib/countries";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
 import { useTranslations } from "next-intl";
@@ -117,6 +118,8 @@ export function CategoryLandingClient({ category }: CategoryLandingClientProps) 
             selectedCategory={category.id}
             searchQuery=""
             ignoreUrlPage
+            initialVenues={initialVenues}
+            initialTotal={initialTotal}
           />
         </section>
 

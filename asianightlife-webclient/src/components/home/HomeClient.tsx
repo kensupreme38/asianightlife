@@ -1,97 +1,115 @@
 "use client";
-import { useState, useEffect, useMemo, useCallback, Suspense } from "react";
+import { useState, useEffect, useCallback, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useRouter, usePathname } from "@/i18n/routing";
 import HomeComponent from "@/components/home/HomeComponent";
 import { WelcomeDialog } from "@/components/home/WelcomeDialog";
-import { SplashScreen } from "@/components/ui/splash-screen";
 import {
   filtersToSearchParams,
   sanitizeVenueFilters,
 } from "@/lib/venue-filters";
+import type { Venue } from "@/hooks/use-venues";
 
-const HomeClientContent = () => {
-  const [isWelcomeDialogOpen, setWelcomeDialogOpen] = useState(false);
-  const [hasMounted, setHasMounted] = useState(false);
-  const [showSplash, setShowSplash] = useState(false);
+type HomeFilters = {
+  selectedCountry: string;
+  selectedCity: string;
+  selectedCategory: string;
+  searchQuery: string;
+};
 
+function HomeParamsSync({
+  onChange,
+}: {
+  onChange: (next: HomeFilters) => void;
+}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const params = useMemo(() => {
-    const sp = searchParams ?? new URLSearchParams();
-    return new URLSearchParams(sp.toString());
-  }, [searchParams]);
-
-  const selectedCategory = params.get("type") || "all";
-  const selectedCountry = params.get("country") || "all";
-  const selectedCity = params.get("city") || "all";
-  const searchQuery = params.get("q") || "";
-
-  // Fix broken URL combos (e.g. country=Vietnam + city=Bangkok, or city=Jakarta).
   useEffect(() => {
+    const sp = new URLSearchParams(searchParams?.toString() ?? "");
+    const selectedCategory = sp.get("type") || "all";
+    const selectedCountry = sp.get("country") || "all";
+    const selectedCity = sp.get("city") || "all";
+    const searchQuery = sp.get("q") || "";
+
     const sanitized = sanitizeVenueFilters({
       country: selectedCountry,
       city: selectedCity,
       category: selectedCategory,
     });
 
-    const countryChanged = sanitized.country !== selectedCountry;
-    const cityChanged = sanitized.city !== selectedCity;
-
-    if (!countryChanged && !cityChanged) return;
-
-    const nextParams = filtersToSearchParams(sanitized, params);
-    nextParams.delete("page");
-    const query = nextParams.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [
-    selectedCountry,
-    selectedCity,
-    selectedCategory,
-    params,
-    pathname,
-    router,
-  ]);
-
-  useEffect(() => {
-    const hasSeenSplash = sessionStorage.getItem("hasSeenSplashScreen");
-
-    if (!hasSeenSplash) {
-      setShowSplash(true);
-      sessionStorage.setItem("hasSeenSplashScreen", "true");
-    } else {
-      setHasMounted(true);
+    if (sanitized.country !== selectedCountry || sanitized.city !== selectedCity) {
+      const nextParams = filtersToSearchParams(sanitized, sp);
+      nextParams.delete("page");
+      const query = nextParams.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+      return;
     }
-  }, []);
+
+    onChange({
+      selectedCountry,
+      selectedCity,
+      selectedCategory,
+      searchQuery,
+    });
+  }, [searchParams, pathname, router, onChange]);
+
+  return null;
+}
+
+const HomeClient = ({
+  initialVenues,
+  initialTotal,
+}: {
+  initialVenues?: Venue[];
+  initialTotal?: number;
+}) => {
+  const [isWelcomeDialogOpen, setWelcomeDialogOpen] = useState(false);
+  const [filters, setFilters] = useState<HomeFilters>({
+    selectedCountry: "all",
+    selectedCity: "all",
+    selectedCategory: "all",
+    searchQuery: "",
+  });
+
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
-    if (hasMounted) {
+    try {
       const hasSeenWelcome = sessionStorage.getItem("hasSeenWelcomeDialog");
       if (!hasSeenWelcome) {
         const timer = setTimeout(() => {
           setWelcomeDialogOpen(true);
           sessionStorage.setItem("hasSeenWelcomeDialog", "true");
-        }, 1000);
+        }, 1500);
         return () => clearTimeout(timer);
       }
+    } catch {
+      // Ignore storage errors
     }
-  }, [hasMounted]);
+  }, []);
 
   const handleClearFilters = useCallback(() => {
-    const nextParams = new URLSearchParams(params.toString());
+    const nextParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : new URLSearchParams();
     nextParams.delete("country");
     nextParams.delete("city");
     nextParams.delete("type");
     nextParams.delete("page");
     const query = nextParams.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [params, pathname, router]);
+  }, [pathname, router]);
 
   const handleSearchChange = useCallback(
     (query: string) => {
-      const newParams = new URLSearchParams(params.toString());
+      const newParams =
+        typeof window !== "undefined"
+          ? new URLSearchParams(window.location.search)
+          : new URLSearchParams();
       if (query) {
         newParams.set("q", query);
       } else {
@@ -103,48 +121,29 @@ const HomeClientContent = () => {
         : pathname;
       router.replace(newUrl, { scroll: false });
     },
-    [params, pathname, router]
+    [pathname, router]
   );
-
-  if (showSplash) {
-    return (
-      <SplashScreen
-        onComplete={() => {
-          setShowSplash(false);
-          setHasMounted(true);
-        }}
-        duration={1500}
-      />
-    );
-  }
-
-  if (!hasMounted) {
-    return null;
-  }
 
   return (
     <>
+      <Suspense fallback={null}>
+        <HomeParamsSync onChange={setFilters} />
+      </Suspense>
       <HomeComponent
-        selectedCategory={selectedCategory}
-        selectedCountry={selectedCountry}
-        selectedCity={selectedCity}
-        searchQuery={searchQuery}
+        selectedCategory={filters.selectedCategory}
+        selectedCountry={filters.selectedCountry}
+        selectedCity={filters.selectedCity}
+        searchQuery={filters.searchQuery}
         onClearFilters={handleClearFilters}
         onSearchChange={handleSearchChange}
+        initialVenues={initialVenues}
+        initialTotal={initialTotal}
       />
       <WelcomeDialog
         open={isWelcomeDialogOpen}
         onOpenChange={setWelcomeDialogOpen}
       />
     </>
-  );
-};
-
-const HomeClient = () => {
-  return (
-    <Suspense fallback={null}>
-      <HomeClientContent />
-    </Suspense>
   );
 };
 
