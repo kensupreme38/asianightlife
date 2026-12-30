@@ -439,7 +439,7 @@ export const VenueGrid = ({
           <div className="text-center py-12">
             <SearchX className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
             <h3 className="text-xl font-semibold mb-2">{t("home.noVenuesFound")}</h3>
-            <p className="text-muted-foreground mb-6">{t("home.tryDifferentFilters")}</p>
+            <p className="text-muted-foreground mb-6">{t("home.tryAdjustingFilters")}</p>
             {onClearFilters && (
               <Button variant="outline" onClick={onClearFilters}>
                 {t("home.clearFilters")}

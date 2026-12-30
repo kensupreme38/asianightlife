@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import { privatePageMetadata } from "@/lib/seo";
 import { RootShell } from "@/components/layout/RootShell";
