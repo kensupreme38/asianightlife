@@ -25,6 +25,9 @@ export function TripDetailClient({ pkg }: { pkg: TravelPackage }) {
         })}
       />
       <main id="main-content" className="container py-8 px-4 max-w-3xl">
+        <h1 className="text-3xl md:text-4xl font-bold font-headline gradient-text mb-3">
+          {pkg.title}
+        </h1>
         <p className="text-sm text-muted-foreground mb-4">
           {pkg.from} → {pkg.to} • {pkg.duration}
         </p>

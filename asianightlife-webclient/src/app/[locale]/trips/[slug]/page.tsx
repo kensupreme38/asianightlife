@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import { TripDetailClient } from "@/components/trips/TripDetailClient";
 import { TRAVEL_SLUGS, getTravelPackageBySlug } from "@/lib/travel-packages";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
-import { generatePageMetadata } from "@/lib/seo";
+import { setRequestLocale } from "next-intl/server";
+import { buildLocaleUrl, generatePageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 type Props = { params: Promise<{ slug: string; locale: string }> };
@@ -27,9 +28,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TripPage({ params }: Props) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
+  setRequestLocale(locale);
   const pkg = getTravelPackageBySlug(slug);
   if (!pkg) notFound();
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: buildLocaleUrl(locale, "") },
+      { "@type": "ListItem", position: 2, name: "Trips", item: buildLocaleUrl(locale, "/trips") },
+      { "@type": "ListItem", position: 3, name: pkg.title, item: buildLocaleUrl(locale, `/trips/${slug}`) },
+    ],
+  };
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -46,6 +58,10 @@ export default async function TripPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
     </>
   );

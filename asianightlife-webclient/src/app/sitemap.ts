@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CITY_SLUGS } from "@/lib/cities";
-import { COUNTRY_SLUGS } from "@/lib/countries";
+import { COUNTRIES } from "@/lib/countries";
 import { CATEGORY_SLUGS } from "@/lib/categories";
 import { GUIDE_SLUGS } from "@/lib/guides";
 import { fetchBlogSlugs } from "@/lib/blog-db";
@@ -10,6 +10,7 @@ import { getVenueUrl } from "@/lib/venue-url";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
+import { fetchVenueCountsByCountry } from "@/lib/venues-server-list";
 
 const locales = routing.locales;
 const defaultLocale = routing.defaultLocale;
@@ -49,7 +50,7 @@ async function collectVenuePaths(): Promise<VenueSitemapEntry[]> {
       });
     }
   } catch {
-    // Continue with static venue data
+    // Continue
   }
 
   return entries;
@@ -69,6 +70,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const buildDate = new Date();
 
+  // Only include countries with active venues, and exclude /countries/singapore
+  // because /singapore-nightlife is the primary canonical Singapore page.
+  const countsByCountry = await fetchVenueCountsByCountry();
+  const activeCountrySlugs = COUNTRIES.filter(
+    (c) => c.slug !== "singapore" && (countsByCountry[c.id] ?? 0) > 0
+  ).map((c) => c.slug);
+
   const staticPaths = [
     "",
     "/book",
@@ -82,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacy",
     "/booking-policy",
     ...CITY_SLUGS.map((s) => `/${s}`),
-    ...COUNTRY_SLUGS.map((s) => `/countries/${s}`),
+    ...activeCountrySlugs.map((s) => `/countries/${s}`),
     ...CATEGORY_SLUGS.map((s) => `/categories/${s}`),
     ...GUIDE_SLUGS.map((s) => `/guides/${s}`),
     ...TRAVEL_SLUGS.map((s) => `/trips/${s}`),

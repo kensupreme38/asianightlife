@@ -87,6 +87,7 @@ export const HeroBanner = () => {
               fill
               className="object-cover"
               priority={index === 0}
+              fetchPriority={index === 0 ? "high" : "auto"}
               draggable={false}
               data-ai-hint={banner.imageHint}
             />
@@ -102,9 +103,15 @@ export const HeroBanner = () => {
                     </span>
                   </div>
 
-                  <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 leading-tight font-headline">
-                    <span className="gradient-text">{banner.title}</span>
-                  </h1>
+                  {index === 0 ? (
+                    <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 leading-tight font-headline">
+                      <span className="gradient-text">{banner.title}</span>
+                    </h1>
+                  ) : (
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-3 sm:mb-4 leading-tight font-headline">
+                      <span className="gradient-text">{banner.title}</span>
+                    </h2>
+                  )}
 
                   <p className="text-base md:text-lg text-foreground/90 mb-3 leading-relaxed max-w-2xl">
                     {banner.subtitle}
