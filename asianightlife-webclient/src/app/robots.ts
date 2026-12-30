@@ -15,6 +15,17 @@ const privateDisallow = [
   ]),
 ];
 
+const aiAndSearchAgents = [
+  "Googlebot",
+  "Google-Extended",
+  "Bingbot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "PerplexityBot",
+  "ClaudeBot",
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -23,11 +34,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: privateDisallow,
       },
-      {
-        userAgent: "Googlebot",
+      ...aiAndSearchAgents.map((userAgent) => ({
+        userAgent,
         allow: "/",
         disallow: privateDisallow,
-      },
+      })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

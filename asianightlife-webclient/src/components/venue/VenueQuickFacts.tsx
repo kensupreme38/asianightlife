@@ -1,7 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useTranslations } from "next-intl";
-import { Clock, DollarSign, MapPin, Tag, Phone } from "lucide-react";
+import { Clock, DollarSign, MapPin, Tag, Phone, Calendar } from "lucide-react";
 
 interface VenueQuickFactsProps {
   venue: {
@@ -12,6 +12,7 @@ interface VenueQuickFactsProps {
     price: string;
     hours: string | Record<string, string>;
     country: string;
+    updated_at?: string | null;
   };
 }
 
@@ -22,8 +23,20 @@ function formatHours(hours: string | Record<string, string>): string {
   return entries.map(([day, time]) => `${day}: ${time}`).join(" · ");
 }
 
+function formatUpdatedDate(raw?: string | null): { iso: string; display: string } | null {
+  if (!raw) return null;
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return null;
+  return {
+    iso: d.toISOString(),
+    display: d.toISOString().slice(0, 10),
+  };
+}
+
 export function VenueQuickFacts({ venue }: VenueQuickFactsProps) {
   const t = useTranslations("venue.quickFacts");
+  const tVenue = useTranslations("venue");
+  const updated = formatUpdatedDate(venue.updated_at);
 
   const rows = [
     { icon: Tag, label: t("category"), value: venue.category },
@@ -41,8 +54,6 @@ export function VenueQuickFacts({ venue }: VenueQuickFactsProps) {
     <section
       className="card-elevated p-6 rounded-xl"
       aria-labelledby="quick-facts-heading"
-      itemScope
-      itemType="https://schema.org/LocalBusiness"
     >
       <h2 id="quick-facts-heading" className="text-lg font-bold mb-4 font-headline">
         {t("title")}
@@ -68,6 +79,14 @@ export function VenueQuickFacts({ venue }: VenueQuickFactsProps) {
           </tbody>
         </table>
       </div>
+      {updated && (
+        <p className="mt-4 pt-3 border-t border-border/40 text-xs text-muted-foreground flex items-center gap-1.5">
+          <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden />
+          <time dateTime={updated.iso}>
+            {tVenue("lastUpdated", { date: updated.display })}
+          </time>
+        </p>
+      )}
     </section>
   );
 }
