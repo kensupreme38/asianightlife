@@ -40,7 +40,15 @@
     "description": "Забронируйте сейчас в лучших клубах, KTV и концертных залах Юго-Восточной Азии.",
     "specialWeekendOffer": "Специальное предложение на выходные",
     "weekendSubtitle": "Скидка 30% на бронирование до 18:00",
-    "weekendDescription": "Не упустите возможность посетить удивительные развлекательные заведения."
+    "weekendDescription": "Не упустите возможность посетить удивительные развлекательные заведения.",
+    "badge": "Платформа №1 ночной жизни Азии",
+    "headline": "Платформа №1 для бронирования ночной жизни Азии",
+    "subheadline": "Бронируйте проверенные KTV, клубы, лайв-хаусы и VIP-лаунджи в Сингапуре, Вьетнаме, Таиланде и Малайзии.",
+    "bookNow": "Забронировать",
+    "exploreCities": "Города",
+    "whatsappConcierge": "WhatsApp-консьерж",
+    "telegramConcierge": "Telegram-консьерж",
+    "whatsappDefaultMessage": "Здравствуйте, Asia Night Life! Хочу забронировать заведение. Поможете?"
   },
   "bookingGuide": {
     "title": "Руководство по бронированию",
@@ -104,7 +112,17 @@
     "premiumSound": "Премиум звук",
     "vipRooms": "VIP комнаты",
     "cardPayment": "Оплата картой",
-    "discover": "Откройте для себя {venueName} - {address}"
+    "discover": "Откройте для себя {venueName} - {address}",
+    "lastUpdated": "Последнее обновление: {date}",
+    "quickFacts": {
+      "title": "Кратко о заведении",
+      "category": "Тип заведения",
+      "startingPrice": "Цена от",
+      "hours": "Часы работы",
+      "address": "Адрес",
+      "booking": "Бронирование",
+      "contactConcierge": "Уточните цены у консьержа"
+    }
   },
   "dj": {
     "title": "Голосование за DJ",
@@ -166,7 +184,14 @@
     "wikiGuides": "Wiki и гиды по nightlife",
     "blog": "Блог о nightlife",
     "tripPackages": "Пакеты перелёт + nightlife",
-    "bookNow": "Забронировать"
+    "bookNow": "Забронировать",
+    "legal": "Правовая информация",
+    "about": "О нас",
+    "contact": "Контакты",
+    "bookingPolicy": "Политика бронирования",
+    "terms": "Условия использования",
+    "privacy": "Политика конфиденциальности",
+    "copyright": "© {year} Asia Night Life. Все права защищены."
   },
   "city": {
     "bookNow": "Забронировать",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "Не удалось обновить профиль участника команды",
     "profileCreateFailed": "Не удалось создать профиль участника команды",
     "editProfile": "Редактировать профиль"
+  },
+  "trust": {
+    "needHelp": "Нужна помощь с бронированием?",
+    "conciergeDesc": "Наш WhatsApp-консьерж на связи 24/7",
+    "whatsappMessage": "Здравствуйте, Asia Night Life! Нужна помощь с бронированием."
   }
 }
-

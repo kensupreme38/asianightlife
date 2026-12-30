@@ -40,7 +40,6 @@ export function LogoImage({
       className={className}
       loading={loading}
       onError={() => setHasError(true)}
-      unoptimized
     />
   );
 }

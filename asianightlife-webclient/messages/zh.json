@@ -40,7 +40,15 @@
     "description": "立即预订东南亚顶级俱乐部、KTV和现场音乐场所。",
     "specialWeekendOffer": "特别周末优惠",
     "weekendSubtitle": "晚上6点前预订可享受30%折扣",
-    "weekendDescription": "不要错过体验精彩娱乐场所的机会。"
+    "weekendDescription": "不要错过体验精彩娱乐场所的机会。",
+    "badge": "亚洲第一夜生活平台",
+    "headline": "亚洲第一夜生活预订平台",
+    "subheadline": "预订新加坡、越南、泰国和马来西亚精选KTV、夜店、Live House与VIP包厢。",
+    "bookNow": "立即预订",
+    "exploreCities": "探索城市",
+    "whatsappConcierge": "WhatsApp 礼宾",
+    "telegramConcierge": "Telegram 礼宾",
+    "whatsappDefaultMessage": "你好 Asia Night Life！我想预订夜生活场所，请问可以帮忙吗？"
   },
   "bookingGuide": {
     "title": "预订指南",
@@ -104,7 +112,17 @@
     "premiumSound": "优质音响",
     "vipRooms": "VIP房间",
     "cardPayment": "刷卡支付",
-    "discover": "探索{venueName} - {address}"
+    "discover": "探索{venueName} - {address}",
+    "lastUpdated": "信息最后更新：{date}",
+    "quickFacts": {
+      "title": "场所速览",
+      "category": "场所类型",
+      "startingPrice": "参考起价",
+      "hours": "营业时间",
+      "address": "地址",
+      "booking": "预订方式",
+      "contactConcierge": "联系礼宾获取报价"
+    }
   },
   "dj": {
     "title": "DJ投票",
@@ -166,7 +184,14 @@
     "wikiGuides": "夜生活百科与指南",
     "blog": "夜生活博客",
     "tripPackages": "机票+夜生活套餐",
-    "bookNow": "立即预订"
+    "bookNow": "立即预订",
+    "legal": "法律与信任",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "bookingPolicy": "预订政策",
+    "terms": "服务条款",
+    "privacy": "隐私政策",
+    "copyright": "© {year} Asia Night Life. 保留所有权利。"
   },
   "city": {
     "bookNow": "立即预订",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "更新团队成员资料失败",
     "profileCreateFailed": "创建团队成员资料失败",
     "editProfile": "编辑资料"
+  },
+  "trust": {
+    "needHelp": "需要预订帮助？",
+    "conciergeDesc": "我们的 WhatsApp 礼宾团队 24/7 在线为您服务",
+    "whatsappMessage": "你好 Asia Night Life！我需要夜生活预订协助。"
   }
 }
-

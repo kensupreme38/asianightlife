@@ -40,7 +40,15 @@
     "description": "東南アジアのトップクラブ、KTV、ライブハウスを今すぐ予約。",
     "specialWeekendOffer": "特別週末オファー",
     "weekendSubtitle": "午後6時前の予約で30%オフ",
-    "weekendDescription": "素晴らしいエンターテインメント会場を体験する機会をお見逃しなく。"
+    "weekendDescription": "素晴らしいエンターテインメント会場を体験する機会をお見逃しなく。",
+    "badge": "アジアNo.1ナイトライフプラットフォーム",
+    "headline": "アジアNo.1ナイトライフ予約プラットフォーム",
+    "subheadline": "シンガポール、ベトナム、タイ、マレーシアの厳選KTV、クラブ、ライブハウス、VIPラウンジを予約。",
+    "bookNow": "今すぐ予約",
+    "exploreCities": "都市を探す",
+    "whatsappConcierge": "WhatsAppコンシェルジュ",
+    "telegramConcierge": "Telegramコンシェルジュ",
+    "whatsappDefaultMessage": "こんにちはAsia Night Life！ナイトライフ会場の予約をお願いしたいです。"
   },
   "bookingGuide": {
     "title": "予約ガイド",
@@ -104,7 +112,17 @@
     "premiumSound": "プレミアムサウンド",
     "vipRooms": "VIPルーム",
     "cardPayment": "カード決済",
-    "discover": "{venueName} - {address}を発見"
+    "discover": "{venueName} - {address}を発見",
+    "lastUpdated": "掲載情報最終更新：{date}",
+    "quickFacts": {
+      "title": "店舗クイック情報",
+      "category": "業態",
+      "startingPrice": "目安料金",
+      "hours": "営業時間",
+      "address": "住所",
+      "booking": "予約",
+      "contactConcierge": "料金はコンシェルジュにお問い合わせください"
+    }
   },
   "dj": {
     "title": "DJ投票",
@@ -166,7 +184,14 @@
     "wikiGuides": "ナイトライフWiki & ガイド",
     "blog": "ナイトライフブログ",
     "tripPackages": "フライト+ナイトライフパッケージ",
-    "bookNow": "今すぐ予約"
+    "bookNow": "今すぐ予約",
+    "legal": "規約・信頼情報",
+    "about": "私たちについて",
+    "contact": "お問い合わせ",
+    "bookingPolicy": "予約ポリシー",
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "copyright": "© {year} Asia Night Life. All rights reserved."
   },
   "city": {
     "bookNow": "今すぐ予約",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "チームメンバーのプロフィールの更新に失敗しました",
     "profileCreateFailed": "チームメンバーのプロフィールの作成に失敗しました",
     "editProfile": "プロフィールを編集"
+  },
+  "trust": {
+    "needHelp": "予約でお困りですか？",
+    "conciergeDesc": "WhatsAppコンシェルジュが24時間対応しています",
+    "whatsappMessage": "こんにちはAsia Night Life！ナイトライフ予約の相談をしたいです。"
   }
 }
-

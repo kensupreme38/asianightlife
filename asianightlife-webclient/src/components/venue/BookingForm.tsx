@@ -168,7 +168,6 @@ export const BookingForm = ({
                 className="object-cover rounded"
                 onError={() => setLogoError(true)}
                 loading="lazy"
-                unoptimized
               />
             )}
             <DialogTitle className="text-2xl font-bold">

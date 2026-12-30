@@ -40,7 +40,15 @@
     "description": "동남아시아 최고의 클럽, KTV, 라이브 하우스를 지금 예약하세요.",
     "specialWeekendOffer": "특별 주말 할인",
     "weekendSubtitle": "오후 6시 이전 예약 시 30% 할인",
-    "weekendDescription": "놀라운 엔터테인먼트 장소를 경험할 기회를 놓치지 마세요."
+    "weekendDescription": "놀라운 엔터테인먼트 장소를 경험할 기회를 놓치지 마세요.",
+    "badge": "아시아 1위 나이트라이프 플랫폼",
+    "headline": "아시아 1위 나이트라이프 예약 플랫폼",
+    "subheadline": "싱가포르, 베트남, 태국, 말레이시아의 검증된 KTV, 클럽, 라이브하우스, VIP 라운지를 예약하세요.",
+    "bookNow": "지금 예약",
+    "exploreCities": "도시 둘러보기",
+    "whatsappConcierge": "WhatsApp 컨시어지",
+    "telegramConcierge": "Telegram 컨시어지",
+    "whatsappDefaultMessage": "안녕하세요 Asia Night Life! 나이트라이프 장소 예약을 도와주실 수 있나요?"
   },
   "bookingGuide": {
     "title": "예약 가이드",
@@ -104,7 +112,17 @@
     "premiumSound": "프리미엄 사운드",
     "vipRooms": "VIP 룸",
     "cardPayment": "카드 결제",
-    "discover": "{venueName} - {address} 발견"
+    "discover": "{venueName} - {address} 발견",
+    "lastUpdated": "정보 최종 업데이트: {date}",
+    "quickFacts": {
+      "title": "매장 주요 정보",
+      "category": "업종",
+      "startingPrice": "시작 가격",
+      "hours": "영업시간",
+      "address": "주소",
+      "booking": "예약",
+      "contactConcierge": "가격은 컨시어지에 문의하세요"
+    }
   },
   "dj": {
     "title": "DJ 투표",
@@ -166,7 +184,14 @@
     "wikiGuides": "나이트라이프 위키 & 가이드",
     "blog": "나이트라이프 블로그",
     "tripPackages": "항공+나이트라이프 패키지",
-    "bookNow": "지금 예약"
+    "bookNow": "지금 예약",
+    "legal": "약관 및 정책",
+    "about": "회사 소개",
+    "contact": "문의하기",
+    "bookingPolicy": "예약 정책",
+    "terms": "이용약관",
+    "privacy": "개인정보처리방침",
+    "copyright": "© {year} Asia Night Life. All rights reserved."
   },
   "city": {
     "bookNow": "지금 예약",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "팀 멤버 프로필 업데이트 실패",
     "profileCreateFailed": "팀 멤버 프로필 생성 실패",
     "editProfile": "프로필 편집"
+  },
+  "trust": {
+    "needHelp": "예약에 도움이 필요하신가요?",
+    "conciergeDesc": "WhatsApp 컨시어지가 24시간 지원합니다",
+    "whatsappMessage": "안녕하세요 Asia Night Life! 나이트라이프 예약 도움이 필요합니다."
   }
 }
-

@@ -40,7 +40,15 @@
     "description": "จองตอนนี้ที่คลับ KTV และไลฟ์เฮาส์ชั้นนำในเอเชียตะวันออกเฉียงใต้",
     "specialWeekendOffer": "ข้อเสนอสุดสัปดาห์พิเศษ",
     "weekendSubtitle": "ลด 30% สำหรับการจองก่อน 18:00 น.",
-    "weekendDescription": "อย่าพลาดโอกาสสัมผัสสถานบันเทิงที่น่าทึ่ง"
+    "weekendDescription": "อย่าพลาดโอกาสสัมผัสสถานบันเทิงที่น่าทึ่ง",
+    "badge": "แพลตฟอร์มไนท์ไลฟ์อันดับ 1 ของเอเชีย",
+    "headline": "แพลตฟอร์มจองไนท์ไลฟ์อันดับ 1 ของเอเชีย",
+    "subheadline": "จอง KTV คลับ ไลฟ์เฮาส์ และ VIP เลาจน์ที่ผ่านการคัดสรรในสิงคโปร์ เวียดนาม ไทย และมาเลเซีย",
+    "bookNow": "จองเลย",
+    "exploreCities": "สำรวจเมือง",
+    "whatsappConcierge": "คอนเซียร์จ WhatsApp",
+    "telegramConcierge": "คอนเซียร์จ Telegram",
+    "whatsappDefaultMessage": "สวัสดี Asia Night Life! ต้องการจองสถานที่ไนท์ไลฟ์ ช่วยแนะนำหน่อยได้ไหมครับ"
   },
   "bookingGuide": {
     "title": "คู่มือการจอง",
@@ -104,7 +112,17 @@
     "premiumSound": "เสียงพรีเมียม",
     "vipRooms": "ห้อง VIP",
     "cardPayment": "ชำระด้วยบัตร",
-    "discover": "ค้นพบ {venueName} - {address}"
+    "discover": "ค้นพบ {venueName} - {address}",
+    "lastUpdated": "อัปเดตข้อมูลล่าสุด: {date}",
+    "quickFacts": {
+      "title": "ข้อมูลสำคัญของสถานที่",
+      "category": "ประเภทสถานที่",
+      "startingPrice": "ราคาเริ่มต้น",
+      "hours": "เวลาเปิดทำการ",
+      "address": "ที่อยู่",
+      "booking": "การจอง",
+      "contactConcierge": "สอบถามราคาจากคอนเซียร์จ"
+    }
   },
   "dj": {
     "title": "โหวต DJ",
@@ -166,7 +184,14 @@
     "wikiGuides": "วิกิ & คู่มือไนท์ไลฟ์",
     "blog": "บล็อกไนท์ไลฟ์",
     "tripPackages": "แพ็กเกจเที่ยวบิน + ไนท์ไลฟ์",
-    "bookNow": "จองเลย"
+    "bookNow": "จองเลย",
+    "legal": "ข้อกำหนดและความน่าเชื่อถือ",
+    "about": "เกี่ยวกับเรา",
+    "contact": "ติดต่อเรา",
+    "bookingPolicy": "นโยบายการจอง",
+    "terms": "ข้อกำหนดการใช้งาน",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "copyright": "© {year} Asia Night Life. สงวนลิขสิทธิ์"
   },
   "city": {
     "bookNow": "จองเลย",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "อัปเดตโปรไฟล์สมาชิกทีมไม่สำเร็จ",
     "profileCreateFailed": "สร้างโปรไฟล์สมาชิกทีมไม่สำเร็จ",
     "editProfile": "แก้ไขโปรไฟล์"
+  },
+  "trust": {
+    "needHelp": "ต้องการความช่วยเหลือในการจอง?",
+    "conciergeDesc": "คอนเซียร์จ WhatsApp ของเราพร้อมให้บริการตลอด 24/7",
+    "whatsappMessage": "สวัสดี Asia Night Life! ต้องการความช่วยเหลือในการจองสถานที่ไนท์ไลฟ์"
   }
 }
-

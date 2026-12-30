@@ -54,7 +54,6 @@ export const WelcomeDialog = ({ open, onOpenChange }: WelcomeDialogProps) => {
                   className="object-cover rounded-lg"
                   onError={() => setLogoError(true)}
                   loading="lazy"
-                  unoptimized
                 />
               )}
               <span className="font-bold text-2xl gradient-text">

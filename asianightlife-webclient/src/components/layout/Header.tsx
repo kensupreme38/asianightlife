@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import {
@@ -116,7 +116,6 @@ const Logo = memo(
         height={height}
         className={className}
         priority
-        unoptimized
         style={{ maxWidth: "100%", height: "auto" }}
       />
     );

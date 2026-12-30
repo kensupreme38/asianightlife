@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { useState } from "react";
@@ -64,7 +64,6 @@ export const Footer = () => {
                   className="object-cover rounded"
                   onError={() => setLogoError(true)}
                   loading="lazy"
-                  unoptimized
                 />
               )}
               <span className="font-bold text-xl gradient-text">

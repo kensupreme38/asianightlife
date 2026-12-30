@@ -40,7 +40,15 @@
     "description": "Pesan sekarang di klub, KTV, dan live house teratas di Asia Tenggara.",
     "specialWeekendOffer": "Penawaran Akhir Pekan Khusus",
     "weekendSubtitle": "Diskon 30% untuk pemesanan sebelum jam 6 sore",
-    "weekendDescription": "Jangan lewatkan kesempatan untuk merasakan tempat hiburan yang luar biasa."
+    "weekendDescription": "Jangan lewatkan kesempatan untuk merasakan tempat hiburan yang luar biasa.",
+    "badge": "Platform Nightlife #1 Asia",
+    "headline": "Platform Booking Nightlife #1 di Asia",
+    "subheadline": "Pesan KTV, Klub, Live House & VIP Lounge terverifikasi di Singapura, Vietnam, Thailand & Malaysia.",
+    "bookNow": "Pesan Sekarang",
+    "exploreCities": "Jelajahi Kota",
+    "whatsappConcierge": "Concierge WhatsApp",
+    "telegramConcierge": "Concierge Telegram",
+    "whatsappDefaultMessage": "Halo Asia Night Life! Saya ingin memesan tempat nightlife. Bisa dibantu?"
   },
   "bookingGuide": {
     "title": "Panduan Pemesanan",
@@ -104,7 +112,17 @@
     "premiumSound": "Suara Premium",
     "vipRooms": "Ruang VIP",
     "cardPayment": "Pembayaran Kartu",
-    "discover": "Temukan {venueName} - {address}"
+    "discover": "Temukan {venueName} - {address}",
+    "lastUpdated": "Daftar terakhir diperbarui: {date}",
+    "quickFacts": {
+      "title": "Info Singkat Tempat",
+      "category": "Jenis tempat",
+      "startingPrice": "Harga mulai",
+      "hours": "Jam buka",
+      "address": "Alamat",
+      "booking": "Pemesanan",
+      "contactConcierge": "Hubungi concierge untuk harga"
+    }
   },
   "dj": {
     "title": "Pemungutan Suara DJ",
@@ -166,7 +184,14 @@
     "wikiGuides": "Wiki & Panduan Nightlife",
     "blog": "Blog Nightlife",
     "tripPackages": "Paket Penerbangan + Nightlife",
-    "bookNow": "Pesan Sekarang"
+    "bookNow": "Pesan Sekarang",
+    "legal": "Hukum & Kepercayaan",
+    "about": "Tentang Kami",
+    "contact": "Kontak",
+    "bookingPolicy": "Kebijakan Pemesanan",
+    "terms": "Syarat & Ketentuan",
+    "privacy": "Kebijakan Privasi",
+    "copyright": "© {year} Asia Night Life. Seluruh hak cipta dilindungi."
   },
   "city": {
     "bookNow": "Pesan Sekarang",
@@ -337,6 +362,10 @@
     "profileUpdateFailed": "Gagal memperbarui profil anggota tim",
     "profileCreateFailed": "Gagal membuat profil anggota tim",
     "editProfile": "Edit Profil"
+  },
+  "trust": {
+    "needHelp": "Butuh bantuan pemesanan?",
+    "conciergeDesc": "Concierge WhatsApp kami tersedia 24/7",
+    "whatsappMessage": "Halo Asia Night Life! Saya butuh bantuan untuk pemesanan nightlife."
   }
 }
-
