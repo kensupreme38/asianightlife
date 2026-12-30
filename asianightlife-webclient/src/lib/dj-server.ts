@@ -4,14 +4,14 @@ export interface ServerDJ {
   id: string;
   name: string;
   image_url: string;
-  bio: string | null;
+  bio?: string;
   genres: string[];
   country: string;
   votes_count: number;
   rank: number;
   created_at?: string;
   updated_at?: string | null;
-  user_id?: string | null;
+  user_id?: string;
 }
 
 /**
@@ -38,14 +38,14 @@ export async function fetchActiveDJs(): Promise<ServerDJ[]> {
           id: String(item.id),
           name: String(item.name ?? ""),
           image_url: String(item.image_url ?? ""),
-          bio: (item.bio as string) ?? null,
+          bio: (item.bio as string) || undefined,
           genres: Array.isArray(item.genres) ? (item.genres as string[]) : [],
           country: String(item.country ?? ""),
           votes_count: votes,
           rank: currentRank,
           created_at: item.created_at ? String(item.created_at) : undefined,
           updated_at: item.updated_at ? String(item.updated_at) : null,
-          user_id: item.user_id ? String(item.user_id) : null,
+          user_id: item.user_id ? String(item.user_id) : undefined,
         };
       });
     }
@@ -64,14 +64,14 @@ export async function fetchActiveDJs(): Promise<ServerDJ[]> {
       id: String(dj.id),
       name: String(dj.name ?? ""),
       image_url: String(dj.image_url ?? ""),
-      bio: (dj.bio as string) ?? null,
+      bio: (dj.bio as string) || undefined,
       genres: Array.isArray(dj.genres) ? (dj.genres as string[]) : [],
       country: String(dj.country ?? ""),
       votes_count: 0,
       rank: idx + 1,
       created_at: dj.created_at ? String(dj.created_at) : undefined,
       updated_at: dj.updated_at ? String(dj.updated_at) : null,
-      user_id: dj.user_id ? String(dj.user_id) : null,
+      user_id: dj.user_id ? String(dj.user_id) : undefined,
     }));
   } catch {
     return [];
@@ -111,14 +111,14 @@ export async function fetchDJById(id: string): Promise<ServerDJ | null> {
         id: String(djStats.id),
         name: String(djStats.name ?? ""),
         image_url: String(djStats.image_url ?? ""),
-        bio: (djStats.bio as string) ?? null,
+        bio: (djStats.bio as string) || undefined,
         genres: Array.isArray(djStats.genres) ? (djStats.genres as string[]) : [],
         country: String(djStats.country ?? ""),
         votes_count: currentVotes,
         rank: higherCount + 1,
         created_at: djStats.created_at ? String(djStats.created_at) : undefined,
         updated_at: djStats.updated_at ? String(djStats.updated_at) : null,
-        user_id: djStats.user_id ? String(djStats.user_id) : null,
+        user_id: djStats.user_id ? String(djStats.user_id) : undefined,
       };
     }
 
@@ -142,14 +142,14 @@ export async function fetchDJById(id: string): Promise<ServerDJ | null> {
       id: String(dj.id),
       name: String(dj.name ?? ""),
       image_url: String(dj.image_url ?? ""),
-      bio: (dj.bio as string) ?? null,
+      bio: (dj.bio as string) || undefined,
       genres: Array.isArray(dj.genres) ? (dj.genres as string[]) : [],
       country: String(dj.country ?? ""),
       votes_count: votesCount ?? 0,
       rank: 1,
       created_at: dj.created_at ? String(dj.created_at) : undefined,
       updated_at: dj.updated_at ? String(dj.updated_at) : null,
-      user_id: dj.user_id ? String(dj.user_id) : null,
+      user_id: dj.user_id ? String(dj.user_id) : undefined,
     };
   } catch {
     return null;

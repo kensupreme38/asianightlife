@@ -130,7 +130,7 @@ export const BookingForm = ({
     // Reset form
     setSelectedDate(new Date());
     setSelectedTime("19:00:00");
-    const referralCodeFromUrl = searchParams?.get("referral_code") || "";
+    const referralCodeFromUrl = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("referral_code") || "" : "";
     setFormData({
       fullName: "",
       phoneNumber: "",

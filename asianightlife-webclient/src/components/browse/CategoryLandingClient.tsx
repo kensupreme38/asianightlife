@@ -18,9 +18,11 @@ import { categoryBreadcrumbs } from "@/lib/breadcrumbs";
 
 interface CategoryLandingClientProps {
   category: CategoryConfig;
+  initialVenues?: Venue[];
+  initialTotal?: number;
 }
 
-export function CategoryLandingClient({ category }: CategoryLandingClientProps) {
+export function CategoryLandingClient({ category, initialVenues, initialTotal }: CategoryLandingClientProps) {
   const t = useTranslations();
 
   const whatsappMsg = whatsappMessageUrl(

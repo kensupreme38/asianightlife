@@ -20,9 +20,11 @@ import { cityBreadcrumbs } from "@/lib/breadcrumbs";
 
 interface CityLandingClientProps {
   city: CityConfig;
+  initialVenues?: Venue[];
+  initialTotal?: number;
 }
 
-export function CityLandingClient({ city }: CityLandingClientProps) {
+export function CityLandingClient({ city, initialVenues, initialTotal }: CityLandingClientProps) {
   const t = useTranslations();
   const heroImage = getImage("hero-banner");
 
