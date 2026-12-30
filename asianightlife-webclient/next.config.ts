@@ -97,6 +97,28 @@ const nextConfig: NextConfig = {
   },
   // Performance optimizations for Core Web Vitals
   poweredByHeader: false,
+  // Ensure search engines, AI crawlers, and social unfurlers receive metadata in <head> rather than streamed into <body>
+  htmlLimitedBots: /Googlebot|bingbot|GPTBot|OAI-SearchBot|ChatGPT-User|PerplexityBot|ClaudeBot|Applebot|DuckDuckBot|YandexBot|facebookexternalhit|Twitterbot|LinkedInBot|Slackbot|TelegramBot|WhatsApp|curl/i,
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.asianightlife.sg" }],
+        destination: "https://asianightlife.sg/:path*",
+        permanent: true,
+      },
+      {
+        source: "/en",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/en/:path*",
+        destination: "/:path*",
+        permanent: true,
+      },
+    ];
+  },
   reactStrictMode: true,
   // Bundle optimization
   webpack: (config, { dev, isServer }) => {

@@ -1,20 +1,40 @@
-import { type NextRequest, NextResponse } from 'next/server';
-import { updateSession } from '@/utils/supabase/middleware';
-import createMiddleware from 'next-intl/middleware';
-import { routing } from './i18n/routing';
+import { type NextRequest, NextResponse } from "next/server";
+import { updateSession } from "@/utils/supabase/middleware";
+import createMiddleware from "next-intl/middleware";
+import { routing } from "./i18n/routing";
+import { splitLocalePath } from "@/lib/auth-redirect";
 
 const intlMiddleware = createMiddleware(routing);
+
+function isProtectedPath(pathname: string): boolean {
+  const { pathWithoutLocale } = splitLocalePath(pathname);
+  return (
+    pathWithoutLocale.startsWith("/employee") ||
+    pathWithoutLocale.startsWith("/dj/profile") ||
+    pathWithoutLocale.startsWith("/auth") ||
+    pathWithoutLocale === "/login"
+  );
+}
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Skip middleware for sitemap.xml and robots.txt
-  if (pathname === '/sitemap.xml' || pathname === '/robots.txt') {
+  // Skip middleware for static metadata / PWA / GEO files
+  if (
+    pathname === "/sitemap.xml" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sw.js" ||
+    pathname === "/manifest.json" ||
+    pathname === "/llms.txt" ||
+    pathname === "/llms-full.txt" ||
+    pathname === "/opengraph-image" ||
+    pathname === "/twitter-image"
+  ) {
     return NextResponse.next();
   }
 
   // Skip locale prefixing for /auth routes (OAuth callbacks don't need locale)
-  if (pathname.startsWith('/auth')) {
+  if (pathname.startsWith("/auth")) {
     return updateSession(request);
   }
 
@@ -26,9 +46,16 @@ export async function middleware(request: NextRequest) {
     return intlResponse;
   }
 
-  // If intl middleware rewrote the URL (e.g. / -> /en internally),
-  // we must run Supabase auth on the rewritten request, not the original.
-  // Copy intl rewrite headers into the Supabase response.
+  // Only run Supabase session refresh on protected routes or when user has an auth cookie.
+  // Skipping on anonymous public page requests avoids unnecessary DB roundtrips and allows caching.
+  const hasSupabaseCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-"));
+
+  if (!hasSupabaseCookie && !isProtectedPath(pathname)) {
+    return intlResponse ?? NextResponse.next();
+  }
+
   const supabaseResponse = await updateSession(request);
 
   // Propagate intl headers (rewrite, locale, etc.) onto the Supabase response
@@ -43,6 +70,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|api|sitemap\\.xml|robots\\.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    "/((?!_next/static|_next/image|favicon\.ico|api|sitemap\.xml|robots\.txt|sw\.js|manifest\.json|llms\.txt|llms-full\.txt|opengraph-image|twitter-image|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|js|json|txt|xml)$).*)",
   ],
 };

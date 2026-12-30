@@ -4,8 +4,8 @@ import { routing } from "@/i18n/routing";
 export const SITE_URL = "https://asianightlife.sg";
 const baseUrl = SITE_URL;
 
-// Map locale codes to BCP 47 language codes for hreflang
-const localeToLanguage: Record<string, string> = {
+// Map locale codes to BCP 47 language codes for hreflang and <html lang>
+export const localeToLanguage: Record<string, string> = {
   en: "en",
   vi: "vi",
   zh: "zh-Hans",
@@ -15,6 +15,30 @@ const localeToLanguage: Record<string, string> = {
   ru: "ru",
   th: "th",
 };
+
+export function localeToHtmlLang(locale: string): string {
+  return localeToLanguage[locale] || "en";
+}
+
+/** Build locale-aware path respecting localePrefix: 'as-needed' */
+export function buildLocalePath(locale: string, barePath: string = ""): string {
+  const normalized =
+    !barePath || barePath === "/"
+      ? ""
+      : barePath.startsWith("/")
+      ? barePath
+      : `/${barePath}`;
+  if (locale === routing.defaultLocale) {
+    return normalized || "/";
+  }
+  return `/${locale}${normalized}`;
+}
+
+/** Build full locale-aware URL */
+export function buildLocaleUrl(locale: string, barePath: string = ""): string {
+  const lp = buildLocalePath(locale, barePath);
+  return lp === "/" ? baseUrl : `${baseUrl}${lp}`;
+}
 
 /** Metadata for pages that must not appear in search results */
 export const privatePageRobots: Metadata["robots"] = {
@@ -49,46 +73,53 @@ function stripLocalePrefix(path: string, locale: string): string {
 }
 
 /**
- * Generate hreflang alternates for all locales
- * Respects localePrefix: 'as-needed' — default locale (en) has no prefix
+ * Generate self-canonical and hreflang alternates for all locales.
+ * Respects localePrefix: 'as-needed' — default locale (en) has no prefix.
  */
-export function generateHreflangAlternates(path: string = ""): Metadata["alternates"] {
+export function generateHreflangAlternates(
+  path: string = "",
+  explicitLocale?: string
+): Metadata["alternates"] {
   const defaultLocale = routing.defaultLocale;
 
-  // Normalize path: strip any locale prefix to get the bare path
+  // Detect locale from path if not explicitly provided
+  let detectedLocale: string = explicitLocale || defaultLocale;
   let barePath = path;
-  for (const locale of routing.locales) {
-    if (path.startsWith(`/${locale}/`) || path === `/${locale}`) {
-      barePath = stripLocalePrefix(path, locale);
+  for (const loc of routing.locales) {
+    if (path.startsWith(`/${loc}/`) || path === `/${loc}`) {
+      if (!explicitLocale) detectedLocale = loc;
+      barePath = stripLocalePrefix(path, loc);
       break;
     }
   }
 
-  // Canonical is the default locale URL (no prefix for 'as-needed')
-  const canonicalPath = barePath === "/" ? "" : barePath;
+  const normalizedBare = !barePath || barePath === "/" ? "" : barePath.startsWith("/") ? barePath : `/${barePath}`;
+
+  // Self-canonical for the current locale
+  const selfPath =
+    detectedLocale === defaultLocale
+      ? normalizedBare
+      : `/${detectedLocale}${normalizedBare}`;
+
   const alternates: Metadata["alternates"] = {
-    canonical: `${baseUrl}${canonicalPath}`,
+    canonical: `${baseUrl}${selfPath}`,
     languages: {},
   };
 
   // Generate hreflang for each locale
-  routing.locales.forEach((locale) => {
-    // Default locale uses no prefix (as-needed)
-    const localePath = locale === defaultLocale
-      ? canonicalPath
-      : `/${locale}${canonicalPath}`;
-
-    alternates.languages![localeToLanguage[locale] || locale] = `${baseUrl}${localePath}`;
+  routing.locales.forEach((loc) => {
+    const locPath = loc === defaultLocale ? normalizedBare : `/${loc}${normalizedBare}`;
+    alternates.languages![localeToLanguage[loc] || loc] = `${baseUrl}${locPath}`;
   });
 
   // x-default points to the default locale URL (no prefix)
-  alternates.languages!["x-default"] = `${baseUrl}${canonicalPath}`;
+  alternates.languages!["x-default"] = `${baseUrl}${normalizedBare}`;
 
   return alternates;
 }
 
 /**
- * Generate metadata with hreflang for a specific page
+ * Generate metadata with self-canonical and hreflang for a specific page
  */
 export function generatePageMetadata({
   locale,
@@ -96,6 +127,8 @@ export function generatePageMetadata({
   title,
   description,
   keywords,
+  robots,
+  canonicalBarePath,
   openGraph,
   twitter,
 }: {
@@ -104,11 +137,14 @@ export function generatePageMetadata({
   title: string;
   description: string;
   keywords?: string;
+  robots?: Metadata["robots"];
+  /** Optional override for canonical bare path (e.g. consolidating duplicate country/city pages) */
+  canonicalBarePath?: string;
   openGraph?: {
     title?: string;
     description?: string;
     images?: string[];
-    type?: "website" | "article";
+    type?: "website" | "article" | "profile";
   };
   twitter?: {
     card?: "summary" | "summary_large_image";
@@ -117,32 +153,41 @@ export function generatePageMetadata({
     images?: string[];
   };
 }): Metadata {
-  const defaultLocale = routing.defaultLocale;
-  // Bare path without locale prefix
-  const barePath = path.startsWith(`/${locale}`) ? path.slice(`/${locale}`.length) || "/" : path;
-  // URL for this locale (default locale has no prefix)
-  const localePath = locale === defaultLocale ? barePath : `/${locale}${barePath}`;
+  const barePath = path.startsWith(`/${locale}`)
+    ? path.slice(`/${locale}`.length) || "/"
+    : path;
+
+  const fullUrl = buildLocaleUrl(locale, canonicalBarePath ?? barePath);
+  const alternates = generateHreflangAlternates(canonicalBarePath ?? barePath, locale);
+  const defaultOgImage = `${baseUrl}/opengraph-image`;
 
   return {
     metadataBase: new URL(baseUrl),
     title,
     description,
     keywords,
-    alternates: generateHreflangAlternates(localePath),
+    ...(robots ? { robots } : {}),
+    alternates,
     openGraph: {
       title: openGraph?.title || title,
       description: openGraph?.description || description,
-      url: localePath,
+      url: fullUrl,
       siteName: "Asia Night Life",
       locale: localeToLanguage[locale] || locale,
       type: openGraph?.type || "website",
-      images: openGraph?.images && openGraph.images.length > 0 ? openGraph.images : ["/logo.jpg"],
+      images:
+        openGraph?.images && openGraph.images.length > 0
+          ? openGraph.images
+          : [{ url: defaultOgImage, width: 1200, height: 630, alt: "Asia Night Life" }],
     },
     twitter: {
       card: twitter?.card || "summary_large_image",
       title: twitter?.title || title,
       description: twitter?.description || description,
-      images: twitter?.images && twitter.images.length > 0 ? twitter.images : ["/logo.jpg"],
+      images:
+        twitter?.images && twitter.images.length > 0
+          ? twitter.images
+          : [defaultOgImage],
     },
   };
 }
@@ -158,4 +203,3 @@ export function getAllLocalePaths(path: string): string[] {
     return `/${locale}${path}`;
   });
 }
-
