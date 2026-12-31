@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: seo.title,
       description: seo.description,
       type: "website",
-      images: v.main_image_url ? [v.main_image_url] : [],
+      images: [`${SITE_URL}/api/og?title=${encodeURIComponent(v.name)}&subtitle=${encodeURIComponent(`${v.category} in ${city.name}, ${v.country}`)}&badge=${encodeURIComponent(city.name)}`],
     },
   });
 }

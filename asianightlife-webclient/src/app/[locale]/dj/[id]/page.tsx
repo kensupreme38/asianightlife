@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import DJDetailClient from "@/components/dj/DJDetailClient";
-import { buildLocaleUrl, generatePageMetadata } from "@/lib/seo";
+import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { fetchDJById } from "@/lib/dj-server";
 
 export const revalidate = 300;
@@ -43,14 +43,14 @@ export async function generateMetadata({
     openGraph: {
       title,
       description: description.slice(0, 160),
-      images: dj.image_url ? [dj.image_url] : [],
+      images: [`${SITE_URL}/api/og?title=${encodeURIComponent(dj.name)}&subtitle=${encodeURIComponent(dj.genres.length > 0 ? `DJ • ${dj.genres.join(", ")}` : "Verified DJ Profile on Asia Night Life")}&badge=${encodeURIComponent(dj.country || "DJ Profile")}`],
       type: "profile",
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: description.slice(0, 160),
-      images: dj.image_url ? [dj.image_url] : [],
+      images: [`${SITE_URL}/api/og?title=${encodeURIComponent(dj.name)}&subtitle=${encodeURIComponent(dj.genres.length > 0 ? `DJ • ${dj.genres.join(", ")}` : "Verified DJ Profile on Asia Night Life")}&badge=${encodeURIComponent(dj.country || "DJ Profile")}`],
     },
   });
 }
