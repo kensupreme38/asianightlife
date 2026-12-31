@@ -19,7 +19,7 @@ export const revalidate = 300;
 
 export async function generateStaticParams() {
   try {
-    const { venues } = await fetchVenuesPage({ page: 1, pageSize: 24 });
+    const { venues } = await fetchVenuesPage({ page: 1, pageSize: 300 });
     return venues.map((venue) => {
       const path = getVenueUrl({
         slug: venue.slug,
@@ -41,6 +41,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, venueSlug, locale } = await params;
+  setRequestLocale(locale);
   const city = getCityByCode(slug);
   if (!city) {
     return {

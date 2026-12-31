@@ -3,6 +3,8 @@ import DJDetailPage, {
   generateMetadata as generateLocaleDJMetadata,
 } from "@/app/[locale]/dj/[id]/page";
 
+export const revalidate = 300;
+
 interface DJDetailPageProps {
   params: Promise<{ id: string }>;
 }
