@@ -2,19 +2,24 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import VenueDetailClient from "@/components/venue/VenueDetailClient";
 import { getCityByCode } from "@/lib/cities";
-import { getCountryById } from "@/lib/countries";
+import { getCountryById, getCountryHref } from "@/lib/countries";
 import {
   resolveVenueBySlug,
   resolveVenueRecordBySlug,
   fetchPublishedVenueReviews,
 } from "@/lib/venue-server";
+import { fetchRelatedVenuesServer } from "@/lib/venues-server-list";
 import { getVenueUrl } from "@/lib/venue-url";
-import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
+import { buildLocalePath, buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { venueSEOForLocale } from "@/lib/seo-i18n";
-import { buildVenueJsonLd, buildVenueFaqJsonLd } from "@/lib/venue-schema";
+import { buildVenueJsonLd, buildVenueFaqItems, buildVenueFaqJsonLd } from "@/lib/venue-schema";
 import type { Metadata } from "next";
 
 export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return [];
+}
 
 type Props = {
   params: Promise<{ slug: string; venueSlug: string; locale: string }>;
@@ -51,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generatePageMetadata({
     locale,
     path,
+    englishOnlyContent: true,
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
@@ -84,12 +90,22 @@ export default async function CityVenuePage({ params }: Props) {
   });
   const expectedPath = `/${slug}/${v.pathSlug}`;
   if (canonicalPath !== expectedPath) {
-    permanentRedirect(canonicalPath);
+    permanentRedirect(buildLocalePath(locale, canonicalPath));
   }
 
-  const venueUrl = buildLocaleUrl(locale, canonicalPath);
+  const venueUrl = buildLocaleUrl("en", canonicalPath);
   const homeUrl = buildLocaleUrl(locale, "");
-  const reviews = await fetchPublishedVenueReviews(v.pathSlug);
+
+  const [reviews, relatedVenues] = await Promise.all([
+    fetchPublishedVenueReviews(v.pathSlug),
+    fetchRelatedVenuesServer({
+      currentVenueId: String(venueRecord.id),
+      country: v.country,
+      cityFilterKey: city.filterKey,
+      category: v.category,
+      limit: 6,
+    }),
+  ]);
 
   const venueLd = buildVenueJsonLd({
     venue: v,
@@ -117,7 +133,7 @@ export default async function CityVenuePage({ params }: Props) {
               "@type": "ListItem" as const,
               position: 3,
               name: country.name,
-              item: buildLocaleUrl(locale, `/countries/${country.slug}`),
+              item: buildLocaleUrl(locale, getCountryHref(country.slug)),
             },
             {
               "@type": "ListItem" as const,
@@ -137,11 +153,18 @@ export default async function CityVenuePage({ params }: Props) {
     ],
   };
 
+  const faqItems = buildVenueFaqItems(v, city.name, locale);
   const faqLd = buildVenueFaqJsonLd(v, city.name, locale);
 
   return (
     <>
-      <VenueDetailClient id={venueSlug} cityCode={slug} initialVenue={venueRecord} />
+      <VenueDetailClient
+        id={venueSlug}
+        cityCode={slug}
+        initialVenue={venueRecord}
+        initialRelatedVenues={relatedVenues}
+        faqItems={faqItems}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(venueLd) }}

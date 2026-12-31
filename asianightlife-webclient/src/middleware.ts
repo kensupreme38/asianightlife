@@ -38,6 +38,34 @@ export async function middleware(request: NextRequest) {
     return updateSession(request);
   }
 
+  // Redirect ?page=N on listing routes to static ISR /page/N routes (308) when no filter/search params
+  const pageParam = request.nextUrl.searchParams.get("page");
+  if (
+    pageParam &&
+    /^\d+$/.test(pageParam) &&
+    !request.nextUrl.searchParams.has("q") &&
+    !request.nextUrl.searchParams.has("country") &&
+    !request.nextUrl.searchParams.has("city") &&
+    !request.nextUrl.searchParams.has("type") &&
+    !pathname.includes("/page/")
+  ) {
+    const pageNum = parseInt(pageParam, 10);
+    const cleanPath = pathname.replace(/\/$/, "");
+    const bare = cleanPath.replace(/^\/(en|vi|zh|id|ja|ko|ru|th)(?=\/|$)/, "");
+    const isPaginatedListing =
+      bare === "" ||
+      /^\/[a-z0-9-]+-nightlife$/.test(bare) ||
+      /^\/countries\/[a-z0-9-]+$/.test(bare) ||
+      /^\/categories\/[a-z0-9-]+$/.test(bare);
+    if (isPaginatedListing && pageNum >= 1) {
+      const targetUrl = request.nextUrl.clone();
+      targetUrl.searchParams.delete("page");
+      targetUrl.pathname =
+        pageNum === 1 ? (cleanPath || "/") : `${cleanPath}/page/${pageNum}`;
+      return NextResponse.redirect(targetUrl, 308);
+    }
+  }
+
   // Handle i18n routing first
   const intlResponse = intlMiddleware(request);
 

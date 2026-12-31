@@ -61,9 +61,15 @@ function HomeParamsSync({
 const HomeClient = ({
   initialVenues,
   initialTotal,
+  initialPage = 1,
+  initialCountryCounts,
+  initialCityCounts,
 }: {
   initialVenues?: Venue[];
   initialTotal?: number;
+  initialPage?: number;
+  initialCountryCounts?: Record<string, number>;
+  initialCityCounts?: Record<string, number>;
 }) => {
   const [isWelcomeDialogOpen, setWelcomeDialogOpen] = useState(false);
   const [filters, setFilters] = useState<HomeFilters>({
@@ -138,6 +144,9 @@ const HomeClient = ({
         onSearchChange={handleSearchChange}
         initialVenues={initialVenues}
         initialTotal={initialTotal}
+        initialPage={initialPage}
+        initialCountryCounts={initialCountryCounts}
+        initialCityCounts={initialCityCounts}
       />
       <WelcomeDialog
         open={isWelcomeDialogOpen}

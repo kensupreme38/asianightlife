@@ -22,6 +22,8 @@ interface VenueGridProps {
   initialVenues?: Venue[];
   initialTotal?: number;
   initialPage?: number;
+  /** Base path for static ISR pagination routes (e.g. "" for /page/2, "/singapore-nightlife" for /singapore-nightlife/page/2) */
+  paginationBasePath?: string;
 }
 
 const ITEMS_PER_PAGE = 12;
@@ -40,6 +42,7 @@ export const VenueGrid = ({
   initialVenues,
   initialTotal,
   initialPage = 1,
+  paginationBasePath,
 }: VenueGridProps) => {
   const t = useTranslations();
   const isMobile = useIsMobile();
@@ -150,6 +153,17 @@ export const VenueGrid = ({
 
   const buildPageHref = useCallback(
     (page: number) => {
+      if (paginationBasePath !== undefined) {
+        const base = paginationBasePath === "/" ? "" : paginationBasePath;
+        const target = page <= 1 ? (base || "/") : `${base}/page/${page}`;
+        const params =
+          typeof window !== "undefined"
+            ? new URLSearchParams(window.location.search)
+            : new URLSearchParams();
+        params.delete("page");
+        const qs = params.toString();
+        return qs ? `${target}?${qs}` : target;
+      }
       const params =
         typeof window !== "undefined"
           ? new URLSearchParams(window.location.search)
@@ -162,10 +176,17 @@ export const VenueGrid = ({
       const qs = params.toString();
       return qs ? `${pathname}?${qs}` : pathname;
     },
-    [pathname]
+    [pathname, paginationBasePath]
   );
 
   const handlePageChange = (page: number, e?: React.MouseEvent) => {
+    if (paginationBasePath !== undefined && page >= 1 && page <= totalPages) {
+      // Let native <Link> navigation route to the ISR /page/N URL when triggered by click
+      if (!e) {
+        router.push(buildPageHref(page));
+      }
+      return;
+    }
     if (e) e.preventDefault();
     if (page >= 1 && page <= totalPages) {
       if (typeof window !== "undefined") {

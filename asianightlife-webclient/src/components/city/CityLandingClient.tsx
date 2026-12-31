@@ -22,9 +22,10 @@ interface CityLandingClientProps {
   city: CityConfig;
   initialVenues?: Venue[];
   initialTotal?: number;
+  initialPage?: number;
 }
 
-export function CityLandingClient({ city, initialVenues, initialTotal }: CityLandingClientProps) {
+export function CityLandingClient({ city, initialVenues, initialTotal, initialPage = 1 }: CityLandingClientProps) {
   const t = useTranslations();
   const heroImage = getImage("hero-banner");
 
@@ -117,6 +118,8 @@ export function CityLandingClient({ city, initialVenues, initialTotal }: CityLan
             ignoreUrlPage
             initialVenues={initialVenues}
             initialTotal={initialTotal}
+            initialPage={initialPage}
+            paginationBasePath={`/${city.slug}`}
           />
         </section>
 

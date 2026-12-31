@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { CityLandingClient } from "@/components/city/CityLandingClient";
 import { CITY_SLUGS, getCityBySlug } from "@/lib/cities";
-import { getCountryById } from "@/lib/countries";
+import { getCountryById, getCountryHref } from "@/lib/countries";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { generateCitySEOContent } from "@/lib/seo-content";
@@ -30,6 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const { total } = await fetchVenuesPage({
+    country: city.country,
+    city: city.filterKey,
+    page: 1,
+    pageSize: 1,
+  });
+  const isComingSoon = total === 0;
   const seo = generateCitySEOContent(city, locale);
   return generatePageMetadata({
     locale,
@@ -37,6 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords.join(", "),
+    ...(isComingSoon ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: seo.title, description: seo.description, type: "website" },
   });
 }
@@ -98,13 +106,13 @@ export default async function CityLandingPage({ params }: Props) {
         name: "Countries",
         item: `${SITE_URL}/#country-selector`,
       },
-      ...(country
+      ...(country && getCountryHref(country.slug) !== `/${slug}`
         ? [
             {
               "@type": "ListItem" as const,
               position: 3,
               name: country.name,
-              item: buildLocaleUrl(locale, `/countries/${country.slug}`),
+              item: buildLocaleUrl(locale, getCountryHref(country.slug)),
             },
             {
               "@type": "ListItem" as const,

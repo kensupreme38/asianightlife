@@ -12,6 +12,7 @@ interface RelatedVenuesProps {
   category?: string;
   country?: string;
   initialLimit?: number;
+  initialVenues?: Venue[];
 }
 
 function mapApiVenueToVenue(venue: any): Venue {
@@ -42,11 +43,13 @@ export const RelatedVenues = ({
   category,
   country,
   initialLimit = 6,
+  initialVenues,
 }: RelatedVenuesProps) => {
   const [showAll, setShowAll] = useState(false);
-  const [allRelatedVenues, setAllRelatedVenues] = useState<Venue[]>([]);
+  const [allRelatedVenues, setAllRelatedVenues] = useState<Venue[]>(initialVenues ?? []);
 
   useEffect(() => {
+    if (initialVenues && initialVenues.length > 0) return;
     let cancelled = false;
 
     async function load() {
@@ -73,7 +76,7 @@ export const RelatedVenues = ({
     return () => {
       cancelled = true;
     };
-  }, [currentVenueId, category, country]);
+  }, [currentVenueId, category, country, initialVenues]);
 
   if (allRelatedVenues.length === 0) {
     return null;

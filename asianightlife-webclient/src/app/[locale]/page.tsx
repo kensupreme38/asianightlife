@@ -2,7 +2,7 @@ import HomeClient from "@/components/home/HomeClient";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { generatePageMetadata, SITE_URL } from "@/lib/seo";
-import { fetchVenuesPage } from "@/lib/venues-server-list";
+import { fetchVenuesPage, fetchVenueCountsSummary } from "@/lib/venues-server-list";
 import { schemaTypeForCategory } from "@/lib/venue-schema";
 import { getVenueUrl } from "@/lib/venue-url";
 
@@ -70,7 +70,10 @@ export default async function Page({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const { venues, total } = await fetchVenuesPage({ page: 1, pageSize: 12 });
+  const [{ venues, total }, countsSummary] = await Promise.all([
+    fetchVenuesPage({ page: 1, pageSize: 12 }),
+    fetchVenueCountsSummary(),
+  ]);
 
   const websiteLd = {
     "@context": "https://schema.org",
@@ -93,7 +96,7 @@ export default async function Page({
     name: "Featured Nightlife Venues — Asia Night Life",
     description: "Verified KTVs, nightclubs, live houses and VIP lounges across Southeast Asia",
     numberOfItems: venues.length,
-    itemListElement: venues.slice(0, 10).map((venue, index) => {
+    itemListElement: venues.map((venue, index) => {
       const venuePath = getVenueUrl({
         slug: venue.slug,
         name: venue.name,
@@ -126,7 +129,13 @@ export default async function Page({
 
   return (
     <>
-      <HomeClient initialVenues={venues} initialTotal={total} />
+      <HomeClient
+        initialVenues={venues}
+        initialTotal={total}
+        initialPage={1}
+        initialCountryCounts={countsSummary.byCountry}
+        initialCityCounts={countsSummary.byCitySlug}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}

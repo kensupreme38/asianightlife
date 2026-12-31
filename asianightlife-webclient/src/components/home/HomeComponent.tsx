@@ -18,6 +18,9 @@ type HomeComponentProps = {
   onSearchChange: (query: string) => void;
   initialVenues?: Venue[];
   initialTotal?: number;
+  initialPage?: number;
+  initialCountryCounts?: Record<string, number>;
+  initialCityCounts?: Record<string, number>;
 };
 
 const HomeComponent = memo(
@@ -30,6 +33,9 @@ const HomeComponent = memo(
     onSearchChange,
     initialVenues,
     initialTotal,
+    initialPage = 1,
+    initialCountryCounts,
+    initialCityCounts,
   }: HomeComponentProps) => {
     return (
       <div className="min-h-screen bg-background">
@@ -43,6 +49,7 @@ const HomeComponent = memo(
               selectedCountry={selectedCountry}
               selectedCity={selectedCity}
               selectedCategory={selectedCategory}
+              initialCountryCounts={initialCountryCounts}
             />
           </section>
           <section id="venue-listings" aria-label="Venue listings">
@@ -54,9 +61,11 @@ const HomeComponent = memo(
               onClearFilters={onClearFilters}
               initialVenues={initialVenues}
               initialTotal={initialTotal}
+              initialPage={initialPage}
+              paginationBasePath=""
             />
           </section>
-          <CitiesSection />
+          <CitiesSection initialCityCounts={initialCityCounts} />
           <LazyBookingGuide />
         </main>
         <Footer />

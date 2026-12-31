@@ -31,9 +31,19 @@ interface CountryLandingClientProps {
   country: CountryConfig;
   initialVenues?: Venue[];
   initialTotal?: number;
+  initialPage?: number;
+  initialCountryCounts?: Record<string, number>;
+  initialCityCounts?: Record<string, number>;
 }
 
-export function CountryLandingClient({ country, initialVenues, initialTotal }: CountryLandingClientProps) {
+export function CountryLandingClient({
+  country,
+  initialVenues,
+  initialTotal,
+  initialPage = 1,
+  initialCountryCounts,
+  initialCityCounts,
+}: CountryLandingClientProps) {
   const t = useTranslations();
   const stats = useVenueStats();
   const [selectedCity, setSelectedCity] = useState("all");
@@ -48,11 +58,11 @@ export function CountryLandingClient({ country, initialVenues, initialTotal }: C
     `Hi, I'd like to book nightlife in ${country.name}. Can you help?`
   );
 
-  const countryVenueCount = stats?.country_stats?.[country.name];
+  const countryVenueCount = stats?.country_stats?.[country.name] ?? initialCountryCounts?.[country.name];
 
   const getCitySubtitle = (city: BrowseCity) => {
     const count = city.statsSlug
-      ? stats?.city_stats?.[city.statsSlug]
+      ? (stats?.city_stats?.[city.statsSlug] ?? initialCityCounts?.[city.statsSlug])
       : undefined;
     if (count && count > 0) return t("cities.venueCount", { count });
     return t("home.comingSoon");
@@ -98,8 +108,8 @@ export function CountryLandingClient({ country, initialVenues, initialTotal }: C
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 1200px"
-            quality={75}
-            loading="lazy"
+            quality={70}
+            priority
           />
           <div className="absolute inset-0 bg-gradient-to-b from-background/95 via-background/85 to-background/50 md:bg-gradient-to-r md:from-background/95 md:via-background/70 md:to-background/30" />
 
@@ -221,6 +231,14 @@ export function CountryLandingClient({ country, initialVenues, initialTotal }: C
             selectedCategory={selectedCategory}
             searchQuery=""
             ignoreUrlPage
+            initialVenues={initialVenues}
+            initialTotal={initialTotal}
+            initialPage={initialPage}
+            paginationBasePath={
+              selectedCity === "all" && selectedCategory === "all"
+                ? (country.slug === "singapore" ? "/singapore-nightlife" : `/countries/${country.slug}`)
+                : undefined
+            }
             onClearFilters={() => {
               setSelectedCity("all");
               setSelectedCategory("all");

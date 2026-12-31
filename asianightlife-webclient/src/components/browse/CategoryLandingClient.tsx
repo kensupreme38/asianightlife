@@ -20,9 +20,10 @@ interface CategoryLandingClientProps {
   category: CategoryConfig;
   initialVenues?: Venue[];
   initialTotal?: number;
+  initialPage?: number;
 }
 
-export function CategoryLandingClient({ category, initialVenues, initialTotal }: CategoryLandingClientProps) {
+export function CategoryLandingClient({ category, initialVenues, initialTotal, initialPage = 1 }: CategoryLandingClientProps) {
   const t = useTranslations();
 
   const whatsappMsg = whatsappMessageUrl(
@@ -122,6 +123,8 @@ export function CategoryLandingClient({ category, initialVenues, initialTotal }:
             ignoreUrlPage
             initialVenues={initialVenues}
             initialTotal={initialTotal}
+            initialPage={initialPage}
+            paginationBasePath={`/categories/${category.slug}`}
           />
         </section>
 

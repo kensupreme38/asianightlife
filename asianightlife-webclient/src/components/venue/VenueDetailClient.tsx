@@ -15,6 +15,8 @@ import { venueBreadcrumbs } from "@/lib/breadcrumbs";
 import { Skeleton } from "@/components/ui/skeleton";
 import { generateSlug } from "@/lib/slug-utils";
 import type { VenueRecord } from "@/lib/venue-server";
+import type { Venue } from "@/hooks/use-venues";
+import type { VenueFaqItem } from "@/lib/venue-schema";
 import { getVenueUrl } from "@/lib/venue-url";
 
 // Dynamic imports for heavy components - only load when needed
@@ -47,10 +49,14 @@ const VenueDetailClient = ({
   id,
   cityCode,
   initialVenue,
+  initialRelatedVenues,
+  faqItems,
 }: {
   id: string;
   cityCode?: string;
   initialVenue?: VenueRecord;
+  initialRelatedVenues?: Venue[];
+  faqItems?: VenueFaqItem[];
 }) => {
   const t = useTranslations();
   const [apiVenue, setApiVenue] = useState<any>(initialVenue ?? null);
@@ -296,8 +302,26 @@ const VenueDetailClient = ({
               category={venue.category}
               country={venue.country}
               initialLimit={6}
+              initialVenues={initialRelatedVenues}
             />
           </section>
+
+          {/* Visible FAQ Section (matches FAQPage JSON-LD) */}
+          {faqItems && faqItems.length > 0 && (
+            <section className="mt-10 card-elevated p-6 rounded-xl" aria-labelledby="venue-faq-heading">
+              <h2 id="venue-faq-heading" className="text-xl font-bold mb-6 font-headline">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-4">
+                {faqItems.map((faq, idx) => (
+                  <div key={idx} className="border-b border-border/40 pb-4 last:border-0 last:pb-0">
+                    <h3 className="font-semibold text-base mb-1.5">{faq.question}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Contact & Location Section */}
           <section className="mt-10" aria-label="Contact and location">

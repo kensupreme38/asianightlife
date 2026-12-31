@@ -6,7 +6,7 @@ import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { generateCountrySEOContent } from "@/lib/seo-content";
 import { localizeCountry } from "@/lib/seo-i18n";
-import { fetchVenuesPage } from "@/lib/venues-server-list";
+import { fetchVenuesPage, fetchVenueCountsSummary } from "@/lib/venues-server-list";
 import type { Metadata } from "next";
 
 export const revalidate = 300;
@@ -60,11 +60,14 @@ export default async function CountryLandingPage({ params }: Props) {
   const pageUrl = buildLocaleUrl(locale, `/countries/${slug}`);
   const homeUrl = buildLocaleUrl(locale, "");
 
-  const { venues, total } = await fetchVenuesPage({
-    country: country.id,
-    page: 1,
-    pageSize: 12,
-  });
+  const [{ venues, total }, countsSummary] = await Promise.all([
+    fetchVenuesPage({
+      country: country.id,
+      page: 1,
+      pageSize: 12,
+    }),
+    fetchVenueCountsSummary(),
+  ]);
 
   const collectionLd = {
     "@context": "https://schema.org",
@@ -106,6 +109,9 @@ export default async function CountryLandingPage({ params }: Props) {
         country={localizedCountry}
         initialVenues={venues}
         initialTotal={total}
+        initialPage={1}
+        initialCountryCounts={countsSummary.byCountry}
+        initialCityCounts={countsSummary.byCitySlug}
       />
       <script
         type="application/ld+json"

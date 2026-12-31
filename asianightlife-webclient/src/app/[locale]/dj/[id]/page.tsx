@@ -7,6 +7,10 @@ import { fetchDJById } from "@/lib/dj-server";
 
 export const revalidate = 300;
 
+export async function generateStaticParams() {
+  return [];
+}
+
 interface DJDetailPageProps {
   params: Promise<{ id: string; locale: string }>;
 }
