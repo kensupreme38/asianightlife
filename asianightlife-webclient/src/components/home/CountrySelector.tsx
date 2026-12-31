@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useVenueStats } from "@/hooks/use-venue-stats";
 import { useBrowseHighlights } from "@/hooks/use-browse-highlights";
 import { BROWSE_COUNTRIES, VENUE_TYPE_GROUPS } from "@/lib/browse-cards-data";
-import { getCountrySlug } from "@/lib/countries";
+import { getCountryHref } from "@/lib/countries";
 import { getCategorySlug } from "@/lib/categories";
 import { BrowseCard, BrowseSection } from "@/components/home/BrowseCard";
 import { BrowseWidgets } from "@/components/home/BrowseWidgets";
@@ -14,12 +14,14 @@ interface CountrySelectorProps {
   selectedCountry: string;
   selectedCity: string;
   selectedCategory: string;
+  initialCountryCounts?: Record<string, number>;
 }
 
 export const CountrySelector = ({
   selectedCountry,
   selectedCity,
   selectedCategory,
+  initialCountryCounts,
 }: CountrySelectorProps) => {
   const t = useTranslations();
   const stats = useVenueStats();
@@ -29,7 +31,8 @@ export const CountrySelector = ({
   });
 
   const getCountrySubtitle = (countryName: string) => {
-    const count = stats?.country_stats?.[countryName];
+    const count =
+      stats?.country_stats?.[countryName] ?? initialCountryCounts?.[countryName];
     if (count && count > 0) return t("cities.venueCount", { count });
     return t("home.comingSoon");
   };
@@ -55,7 +58,7 @@ export const CountrySelector = ({
               subtitle={getCountrySubtitle(country.name)}
               imageUrl={country.imageUrl}
               isSelected={selectedCountry === country.id}
-              href={`/countries/${getCountrySlug(country.id)}`}
+              href={getCountryHref(country.id)}
             />
           ))}
         </BrowseSection>

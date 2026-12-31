@@ -8,7 +8,7 @@ import { CountryFlag } from "@/components/ui/country-flag";
 import { useVenueStats } from "@/hooks/use-venue-stats";
 import { Badge } from "@/components/ui/badge";
 
-export function CitiesSection() {
+export function CitiesSection({ initialCityCounts }: { initialCityCounts?: Record<string, number> } = {}) {
   const t = useTranslations();
   const stats = useVenueStats();
 
@@ -23,7 +23,7 @@ export function CitiesSection() {
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
           {CITIES.map((city) => {
-            const venueCount = stats?.city_stats?.[city.slug];
+            const venueCount = stats?.city_stats?.[city.slug] ?? initialCityCounts?.[city.slug];
             return (
               <Link
                 key={city.slug}

@@ -81,16 +81,21 @@ export const HeroBanner = () => {
             )}
             aria-hidden={index !== currentSlide}
           >
-            <Image
-              src={banner.image}
-              alt={`${banner.title} - Asia Night Life`}
-              fill
-              className="object-cover"
-              priority={index === 0}
-              fetchPriority={index === 0 ? "high" : "auto"}
-              draggable={false}
-              data-ai-hint={banner.imageHint}
-            />
+            {(index === 0 || currentSlide === index) && (
+              <Image
+                src={banner.image}
+                alt={`${banner.title} - Asia Night Life`}
+                fill
+                sizes="(max-width: 768px) 100vw, 1280px"
+                quality={70}
+                className="object-cover"
+                priority={index === 0}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                loading={index === 0 ? undefined : "lazy"}
+                draggable={false}
+                data-ai-hint={banner.imageHint}
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/70 to-background/20" />
 
             <div className="relative h-full flex items-center py-10 sm:py-12 md:py-16 min-h-[72vh] sm:min-h-[65vh] md:min-h-[65vh]">

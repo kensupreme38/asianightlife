@@ -105,7 +105,7 @@ export function countryBreadcrumbs(
   return [
     { label: labels.home, href: "/" },
     { label: labels.countries, href: "/#country-selector" },
-    { label: country.name, href: `/countries/${country.slug}` },
+    { label: country.name, href: getCountryHref(country.slug) },
   ];
 }
 
@@ -129,10 +129,10 @@ export function cityBreadcrumbs(
     { label: labels.home, href: "/" },
     { label: labels.countries, href: "/#country-selector" },
   ];
-  if (country) {
+  if (country && getCountryHref(country.slug) !== `/${city.slug}`) {
     items.push({
       label: country.name,
-      href: `/countries/${country.slug}`,
+      href: getCountryHref(country.slug),
     });
   }
   items.push({ label: city.heroTitle, href: `/${city.slug}` });
@@ -257,7 +257,7 @@ export function venueBreadcrumbs(
   if (country) {
     items.push({
       label: country.name,
-      href: `/countries/${country.slug}`,
+      href: getCountryHref(country.slug),
     });
   }
   items.push({ label: venue.name, href: venuePath });

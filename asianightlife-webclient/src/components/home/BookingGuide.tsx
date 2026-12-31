@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   MapPin,
@@ -184,7 +184,7 @@ export const BookingGuide = () => {
           <p className="text-muted-foreground">
             {t('bookingGuide.seeDetailedGuide')}{" "}
             <Link href="/guides" className="text-primary hover:underline">
-              {t('common.here')}
+              {t('cities.wikiGuides')}
             </Link>
           </p>
         </div>

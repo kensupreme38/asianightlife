@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { MapPin, type LucideIcon } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -47,14 +48,15 @@ export function BrowseCard({
       <div className="relative aspect-[16/10] w-full">
         {showImage ? (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src={imageUrl}
               alt=""
               aria-hidden
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="eager"
-              decoding="async"
+              fill
+              sizes="(max-width: 640px) 46vw, (max-width: 768px) 32vw, (max-width: 1024px) 24vw, 220px"
+              quality={65}
+              loading="lazy"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
               onError={() => setImageFailed(true)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />

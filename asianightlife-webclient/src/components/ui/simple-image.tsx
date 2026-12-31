@@ -12,6 +12,7 @@ interface SimpleImageProps {
   loading?: "lazy" | "eager";
   priority?: boolean;
   fallback?: string;
+  sizes?: string;
 }
 
 // Default placeholder image from Unsplash
@@ -27,6 +28,7 @@ export const SimpleImage = ({
   loading = "lazy",
   priority = false,
   fallback,
+  sizes,
 }: SimpleImageProps) => {
   const [imgSrc, setImgSrc] = useState(src || fallback || DEFAULT_PLACEHOLDER);
   const [hasError, setHasError] = useState(false);
@@ -161,6 +163,8 @@ export const SimpleImage = ({
         fill={fill}
         width={fill ? undefined : width}
         height={fill ? undefined : height}
+        sizes={sizes ?? (fill ? "(max-width: 640px) 48vw, (max-width: 1024px) 33vw, 25vw" : undefined)}
+        quality={70}
         className={className}
         loading={priority ? undefined : loading}
         priority={priority}

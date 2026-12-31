@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { MessageCircle, Send, Globe } from "lucide-react";
 import type { CategoryConfig } from "@/lib/categories";
 import type { Venue } from "@/hooks/use-venues";
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, getCountryHref } from "@/lib/countries";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -98,7 +98,7 @@ export function CategoryLandingClient({ category, initialVenues, initialTotal }:
             <div className="flex flex-wrap gap-2">
               {COUNTRIES.map((country) => (
                 <Button key={country.slug} variant="outline" size="sm" asChild>
-                  <Link href={`/countries/${country.slug}`}>{country.name}</Link>
+                  <Link href={getCountryHref(country.slug)}>{country.name}</Link>
                 </Button>
               ))}
             </div>
