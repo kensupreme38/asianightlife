@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { BlogDetailClient } from "@/components/blog/BlogDetailClient";
 import { fetchBlogPostBySlug, fetchBlogSlugs, fetchRelatedBlogPosts } from "@/lib/blog-db";
 import { BLOG_SLUGS } from "@/lib/blog";
@@ -19,10 +20,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await fetchBlogPostBySlug(slug);
   if (!post) return { title: "Not Found" };
 
+  const title = post.title.length > 48 ? post.title : `${post.title} | Asia Night Life`;
   return generatePageMetadata({
     locale,
     path: `/blog/${slug}`,
-    title: `${post.title} | Asia Night Life Blog`,
+    englishOnlyContent: true,
+    title,
     description: post.description,
     keywords: post.keywords.join(", "),
     openGraph: {
@@ -36,13 +39,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug, locale } = await params;
+  setRequestLocale(locale);
   const post = await fetchBlogPostBySlug(slug);
   if (!post) notFound();
 
-  const defaultLocale = "en";
-  const canonicalUrl = locale === defaultLocale
-    ? `${SITE_URL}/blog/${slug}`
-    : `${SITE_URL}/${locale}/blog/${slug}`;
+  const canonicalUrl = `${SITE_URL}/blog/${slug}`;
 
   const relatedPosts = await fetchRelatedBlogPosts(slug);
 

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { GuideDetailClient } from "@/components/guides/GuideDetailClient";
 import { GUIDE_SLUGS, getGuideBySlug } from "@/lib/guides";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generatePageMetadata({
     locale,
     path: `/guides/${slug}`,
-    title: `${guide.title} | Asia Night Life Wiki`,
+    englishOnlyContent: true,
+    title: guide.title.length > 48 ? guide.title : `${guide.title} | Asia Night Life`,
     description: guide.description,
     keywords: guide.keywords.join(", "),
     openGraph: { title: guide.title, description: guide.description, type: "article" },
@@ -28,13 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function GuidePage({ params }: Props) {
   const { slug, locale } = await params;
+  setRequestLocale(locale);
   const guide = getGuideBySlug(slug);
   if (!guide) notFound();
 
-  const defaultLocale = "en";
-  const canonicalUrl = locale === defaultLocale
-    ? `${SITE_URL}/guides/${slug}`
-    : `${SITE_URL}/${locale}/guides/${slug}`;
+  const canonicalUrl = `${SITE_URL}/guides/${slug}`;
 
   const articleLd = {
     "@context": "https://schema.org",

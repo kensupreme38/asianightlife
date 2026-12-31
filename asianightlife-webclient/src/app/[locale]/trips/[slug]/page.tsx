@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return generatePageMetadata({
     locale,
     path: `/trips/${slug}`,
-    title: `${pkg.title} | Asia Night Life`,
+    englishOnlyContent: true,
+    title: pkg.title.length > 48 ? pkg.title : `${pkg.title} | Asia Night Life`,
     description: pkg.description,
     keywords: pkg.keywords.join(", "),
     openGraph: { title: pkg.title, description: pkg.description, type: "article" },
@@ -48,7 +49,9 @@ export default async function TripPage({ params }: Props) {
     "@type": "Article",
     headline: pkg.title,
     description: pkg.description,
-    author: { "@type": "Organization", name: "Asia Night Life" },
+    datePublished: "2026-01-01",
+    dateModified: "2026-12-31",
+    author: { "@type": "Organization", name: "Asia Night Life", url: "https://asianightlife.sg" },
     publisher: { "@type": "Organization", name: "Asia Night Life" },
   };
 

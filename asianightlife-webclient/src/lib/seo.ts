@@ -129,6 +129,7 @@ export function generatePageMetadata({
   keywords,
   robots,
   canonicalBarePath,
+  englishOnlyContent,
   openGraph,
   twitter,
 }: {
@@ -140,6 +141,8 @@ export function generatePageMetadata({
   robots?: Metadata["robots"];
   /** Optional override for canonical bare path (e.g. consolidating duplicate country/city pages) */
   canonicalBarePath?: string;
+  /** When true, content is English-only: canonical points to EN URL and non-EN hreflang alternates are omitted. */
+  englishOnlyContent?: boolean;
   openGraph?: {
     title?: string;
     description?: string;
@@ -157,8 +160,13 @@ export function generatePageMetadata({
     ? path.slice(`/${locale}`.length) || "/"
     : path;
 
-  const fullUrl = buildLocaleUrl(locale, canonicalBarePath ?? barePath);
-  const alternates = generateHreflangAlternates(canonicalBarePath ?? barePath, locale);
+  const targetBare = canonicalBarePath ?? barePath;
+  const fullUrl = englishOnlyContent
+    ? buildLocaleUrl(routing.defaultLocale, targetBare)
+    : buildLocaleUrl(locale, targetBare);
+  const alternates: Metadata["alternates"] = englishOnlyContent
+    ? { canonical: fullUrl }
+    : generateHreflangAlternates(targetBare, locale);
   const defaultOgImage = `${baseUrl}/opengraph-image`;
 
   return {

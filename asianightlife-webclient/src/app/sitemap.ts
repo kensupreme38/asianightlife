@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
-import { CITY_SLUGS } from "@/lib/cities";
+import { CITIES } from "@/lib/cities";
 import { COUNTRIES } from "@/lib/countries";
 import { CATEGORY_SLUGS } from "@/lib/categories";
 import { GUIDE_SLUGS } from "@/lib/guides";
-import { fetchBlogSlugs } from "@/lib/blog-db";
-import { BLOG_SLUGS } from "@/lib/blog";
+import { fetchPublishedBlogPosts } from "@/lib/blog-db";
+import { BLOG_POSTS } from "@/lib/blog";
 import { TRAVEL_SLUGS } from "@/lib/travel-packages";
 import { getVenueUrl } from "@/lib/venue-url";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
-import { fetchVenueCountsByCountry } from "@/lib/venues-server-list";
+import { fetchVenueCountsSummary } from "@/lib/venues-server-list";
 
 const locales = routing.locales;
 const defaultLocale = routing.defaultLocale;
@@ -21,11 +21,11 @@ function localeUrl(locale: string, path: string): string {
   return `${SITE_URL}/${locale}${bare === "/" ? "" : bare}`;
 }
 
-type VenueSitemapEntry = { path: string; lastModified?: Date };
+type SitemapEntryInput = { path: string; lastModified?: Date };
 
-async function collectVenuePaths(): Promise<VenueSitemapEntry[]> {
+async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
   const seen = new Set<string>();
-  const entries: VenueSitemapEntry[] = [];
+  const entries: SitemapEntryInput[] = [];
 
   try {
     const supabase = await createVenuesReader();
@@ -38,7 +38,7 @@ async function collectVenuePaths(): Promise<VenueSitemapEntry[]> {
       const path = getVenueUrl({
         slug: venue.slug ? String(venue.slug) : undefined,
         name: String(venue.name ?? ""),
-        country: String(venue.country ?? "Singapore"),
+        country: venue.country ? String(venue.country) : "",
         address: String(venue.address ?? ""),
       });
       if (seen.has(path)) continue;
@@ -56,28 +56,47 @@ async function collectVenuePaths(): Promise<VenueSitemapEntry[]> {
   return entries;
 }
 
-async function collectBlogPaths(): Promise<{ path: string; lastModified?: Date }[]> {
-  try {
-    const slugs = await fetchBlogSlugs();
-    const merged = Array.from(new Set([...slugs, ...BLOG_SLUGS]));
-    return merged.map((slug) => ({ path: `/blog/${slug}` }));
-  } catch {
-    return BLOG_SLUGS.map((slug) => ({ path: `/blog/${slug}` }));
+async function collectBlogPaths(): Promise<SitemapEntryInput[]> {
+  const bySlug = new Map<string, Date | undefined>();
+  for (const post of BLOG_POSTS) {
+    const d = post.publishedAt ? new Date(post.publishedAt) : undefined;
+    bySlug.set(post.slug, d && !Number.isNaN(d.getTime()) ? d : undefined);
   }
+  try {
+    const posts = await fetchPublishedBlogPosts();
+    for (const post of posts) {
+      const d = post.publishedAt ? new Date(post.publishedAt) : undefined;
+      bySlug.set(post.slug, d && !Number.isNaN(d.getTime()) ? d : bySlug.get(post.slug));
+    }
+  } catch {
+    // Fallback to static BLOG_POSTS dates
+  }
+  return Array.from(bySlug.entries()).map(([slug, lastModified]) => ({
+    path: `/blog/${slug}`,
+    lastModified,
+  }));
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
   const buildDate = new Date();
 
-  // Only include countries with active venues, and exclude /countries/singapore
-  // because /singapore-nightlife is the primary canonical Singapore page.
-  const countsByCountry = await fetchVenueCountsByCountry();
+  const summary = await fetchVenueCountsSummary();
+  const countsByCountry = summary.byCountry;
+  const countsByCity = summary.byCitySlug;
+
+  // Exclude 0-venue countries and /countries/singapore (canonical is /singapore-nightlife)
   const activeCountrySlugs = COUNTRIES.filter(
     (c) => c.slug !== "singapore" && (countsByCountry[c.id] ?? 0) > 0
   ).map((c) => c.slug);
 
-  const staticPaths = [
+  // Exclude 0-venue cities (e.g. Kuching, Kota Kinabalu, Johor Bahru)
+  const activeCitySlugs = CITIES.filter(
+    (c) => (countsByCity[c.slug] ?? 0) > 0
+  ).map((c) => c.slug);
+
+  // Pages with translated UI/SEO content across all 8 locales
+  const localizedPaths = [
     "",
     "/book",
     "/guides",
@@ -89,15 +108,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
     "/privacy",
     "/booking-policy",
-    ...CITY_SLUGS.map((s) => `/${s}`),
+    ...activeCitySlugs.map((s) => `/${s}`),
     ...activeCountrySlugs.map((s) => `/countries/${s}`),
     ...CATEGORY_SLUGS.map((s) => `/categories/${s}`),
-    ...GUIDE_SLUGS.map((s) => `/guides/${s}`),
-    ...TRAVEL_SLUGS.map((s) => `/trips/${s}`),
   ];
 
   for (const locale of locales) {
-    for (const path of staticPaths) {
+    for (const path of localizedPaths) {
       entries.push({
         url: localeUrl(locale, path),
         lastModified: buildDate,
@@ -107,28 +124,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // English-only long-form content (guides, trips, blog posts, venue detail pages):
+  // emit defaultLocale (en) only until localized translations exist.
+  for (const slug of GUIDE_SLUGS) {
+    entries.push({
+      url: localeUrl(defaultLocale, `/guides/${slug}`),
+      lastModified: new Date("2026-06-19"),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
+
+  for (const slug of TRAVEL_SLUGS) {
+    entries.push({
+      url: localeUrl(defaultLocale, `/trips/${slug}`),
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    });
+  }
+
   const venuePaths = await collectVenuePaths();
   for (const { path, lastModified } of venuePaths) {
-    for (const locale of locales) {
-      entries.push({
-        url: localeUrl(locale, path),
-        lastModified: lastModified ?? buildDate,
-        changeFrequency: "weekly",
-        priority: 0.8,
-      });
-    }
+    entries.push({
+      url: localeUrl(defaultLocale, path),
+      lastModified: lastModified ?? buildDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
   }
 
   const blogPaths = await collectBlogPaths();
   for (const { path, lastModified } of blogPaths) {
-    for (const locale of locales) {
-      entries.push({
-        url: localeUrl(locale, path),
-        lastModified: lastModified ?? buildDate,
-        changeFrequency: "weekly",
-        priority: 0.75,
-      });
-    }
+    entries.push({
+      url: localeUrl(defaultLocale, path),
+      lastModified: lastModified ?? buildDate,
+      changeFrequency: "weekly",
+      priority: 0.75,
+    });
   }
 
   try {
