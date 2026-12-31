@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 import { getVenueUrl } from "@/lib/venue-url";
+import { formatOpeningHoursDisplay } from "@/lib/opening-hours";
+import { hasIndicativePrice } from "@/lib/venue-schema";
 import { fetchActiveDJs } from "@/lib/dj-server";
 
 export const revalidate = 3600;
@@ -29,15 +31,16 @@ export async function GET() {
       const path = getVenueUrl({
         slug: v.slug ? String(v.slug) : undefined,
         name: String(v.name ?? ""),
-        country: String(v.country ?? "Singapore"),
+        country: v.country ? String(v.country) : "",
         address: String(v.address ?? ""),
       });
+      const formattedHours = formatOpeningHoursDisplay(v.hours, "");
       const parts = [
         v.category ? `Category: ${v.category}` : "",
         v.country ? `Country: ${v.country}` : "",
         v.address ? `Address: ${v.address}` : "",
-        v.price ? `Price: ${v.price}` : "",
-        typeof v.hours === "string" && v.hours.trim() ? `Hours: ${v.hours.trim()}` : "",
+        hasIndicativePrice(v.price) ? `Price: ${v.price}` : "",
+        formattedHours ? `Hours: ${formattedHours}` : "",
       ].filter(Boolean);
       lines.push(`- [${v.name}](${SITE_URL}${path}) — ${parts.join(" | ")}`);
     }

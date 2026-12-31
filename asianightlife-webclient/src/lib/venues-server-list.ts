@@ -1,4 +1,4 @@
-import { matchesCity } from "@/lib/cities";
+import { CITIES, matchesCity } from "@/lib/cities";
 import { getVenueSlug } from "@/lib/slug-utils";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 import type { Venue } from "@/hooks/use-venues";
@@ -37,7 +37,6 @@ function mapRowToVenue(venue: Record<string, unknown>): Venue {
 
 /**
  * Server-side paginated venues fetcher (read-only) for SSR & ISR.
- * Matches /api/venues filtering logic so initial SSR HTML contains crawlable venue links.
  */
 export async function fetchVenuesPage({
   country,
@@ -100,26 +99,108 @@ export async function fetchVenuesPage({
   }
 }
 
+export interface VenueCountsSummary {
+  total: number;
+  byCountry: Record<string, number>;
+  byCitySlug: Record<string, number>;
+}
+
 /**
- * Count active venues per country (read-only) for sitemap & coming-soon detection.
+ * Single shared source of truth for active venue counts (used by Home, sitemap, llms.txt, llms-full.txt).
  */
-export async function fetchVenueCountsByCountry(): Promise<Record<string, number>> {
-  const counts: Record<string, number> = {};
+export async function fetchVenueCountsSummary(): Promise<VenueCountsSummary> {
+  const byCountry: Record<string, number> = {};
+  const byCitySlug: Record<string, number> = {};
+  let total = 0;
+
   try {
     const supabase = await createVenuesReader();
     const { data, error } = await supabase
       .from("venues")
-      .select("country")
+      .select("country, address")
       .eq("status", "active");
-    if (error || !data) return counts;
+    if (error || !data) return { total: 0, byCountry, byCitySlug };
+
+    total = data.length;
     for (const row of data) {
       const country = String(row.country ?? "").trim();
+      const address = String(row.address ?? "");
       if (country) {
-        counts[country] = (counts[country] || 0) + 1;
+        byCountry[country] = (byCountry[country] || 0) + 1;
+      }
+      for (const city of CITIES) {
+        if (country && city.country.toLowerCase() !== country.toLowerCase()) continue;
+        if (
+          matchesCity(address, city.filterKey) ||
+          (city.code === "singapore" && country.toLowerCase() === "singapore") ||
+          (city.code === "phnom-penh" && country.toLowerCase() === "cambodia")
+        ) {
+          byCitySlug[city.slug] = (byCitySlug[city.slug] || 0) + 1;
+          break;
+        }
       }
     }
   } catch {
-    // Return empty counts on failure
+    // Return zeros on failure
   }
-  return counts;
+
+  return { total, byCountry, byCitySlug };
+}
+
+/**
+ * Count active venues per country (read-only) for sitemap & coming-soon detection.
+ */
+export async function fetchVenueCountsByCountry(): Promise<Record<string, number>> {
+  const { byCountry } = await fetchVenueCountsSummary();
+  return byCountry;
+}
+
+/**
+ * Fetch 4-6 related active venues (same city/country, prioritizing same category) for SSR internal linking.
+ */
+export async function fetchRelatedVenuesServer({
+  currentVenueId,
+  country,
+  cityFilterKey,
+  category,
+  limit = 6,
+}: {
+  currentVenueId: string;
+  country?: string;
+  cityFilterKey?: string;
+  category?: string;
+  limit?: number;
+}): Promise<Venue[]> {
+  try {
+    const supabase = await createVenuesReader();
+    let query = supabase
+      .from("venues")
+      .select("*")
+      .eq("status", "active")
+      .neq("id", currentVenueId);
+
+    if (country && country !== "Unknown") {
+      query = query.eq("country", country);
+    }
+
+    const { data, error } = await query
+      .order("created_at", { ascending: false })
+      .limit(80);
+
+    if (error || !data?.length) return [];
+
+    const mapped = data.map((row) => mapRowToVenue(row as Record<string, unknown>));
+
+    const scored = mapped.map((v) => {
+      let score = 0;
+      if (category && v.category.toLowerCase() === category.toLowerCase()) score += 4;
+      if (cityFilterKey && matchesCity(v.address, cityFilterKey.toLowerCase())) score += 3;
+      return { venue: v, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit).map((s) => s.venue);
+  } catch {
+    return [];
+  }
 }

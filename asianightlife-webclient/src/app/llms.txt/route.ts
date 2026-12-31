@@ -2,23 +2,25 @@ import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/seo";
 import { CITIES } from "@/lib/cities";
 import { CATEGORIES } from "@/lib/categories";
-import { COUNTRIES } from "@/lib/countries";
+import { COUNTRIES, getCountryHref } from "@/lib/countries";
 import { GUIDE_SLUGS, getGuideBySlug } from "@/lib/guides";
 import { TRAVEL_PACKAGES } from "@/lib/travel-packages";
 import { WHATSAPP_DISPLAY, TELEGRAM_URL } from "@/lib/constants";
-import { fetchVenueCountsByCountry } from "@/lib/venues-server-list";
+import { fetchVenueCountsSummary } from "@/lib/venues-server-list";
 import { fetchActiveDJs } from "@/lib/dj-server";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const [countsByCountry, djs] = await Promise.all([
-    fetchVenueCountsByCountry(),
+  const [summary, djs] = await Promise.all([
+    fetchVenueCountsSummary(),
     fetchActiveDJs(),
   ]);
 
-  const totalVenues = Object.values(countsByCountry).reduce((a, b) => a + b, 0);
+  const totalVenues = summary.total;
+  const countsByCountry = summary.byCountry;
   const activeCountries = COUNTRIES.filter((c) => (countsByCountry[c.id] ?? 0) > 0);
+  const activeCities = CITIES.filter((c) => (summary.byCitySlug[c.slug] ?? 0) > 0);
 
   const lines: string[] = [
     "# Asia Night Life",
@@ -36,18 +38,15 @@ export async function GET() {
     `- Full directory export for LLMs: ${SITE_URL}/llms-full.txt`,
     "",
     "## Primary City Guides",
-    ...CITIES.map(
+    ...activeCities.map(
       (c) => `- [${c.heroTitle}](${SITE_URL}/${c.slug}): ${c.seoDescription}`
     ),
     "",
     "## Active Country Pages",
-    ...activeCountries
-      .filter((c) => c.slug !== "singapore")
-      .map(
-        (c) =>
-          `- [${c.name} Nightlife](${SITE_URL}/countries/${c.slug}): ${countsByCountry[c.id]} active venues`
-      ),
-    `- [Singapore Nightlife](${SITE_URL}/singapore-nightlife): ${countsByCountry["Singapore"] ?? 0} active venues`,
+    ...activeCountries.map(
+      (c) =>
+        `- [${c.name} Nightlife](${SITE_URL}${getCountryHref(c.id)}): ${countsByCountry[c.id]} active venues`
+    ),
     "",
     "## Venue Categories",
     ...CATEGORIES.map(

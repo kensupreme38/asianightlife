@@ -5,6 +5,7 @@ import { MapPin, Clock, MessageCircle, Send } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { BookingForm } from "@/components/venue/BookingForm";
 import { VenueQuickFacts } from "@/components/venue/VenueQuickFacts";
+import { formatOpeningHoursRows } from "@/lib/opening-hours";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
@@ -143,19 +144,12 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
           <h2 id="info-heading" className="text-lg font-bold mb-4 font-headline">Info</h2>
           <div className="space-y-4">
             <div className="space-y-2 text-muted-foreground">
-              {typeof venue.hours === "string" ? (
-                <div className="flex justify-between">
-                  <span>Monday - Sunday</span>
-                  <span className="font-medium">{venue.hours}</span>
+              {formatOpeningHoursRows(venue.hours).map(({ day, time }) => (
+                <div className="flex justify-between gap-4" key={day}>
+                  <span>{day}</span>
+                  <span className="font-medium text-right">{time}</span>
                 </div>
-              ) : (
-                Object.entries(venue.hours).map(([day, time]) => (
-                  <div className="flex justify-between" key={day}>
-                    <span>{day}</span>
-                    <span className="font-medium">{time}</span>
-                  </div>
-                ))
-              )}
+              ))}
               <div className="flex justify-between">
                 <span>Current Status</span>
                 <span

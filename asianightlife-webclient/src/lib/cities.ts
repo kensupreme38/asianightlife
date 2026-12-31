@@ -30,7 +30,7 @@ export const CITY_PATTERNS: Record<string, string[]> = {
     "ho chi minh", "hồ chí minh", "ho chi minh city", "hcm", "saigon", "sài gòn",
     "district 1", "district 3", "district 5", "district 6", "quận 1", "quận 3", "quận 5", "quận 6",
     "trần hưng đạo", "phạm viết chánh", "đề thám", "an duong vuong", "bui thi xuan",
-    "cho lon", "võ thị sáu", "hoang sa", "le thanh ton", "lê thánh tôn", "ben nghe ward", "hcmc",
+    "cho lon", "võ thị sáu", "hoang sa", "le thanh ton", "lê thánh tôn", "ben nghe ward", "bến nghé", "ben nghe", "tp.hcm", "tp hcm", "nam kỳ khởi nghĩa", "lý tự trọng", "thi sách", "hàm nghi", "calmette", "nam quốc cang", "hcmc",
   ],
   danang: ["da nang", "đà nẵng", "da nang city"],
   "nha trang": ["nha trang"],
@@ -48,6 +48,7 @@ export const CITY_PATTERNS: Record<string, string[]> = {
   "johor bahru": ["johor bahru", "jb", "johor"],
   kuching: ["kuching"],
   "kota kinabalu": ["kota kinabalu", "kk sabah"],
+  "phnom penh": ["phnom penh", "cambodia", "hun sen"],
 };
 
 export const CITIES: CityConfig[] = [
@@ -233,6 +234,26 @@ export const CITIES: CityConfig[] = [
       { question: "Where do locals go for nightlife in Hanoi?", answer: "Ta Hien (Beer Street) in the Old Quarter is iconic. For KTV and upscale venues, Ba Dinh and Tay Ho areas are popular." },
     ],
   },
+  {
+    slug: "phnom-penh-nightlife",
+    code: "phnom-penh",
+    name: "Phnom Penh",
+    country: "Cambodia",
+    countryCode: "kh",
+    flag: "🇰🇭",
+    filterKey: "phnom penh",
+    seoTitle: "Phnom Penh Nightlife – KTVs, Hotels & Clubs in Cambodia | Asia Night Life",
+    seoDescription:
+      "Explore Phnom Penh nightlife in Cambodia — verified hotels, KTV lounges and clubs with 24/7 WhatsApp concierge booking on Asia Night Life.",
+    seoKeywords: ["phnom penh nightlife", "cambodia nightlife", "nagaworld phnom penh", "phnom penh ktv"],
+    heroTitle: "Phnom Penh Nightlife",
+    heroSubtitle: "Riverside • Entertainment Resorts • KTV",
+    intro:
+      "Phnom Penh offers riverside lounges, entertainment resorts and VIP KTV venues in the heart of Cambodia. Book verified spots with Asia Night Life.",
+    faqs: [
+      { question: "How do I book nightlife venues in Phnom Penh?", answer: "Select a venue on this page and confirm via our 24/7 WhatsApp concierge for availability and VIP packages." },
+    ],
+  },
 ];
 
 export const CITY_SLUGS = CITIES.map((c) => c.slug);
@@ -255,18 +276,32 @@ export function matchesCity(address: string, filterKey: string): boolean {
 }
 
 export function detectCityFromVenue(country: string, address: string): CityConfig | undefined {
-  const countryLower = country.toLowerCase();
+  const countryLower = (country || "").trim().toLowerCase();
+  const safeAddress = address || "";
 
-  for (const city of CITIES) {
-    if (city.country.toLowerCase() !== countryLower) continue;
-    if (matchesCity(address, city.filterKey)) return city;
+  // 1. Match country + address city patterns
+  if (countryLower) {
+    for (const city of CITIES) {
+      if (city.country.toLowerCase() !== countryLower) continue;
+      if (matchesCity(safeAddress, city.filterKey)) return city;
+    }
   }
 
-  // Country-only fallback for single-city countries
-  if (countryLower === "singapore") return getCityByCode("singapore");
-  if (countryLower === "thailand" && matchesCity(address, "bangkok")) return getCityByCode("bangkok");
+  // 2. Match address city patterns regardless of country (recovers when country is missing/empty)
+  if (safeAddress) {
+    for (const city of CITIES) {
+      if (matchesCity(safeAddress, city.filterKey)) return city;
+    }
+  }
 
-  return CITIES.find((c) => c.country.toLowerCase() === countryLower);
+  // 3. Country-only fallback for known countries
+  if (countryLower === "singapore") return getCityByCode("singapore");
+  if (countryLower === "cambodia") return getCityByCode("phnom-penh");
+  if (countryLower) {
+    return CITIES.find((c) => c.country.toLowerCase() === countryLower);
+  }
+
+  return undefined;
 }
 
 export function getVenuePath(cityCode: string, venueSlug: string): string {

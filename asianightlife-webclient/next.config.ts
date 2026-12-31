@@ -115,6 +115,96 @@ const nextConfig: NextConfig = {
         destination: "/:path*",
         permanent: true,
       },
+      {
+        source: "/singapore/nagaworld",
+        destination: "/phnom-penh/nagaworld",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/nagaworld",
+        destination: "/:locale/phnom-penh/nagaworld",
+        permanent: true,
+      },
+      {
+        source: "/singapore/qui-barlounge",
+        destination: "/ho-chi-minh-city/qui-barlounge",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/qui-barlounge",
+        destination: "/:locale/ho-chi-minh-city/qui-barlounge",
+        permanent: true,
+      },
+      {
+        source: "/singapore/neighborhood-sgn",
+        destination: "/ho-chi-minh-city/neighborhood-sgn",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/neighborhood-sgn",
+        destination: "/:locale/ho-chi-minh-city/neighborhood-sgn",
+        permanent: true,
+      },
+      {
+        source: "/singapore/lolla",
+        destination: "/ho-chi-minh-city/lolla",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/lolla",
+        destination: "/:locale/ho-chi-minh-city/lolla",
+        permanent: true,
+      },
+      {
+        source: "/singapore/zion-sky-lounge-dining",
+        destination: "/ho-chi-minh-city/zion-sky-lounge-dining",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/zion-sky-lounge-dining",
+        destination: "/:locale/ho-chi-minh-city/zion-sky-lounge-dining",
+        permanent: true,
+      },
+      {
+        source: "/singapore/loco-complex",
+        destination: "/ho-chi-minh-city/loco-complex",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/loco-complex",
+        destination: "/:locale/ho-chi-minh-city/loco-complex",
+        permanent: true,
+      },
+      {
+        source: "/singapore/bodega-saigon-2-thi-sach",
+        destination: "/ho-chi-minh-city/bodega-saigon-2-thi-sach",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/bodega-saigon-2-thi-sach",
+        destination: "/:locale/ho-chi-minh-city/bodega-saigon-2-thi-sach",
+        permanent: true,
+      },
+      {
+        source: "/singapore/bam-bam",
+        destination: "/ho-chi-minh-city/bam-bam",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/bam-bam",
+        destination: "/:locale/ho-chi-minh-city/bam-bam",
+        permanent: true,
+      },
+      {
+        source: "/singapore/a-good-bar",
+        destination: "/ho-chi-minh-city/a-good-bar",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/singapore/a-good-bar",
+        destination: "/:locale/ho-chi-minh-city/a-good-bar",
+        permanent: true,
+      },
     ];
   },
   reactStrictMode: true,
@@ -427,6 +517,12 @@ const nextConfig: NextConfig = {
         hostname: "**.supabase.co",
         port: "",
         pathname: "/storage/v1/object/public/**",
+      },
+      {
+        protocol: "https",
+        hostname: "app.edm-addicts.com",
+        port: "",
+        pathname: "/**",
       }
     ],
   },

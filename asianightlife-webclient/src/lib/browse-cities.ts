@@ -41,6 +41,22 @@ export function toCityImageSlug(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
+const EXISTING_CITY_IMAGES = new Set([
+  "all-cities", "bangkok", "can-tho", "chiang-mai", "danang", "hanoi",
+  "ho-chi-minh-city", "jakarta", "johor-bahru", "kota-kinabalu", "kuala-lumpur",
+  "kuching", "manila", "nha-trang", "pattaya", "penang", "phnom-penh",
+  "phuket", "seoul", "shanghai", "singapore", "taipei", "tokyo",
+]);
+
+function resolveCityImage(cityName: string, country: string): string {
+  const slug = toCityImageSlug(cityName);
+  if (EXISTING_CITY_IMAGES.has(slug)) {
+    return browseImage("cities", slug);
+  }
+  const countrySlug = toCityImageSlug(country);
+  return browseImage("countries", countrySlug);
+}
+
 export function mergeCityBrowseData(
   filterCities: { id: string; name: string }[],
   country: string
@@ -56,7 +72,7 @@ export function mergeCityBrowseData(
       id: city.id,
       name: city.name,
       country,
-      imageUrl: browseImage("cities", toCityImageSlug(city.name)),
+      imageUrl: resolveCityImage(city.name, country),
     };
   });
 }

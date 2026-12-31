@@ -234,3 +234,18 @@ export function getCountryById(id: string): CountryConfig | undefined {
 export function getCountrySlug(countryId: string): string | undefined {
   return getCountryById(countryId)?.slug;
 }
+
+/** Canonical internal link for a country (Singapore uses /singapore-nightlife, not /countries/singapore). */
+export function getCountryHref(countryIdOrSlug: string): string {
+  const normalized = countryIdOrSlug.trim().toLowerCase();
+  if (normalized === "singapore") return "/singapore-nightlife";
+  const byId = getCountryById(countryIdOrSlug);
+  if (byId) {
+    return byId.slug === "singapore" ? "/singapore-nightlife" : `/countries/${byId.slug}`;
+  }
+  const bySlug = getCountryBySlug(normalized);
+  if (bySlug) {
+    return bySlug.slug === "singapore" ? "/singapore-nightlife" : `/countries/${bySlug.slug}`;
+  }
+  return `/countries/${normalized}`;
+}

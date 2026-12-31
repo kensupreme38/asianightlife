@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Clock, DollarSign, MapPin, Tag, Phone, Calendar } from "lucide-react";
+import { formatOpeningHoursDisplay } from "@/lib/opening-hours";
 
 interface VenueQuickFactsProps {
   venue: {
@@ -16,12 +17,7 @@ interface VenueQuickFactsProps {
   };
 }
 
-function formatHours(hours: string | Record<string, string>): string {
-  if (typeof hours === "string") return hours || "—";
-  const entries = Object.entries(hours);
-  if (!entries.length) return "—";
-  return entries.map(([day, time]) => `${day}: ${time}`).join(" · ");
-}
+
 
 function formatUpdatedDate(raw?: string | null): { iso: string; display: string } | null {
   if (!raw) return null;
@@ -41,7 +37,7 @@ export function VenueQuickFacts({ venue }: VenueQuickFactsProps) {
   const rows = [
     { icon: Tag, label: t("category"), value: venue.category },
     { icon: DollarSign, label: t("startingPrice"), value: venue.price || t("contactConcierge") },
-    { icon: Clock, label: t("hours"), value: formatHours(venue.hours) },
+    { icon: Clock, label: t("hours"), value: formatOpeningHoursDisplay(venue.hours) },
     { icon: MapPin, label: t("address"), value: venue.address || venue.country },
     {
       icon: Phone,
