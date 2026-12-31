@@ -3,12 +3,17 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import DJDetailClient from "@/components/dj/DJDetailClient";
 import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
-import { fetchDJById } from "@/lib/dj-server";
+import { fetchActiveDJs, fetchDJById } from "@/lib/dj-server";
 
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return [];
+  try {
+    const djs = await fetchActiveDJs();
+    return djs.map((dj) => ({ locale: "en", id: String(dj.id) }));
+  } catch {
+    return [];
+  }
 }
 
 interface DJDetailPageProps {

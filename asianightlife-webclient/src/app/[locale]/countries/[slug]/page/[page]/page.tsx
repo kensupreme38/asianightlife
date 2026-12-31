@@ -11,7 +11,7 @@ import { fetchVenuesPage, fetchVenueCountsSummary } from "@/lib/venues-server-li
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return [];
+  return [{ locale: "en", slug: "vietnam", page: "2" }];
 }
 
 type Props = {

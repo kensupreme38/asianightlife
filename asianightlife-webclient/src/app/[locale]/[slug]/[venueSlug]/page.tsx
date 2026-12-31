@@ -8,7 +8,7 @@ import {
   resolveVenueRecordBySlug,
   fetchPublishedVenueReviews,
 } from "@/lib/venue-server";
-import { fetchRelatedVenuesServer } from "@/lib/venues-server-list";
+import { fetchRelatedVenuesServer, fetchVenuesPage } from "@/lib/venues-server-list";
 import { getVenueUrl } from "@/lib/venue-url";
 import { buildLocalePath, buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
 import { venueSEOForLocale } from "@/lib/seo-i18n";
@@ -18,7 +18,21 @@ import type { Metadata } from "next";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return [];
+  try {
+    const { venues } = await fetchVenuesPage({ page: 1, pageSize: 24 });
+    return venues.map((venue) => {
+      const path = getVenueUrl({
+        slug: venue.slug,
+        name: venue.name,
+        country: venue.country,
+        address: venue.address,
+      });
+      const [, slug, venueSlug] = path.split("/");
+      return { locale: "en", slug: slug || "singapore", venueSlug: venueSlug || venue.slug };
+    });
+  } catch {
+    return [{ locale: "en", slug: "singapore", venueSlug: "ume-ktv" }];
+  }
 }
 
 type Props = {

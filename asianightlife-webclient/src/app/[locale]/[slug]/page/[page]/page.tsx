@@ -11,7 +11,7 @@ import { fetchVenuesPage } from "@/lib/venues-server-list";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return [];
+  return [{ locale: "en", slug: "singapore-nightlife", page: "2" }];
 }
 
 type Props = {

@@ -10,7 +10,7 @@ import { getVenueUrl } from "@/lib/venue-url";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  return [];
+  return [{ locale: "en", page: "2" }, { locale: "en", page: "3" }];
 }
 
 type Props = {
