@@ -1,3 +1,4 @@
+import { GUIDE_TRANSLATIONS_PHASE2 } from "./guides-i18n-phase2";
 export type LocalizedGuideOverride = {
   title: string;
   description: string;
@@ -361,11 +362,11 @@ export function getLocalizedGuideOverride(
   locale: string
 ): LocalizedGuideOverride | null {
   if (locale === "en") return null;
-  return GUIDE_TRANSLATIONS[slug]?.[locale] ?? null;
+  return GUIDE_TRANSLATIONS[slug]?.[locale] ?? GUIDE_TRANSLATIONS_PHASE2[slug]?.[locale] ?? null;
 }
 
 export function getGuideAvailableLocales(slug: string): string[] {
-  const map = GUIDE_TRANSLATIONS[slug];
+  const map = GUIDE_TRANSLATIONS[slug] ?? GUIDE_TRANSLATIONS_PHASE2[slug];
   if (!map) return ["en"];
   return ["en", ...Object.keys(map)];
 }

@@ -1,3 +1,4 @@
+import { BLOG_TRANSLATIONS_PHASE2 } from "./blog-i18n-phase2";
 export type LocalizedBlogOverride = {
   title: string;
   description: string;
@@ -271,11 +272,11 @@ export function getLocalizedBlogOverride(
   locale: string
 ): LocalizedBlogOverride | null {
   if (locale === "en") return null;
-  return BLOG_TRANSLATIONS[slug]?.[locale] ?? null;
+  return BLOG_TRANSLATIONS[slug]?.[locale] ?? BLOG_TRANSLATIONS_PHASE2[slug]?.[locale] ?? null;
 }
 
 export function getBlogAvailableLocales(slug: string): string[] {
-  const map = BLOG_TRANSLATIONS[slug];
+  const map = BLOG_TRANSLATIONS[slug] ?? BLOG_TRANSLATIONS_PHASE2[slug];
   if (!map) return ["en"];
   return ["en", ...Object.keys(map)];
 }
