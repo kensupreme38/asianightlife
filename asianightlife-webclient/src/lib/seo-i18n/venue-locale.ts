@@ -45,7 +45,7 @@ function cleanVenueDescription(raw: string | null | undefined, venueName: string
   // Strip leading "About <Venue Name> " or "About " heading copied from markdown
   const escapedName = venueName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   cleaned = cleaned
-    .replace(new RegExp(`^about\\s+${escapedName}\\s*[:\-–—]?\\s*`, "i"), "")
+    .replace(new RegExp(`^about\\s+${escapedName}\\s*[:–—\\-]?\\s*`, "i"), "")
     .replace(/^about\s+(the\s+venue|us)?\s*[:\-–—]?\s*/i, "")
     .trim();
 

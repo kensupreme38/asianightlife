@@ -56,43 +56,95 @@ Prices vary by venue tier, day of week, and package inclusions.
   },
   {
     slug: "singapore-ktv-guide",
-    title: "Singapore KTV Guide 2026",
+    title: "Singapore KTV Guide 2027",
     description:
-      "Complete guide to Singapore KTV booking — best areas, pricing, VIP rooms, and how to book through WhatsApp concierge.",
-    keywords: ["singapore ktv guide", "best ktv singapore", "ktv booking singapore 2026"],
+      "Find Singapore KTV venues by area, learn how to book via WhatsApp, and understand 10% service charge and 9% GST before confirming.",
+    keywords: ["singapore ktv guide", "best ktv singapore", "ktv booking singapore 2027"],
     category: "city-guide",
     readTime: "8 min",
     relatedCitySlug: "singapore-nightlife",
     content: `## Singapore KTV Guide
 
-Singapore's KTV scene is concentrated around **Orchard**, **Selegie**, and **Tanyeon Pagar** areas, with premium lounges offering VIP rooms and bottle service.
+Looking for a KTV in Singapore? Start by deciding who is coming, choose an area that works for the group, and ask for the full price before you confirm. This guide lists the Singapore venues on Asia Night Life by area, explains how to book through WhatsApp, and shows how a 10% service charge and GST affect the final bill.
 
-## Best Areas
+KTV means Karaoke Television: you and your group sing in a private room. The Singapore venues listed on Asia Night Life are nightlife KTV listings, and some offer hostess service or bottle packages. If you only want to sing, mention this when you make an enquiry. If you are going out with family or children, read about [family karaoke and nightlife KTV lounges](/blog/best-ktv-singapore-2026) before choosing a venue.
 
-- **Selegie / Parklane** — Classic KTV cluster, many established venues
-- **Orchard** — Upscale options near shopping district
-- **Clarke Quay / Boat Quay** — Mix of KTV and nightlife
+<!--SG_VENUES-->
 
-## How to Book
+### Tanjong Pagar, Clarke Quay and Other Areas
 
-1. Browse venues on [Singapore Nightlife](/singapore-nightlife)
-2. Select your preferred KTV
-3. Fill in date, time, and group size
-4. Confirm via WhatsApp — our concierge handles the rest
+If you would prefer to meet in **Tanjong Pagar**, Clarke Quay, Boat Quay or another part of Singapore, mention that area in your booking enquiry. The concierge can check which available venue would be convenient for your group.
 
-## Price Guide
+## How to Choose a Singapore KTV for Your Group
 
-| Tier | Typical Range | What You Get |
-|------|--------------|--------------|
-| Standard | SGD 300–500 | Room + basic drinks |
-| Premium | SGD 500–700 | Larger room + premium drinks |
-| VIP | SGD 700–900+ | VIP room + bottle packages |
+- **Location:** Compare the addresses above and choose a meeting point that everyone can reach.
+- **Group size:** Give the exact number of guests so the concierge can check for a suitable room.
+- **Type of evening:** Say whether you are planning a night with friends, a birthday celebration or a business gathering. Mention any preferences, such as no alcohol or no hostess service.
+- **Package inclusions:** Ask how long the room is reserved, which drinks are included, and whether fruit platters or other items cost extra.
+- **Minimum spend:** Ask whether the venue has a minimum spend for your room or session and which purchases count towards it.
+- **Timing:** Check the venue page for its listed hours, then confirm your session time when booking.
 
-## Tips for Visitors
+Read [what a KTV is](/guides/what-is-a-ktv) if this is your first visit. The [nightlife glossary](/guides/nightlife-terms-glossary) explains terms such as "pax" and "minimum spend".
 
-- Book 24–48 hours ahead on weekends
-- Happy hour (before 8 PM) often offers 20–30% savings
-- Ask about referral codes for special packages`,
+## How to Book a Singapore KTV via WhatsApp
+
+1. **Choose a venue.** Open its page from the directory above, or browse [Singapore nightlife](/singapore-nightlife).
+2. **Send an enquiry.** Contact Asia Night Life directly on [WhatsApp at +65 8591 8191](https://wa.me/6585918191), or use the [booking page](/book) to select the city, venue, date, time and group size. The booking page prepares a WhatsApp message with these details; you still need to send that message in WhatsApp. You can also contact the team on Telegram at @asianightlifeanl.
+3. **Review the quote.** The concierge checks availability and replies with the room type and package price.
+4. **Confirm in writing.** Check the details before approving the quote. A booking is confirmed only when the concierge or the venue explicitly confirms it in writing. The venue may require a deposit.
+5. **Arrive and show your confirmation.** Keep the WhatsApp message and show it to the venue staff when you arrive.
+
+### What to Include in Your WhatsApp Message
+
+Include the city, venue name, date, time, number of guests, optional budget and preferred language. For example:
+
+> Hi, I'd like to book Supreme KTV in Singapore on Friday at 9pm for 6 pax. Please send the available packages and the total price including service charge and GST.
+
+This is a message template; replace the venue, date, time and group size with your own plans. Sending an enquiry does not itself reserve a room.
+
+Asia Night Life is a booking intermediary: the venue provides the service, and the concierge coordinates the booking. Payment methods, deposits and cancellation terms vary by venue. Read the [booking policy](/booking-policy) before paying a deposit.
+
+## Singapore KTV Charges: 10% Service Charge and GST
+
+Many Singapore KTV listings on Asia Night Life show a **10% service charge**. Not every venue lists the same charges, so check the individual venue before you confirm.
+
+- **Service charge** is a fee added by the venue. A 10% service charge is 10% of the amount on which the venue applies it.
+- **GST (Goods and Services Tax)** is Singapore's consumption tax. The current rate is **9%** and applies to taxable supplies by GST-registered businesses.
+- When both charges are added separately, GST is calculated on the amount **after** the service charge has been added. The [Inland Revenue Authority of Singapore (IRAS)](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/specific-business-sectors/hotel-and-food-beverage) explains that a service charge forms part of the price and is subject to GST.
+
+### Illustrative Calculation
+
+The following example comes from IRAS guidance for hotels and food and beverage businesses. **It only illustrates the calculation; it is not a KTV package price or a quote from a venue.**
+
+| Bill item | Amount |
+|-----------|--------|
+| Base amount | S$100.00 |
+| Service charge (10% of S$100.00) | S$10.00 |
+| Subtotal | S$110.00 |
+| GST (9% of S$110.00) | S$9.90 |
+| **Total** | **S$119.90** |
+
+In this case, the total is the base amount × 1.10 × 1.09, which is **19.9% more** than the base amount. Adding 10% and 9% together gives 19%, which understates the total because GST also applies to the service charge.
+
+Some quotes already include one or both charges. Before confirming, ask:
+
+- Is the quoted price the final amount payable?
+- Which service charge does this venue apply, and are service charge and GST included?
+- Is there a minimum spend, and does it include or exclude these charges?
+- How will fruit, extra drinks or additional room time be charged?
+- Is a deposit required, and how is it applied to the final bill?
+
+Ask the concierge for the total in writing for your date and group.
+
+## Before You Go
+
+- Double-check the venue name, building, floor and unit number, especially when several venues share a building.
+- Bring identification in case the venue asks for it, and follow its age restrictions and house rules.
+- Ask in advance about the dress code and any charge for extending your session.
+- If you need to change or cancel, contact the concierge as early as possible.
+- Plan how you will get home after your session.
+
+Browse [all Singapore nightlife venues](/singapore-nightlife), read the [first-time visitor guide](/guides/first-time-visitor-guide), or use the [contact page](/contact) for more ways to reach the team.`,
   },
   {
     slug: "vietnam-nightlife-guide",

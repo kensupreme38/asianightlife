@@ -59,13 +59,15 @@ async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
 async function collectBlogPaths(): Promise<SitemapEntryInput[]> {
   const bySlug = new Map<string, Date | undefined>();
   for (const post of BLOG_POSTS) {
-    const d = post.publishedAt ? new Date(post.publishedAt) : undefined;
+    const timestamp = post.updatedAt || post.publishedAt;
+    const d = timestamp ? new Date(timestamp) : undefined;
     bySlug.set(post.slug, d && !Number.isNaN(d.getTime()) ? d : undefined);
   }
   try {
     const posts = await fetchPublishedBlogPosts();
     for (const post of posts) {
-      const d = post.publishedAt ? new Date(post.publishedAt) : undefined;
+      const timestamp = post.updatedAt || post.publishedAt;
+      const d = timestamp ? new Date(timestamp) : undefined;
       bySlug.set(post.slug, d && !Number.isNaN(d.getTime()) ? d : bySlug.get(post.slug));
     }
   } catch {
@@ -129,7 +131,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const slug of GUIDE_SLUGS) {
     entries.push({
       url: localeUrl(defaultLocale, `/guides/${slug}`),
-      lastModified: new Date("2026-06-19"),
+      lastModified: new Date(slug === "singapore-ktv-guide" ? "2027-01-01" : "2026-06-19"),
       changeFrequency: "monthly",
       priority: 0.75,
     });

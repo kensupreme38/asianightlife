@@ -6,6 +6,13 @@ import { BLOG_SLUGS } from "@/lib/blog";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
+import {
+  buildSingaporeDirectory,
+  fetchSingaporeDirectory,
+  SINGAPORE_DIRECTORY_MARKER,
+} from "@/lib/singapore-directory";
+
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string; locale: string }> };
 
@@ -57,7 +64,7 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
     image: [post.coverImage],
     author: {
       "@type": "Organization",
@@ -74,9 +81,18 @@ export default async function BlogPostPage({ params }: Props) {
     },
   };
 
+  const renderedPost = { ...post };
+  if (post.slug === "best-ktv-singapore-2026" && post.content.includes(SINGAPORE_DIRECTORY_MARKER)) {
+    const directory = buildSingaporeDirectory(await fetchSingaporeDirectory()).replace(
+      /^## [^\n]+/,
+      ""
+    ).trim();
+    renderedPost.content = post.content.replace(SINGAPORE_DIRECTORY_MARKER, () => directory);
+  }
+
   return (
     <>
-      <BlogDetailClient post={post} relatedPosts={relatedPosts} />
+      <BlogDetailClient post={renderedPost} relatedPosts={relatedPosts} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
