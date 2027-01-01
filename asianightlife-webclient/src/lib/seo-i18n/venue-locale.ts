@@ -294,6 +294,185 @@ function cleanVenueDescription(raw: string | null | undefined, venueName: string
   return truncateMetaDescription(cleaned, 160);
 }
 
+const LOCALIZED_CATEGORY: Record<string, Record<string, string>> = {
+  en: {
+    KTV: "KTV",
+    "Nightclub / clubbing": "Nightclub",
+    "Live house / Beer club": "Live House",
+    "Lounge / Speakeasy bar": "Lounge Bar",
+    Pub: "Pub",
+    "Sky Bar": "Sky Bar",
+    Hotel: "Hotel",
+    Restaurants: "Restaurant",
+    "Darts Bar / Bistro": "Bistro & Bar",
+  },
+  vi: {
+    KTV: "KTV Karaoke",
+    "Nightclub / clubbing": "Nightclub",
+    "Live house / Beer club": "Live House & Beer Club",
+    "Lounge / Speakeasy bar": "Lounge Bar",
+    Pub: "Quán Pub",
+    "Sky Bar": "Sky Bar",
+    Hotel: "Khách sạn",
+    Restaurants: "Nhà hàng",
+    "Darts Bar / Bistro": "Bistro & Bar",
+  },
+  zh: {
+    KTV: "KTV",
+    "Nightclub / clubbing": "夜店",
+    "Live house / Beer club": "Live House酒吧",
+    "Lounge / Speakeasy bar": "酒廊酒吧",
+    Pub: "酒吧",
+    "Sky Bar": "高空酒吧",
+    Hotel: "酒店",
+    Restaurants: "餐厅",
+    "Darts Bar / Bistro": "餐吧",
+  },
+  ko: {
+    KTV: "KTV·가라오케",
+    "Nightclub / clubbing": "나이트클럽",
+    "Live house / Beer club": "라이브 하우스",
+    "Lounge / Speakeasy bar": "라운지 바",
+    Pub: "펍",
+    "Sky Bar": "스카이 바",
+    Hotel: "호텔",
+    Restaurants: "레스토랑",
+    "Darts Bar / Bistro": "비스트로 바",
+  },
+  ja: {
+    KTV: "KTV・カラオケ",
+    "Nightclub / clubbing": "ナイトクラブ",
+    "Live house / Beer club": "ライブハウス",
+    "Lounge / Speakeasy bar": "ラウンジバー",
+    Pub: "パブ",
+    "Sky Bar": "スカイバー",
+    Hotel: "ホテル",
+    Restaurants: "レストラン",
+    "Darts Bar / Bistro": "ビストロバー",
+  },
+  th: {
+    KTV: "KTV คาราโอเกะ",
+    "Nightclub / clubbing": "ไนท์คลับ",
+    "Live house / Beer club": "ไลฟ์เฮาส์",
+    "Lounge / Speakeasy bar": "เลานจ์บาร์",
+    Pub: "ผับ",
+    "Sky Bar": "สกายบาร์",
+    Hotel: "โรงแรม",
+    Restaurants: "ร้านอาหาร",
+    "Darts Bar / Bistro": "บิสโทรบาร์",
+  },
+  id: {
+    KTV: "KTV Karaoke",
+    "Nightclub / clubbing": "Klub Malam",
+    "Live house / Beer club": "Live House",
+    "Lounge / Speakeasy bar": "Lounge Bar",
+    Pub: "Pub",
+    "Sky Bar": "Sky Bar",
+    Hotel: "Hotel",
+    Restaurants: "Restoran",
+    "Darts Bar / Bistro": "Bistro & Bar",
+  },
+  ru: {
+    KTV: "KTV караоке",
+    "Nightclub / clubbing": "Ночной клуб",
+    "Live house / Beer club": "Лайв-хаус",
+    "Lounge / Speakeasy bar": "Лаунж-бар",
+    Pub: "Паб",
+    "Sky Bar": "Скай-бар",
+    Hotel: "Отель",
+    Restaurants: "Ресторан",
+    "Darts Bar / Bistro": "Бистро-бар",
+  },
+};
+
+const LOCALIZED_CITY: Record<string, Record<string, string>> = {
+  zh: {
+    Singapore: "新加坡",
+    "Kuala Lumpur": "吉隆坡",
+    "Johor Bahru": "新山",
+    Bangkok: "曼谷",
+    "Ho Chi Minh City": "胡志明市",
+    Hanoi: "河内",
+    "Da Nang": "岘港",
+    "Phnom Penh": "金边",
+  },
+  ko: {
+    Singapore: "싱가포르",
+    "Kuala Lumpur": "쿠알라룸푸르",
+    "Johor Bahru": "조호르바루",
+    Bangkok: "방콕",
+    "Ho Chi Minh City": "호치민",
+    Hanoi: "하노이",
+    "Da Nang": "다낭",
+    "Phnom Penh": "프놈펜",
+  },
+  ja: {
+    Singapore: "シンガポール",
+    "Kuala Lumpur": "クアラルンプール",
+    "Johor Bahru": "ジョホールバル",
+    Bangkok: "バンコク",
+    "Ho Chi Minh City": "ホーチミン",
+    Hanoi: "ハノイ",
+    "Da Nang": "ダナン",
+    "Phnom Penh": "プノンペン",
+  },
+  th: {
+    Singapore: "สิงคโปร์",
+    "Kuala Lumpur": "กัวลาลัมเปอร์",
+    "Johor Bahru": "ยะโฮร์บาห์รู",
+    Bangkok: "กรุงเทพฯ",
+    "Ho Chi Minh City": "โฮจิมินห์",
+    Hanoi: "ฮานอย",
+    "Da Nang": "ดานัง",
+    "Phnom Penh": "พนมเปญ",
+  },
+  id: {
+    Singapore: "Singapura",
+    "Kuala Lumpur": "Kuala Lumpur",
+    "Johor Bahru": "Johor Bahru",
+    Bangkok: "Bangkok",
+    "Ho Chi Minh City": "Ho Chi Minh City",
+    Hanoi: "Hanoi",
+    "Da Nang": "Da Nang",
+    "Phnom Penh": "Phnom Penh",
+  },
+  ru: {
+    Singapore: "Сингапур",
+    "Kuala Lumpur": "Куала-Лумпур",
+    "Johor Bahru": "Джохор-Бару",
+    Bangkok: "Бангкок",
+    "Ho Chi Minh City": "Хошимин",
+    Hanoi: "Ханой",
+    "Da Nang": "Дананг",
+    "Phnom Penh": "Пномпень",
+  },
+  vi: {
+    Singapore: "Singapore",
+    "Kuala Lumpur": "Kuala Lumpur",
+    "Johor Bahru": "Johor Bahru",
+    Bangkok: "Bangkok",
+    "Ho Chi Minh City": "TP.HCM",
+    Hanoi: "Hà Nội",
+    "Da Nang": "Đà Nẵng",
+    "Phnom Penh": "Phnom Penh",
+  },
+};
+
+function locCategory(locale: string, category: string): string {
+  return LOCALIZED_CATEGORY[locale]?.[category] ?? shortCategory(category);
+}
+
+function locCity(locale: string, cityName: string): string {
+  return LOCALIZED_CITY[locale]?.[cityName] ?? cityName;
+}
+
+function fitTitle(candidates: string[], maxLen = 62): string {
+  for (const c of candidates) {
+    if (c.length <= maxLen) return c;
+  }
+  return candidates[candidates.length - 1];
+}
+
 const VENUE_TEMPLATES: Record<string, (p: VenueSEOParams) => VenueSEOResult> = {
   en: (p) => {
     const pricePart = hasIndicativePrice(p.price) ? `From ${p.price}. ` : "";
@@ -303,62 +482,134 @@ const VENUE_TEMPLATES: Record<string, (p: VenueSEOParams) => VenueSEOResult> = {
     return {
       title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
       description: desc,
-      keywords: [p.name, p.category, p.cityName, p.country, "booking", "nightlife"].join(", "),
+      keywords: [p.name, shortCategory(p.category), `${p.cityName} ${shortCategory(p.category)}`, `${p.cityName} nightlife`, "booking"].join(", "),
     };
   },
   vi: (p) => {
-    const pricePart = hasIndicativePrice(p.price) ? `Giá từ ${p.price}. ` : "";
+    const cat = locCategory("vi", p.category);
+    const city = locCity("vi", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `Giá tham khảo từ ${p.price}. ` : "";
     const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `Đặt bàn ${p.name} — ${shortCategory(p.category)} tại ${p.cityName}, ${p.country}. ${pricePart}Concierge WhatsApp 24/7.`;
+      `Đặt bàn ${p.name} — ${cat} tại ${city}. ${pricePart}Xem địa chỉ, giờ mở cửa và đặt chỗ nhanh qua WhatsApp 24/7 tại Asia Night Life.`;
     return {
-      title: buildVenueTitle(p.name, p.category, p.cityName, "tại"),
+      title: fitTitle([
+        `${p.name} – ${cat} tại ${city} | Asia Night Life`,
+        `${p.name} – ${cat} ${city} | Asia Night Life`,
+        `${p.name} – ${cat} tại ${city}`,
+        `${p.name} – ${city}`,
+      ]),
       description: desc,
-      keywords: [p.name, p.category, p.cityName, p.country, "đặt bàn", "nightlife"].join(", "),
+      keywords: [p.name, `${cat} ${city}`, `đặt bàn ${p.name}`, `nightlife ${city}`, "đặt phòng karaoke"].join(", "),
     };
   },
-  zh: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
-    description:
+  zh: (p) => {
+    const cat = locCategory("zh", p.category);
+    const city = locCity("zh", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `参考价格${p.price}起。` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `预订${p.name}——${p.cityName}${shortCategory(p.category)}。${hasIndicativePrice(p.price) ? `价格从${p.price}起。` : ""}WhatsApp礼宾24/7。`,
-    keywords: [p.name, p.category, p.cityName, p.country, "预订", "夜生活"].join(", "),
-  }),
-  th: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
-    description:
+      `预订${p.name}——${city}${cat}。${pricePart}查看地址、营业时间并通过Asia Night Life 24/7 WhatsApp礼宾快速订房。`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${city}${cat}预订与攻略 | Asia Night Life`,
+        `${p.name} – ${city}${cat}预订 | Asia Night Life`,
+        `${p.name} – ${city}${cat}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${city}${cat}`, `${city}夜生活`, `${p.name}预订`, "WhatsApp订房"].join(", "),
+    };
+  },
+  ko: (p) => {
+    const cat = locCategory("ko", p.category);
+    const city = locCity("ko", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `${p.price}부터. ` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `จอง ${p.name} — ${shortCategory(p.category)} ใน ${p.cityName}${hasIndicativePrice(p.price) ? ` เริ่ม ${p.price}` : ""} ผ่าน WhatsApp 24/7`,
-    keywords: [p.name, p.category, p.cityName, "จอง", "ไนท์ไลฟ์"].join(", "),
-  }),
-  id: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "di"),
-    description:
+      `${city} ${p.name}(${cat}) 위치, 영업시간 안내 및 예약. ${pricePart}Asia Night Life 24시간 WhatsApp 컨시어지로 간편 예약.`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${city} ${cat} 예약·안내 | Asia Night Life`,
+        `${p.name} – ${city} ${cat} 예약 | Asia Night Life`,
+        `${p.name} – ${city} ${cat}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${city} ${cat}`, `${city} 나이트라이프`, `${p.name} 예약`, "왓츠앱 예약"].join(", "),
+    };
+  },
+  ja: (p) => {
+    const cat = locCategory("ja", p.category);
+    const city = locCity("ja", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `料金目安${p.price}〜。` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `Pesan ${p.name} — ${shortCategory(p.category)} di ${p.cityName}. ${hasIndicativePrice(p.price) ? `Dari ${p.price}. ` : ""}WhatsApp 24/7.`,
-    keywords: [p.name, p.category, p.cityName, "booking", "nightlife"].join(", "),
-  }),
-  ja: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
-    description:
+      `${city}の${p.name}（${cat}）の営業時間・アクセス・予約案内。${pricePart}Asia Night Life 24時間WhatsAppコンシェルジュ対応。`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${city}の${cat}予約・案内 | Asia Night Life`,
+        `${p.name} – ${city}${cat}予約 | Asia Night Life`,
+        `${p.name} – ${city}の${cat}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${city} ${cat}`, `${city} ナイトライフ`, `${p.name} 予約`, "WhatsApp予約"].join(", "),
+    };
+  },
+  th: (p) => {
+    const cat = locCategory("th", p.category);
+    const city = locCity("th", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `เริ่มต้น ${p.price} ` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `${p.cityName}の${p.name}（${shortCategory(p.category)}）を予約。${hasIndicativePrice(p.price) ? `料金${p.price}〜。` : ""}WhatsApp 24時間。`,
-    keywords: [p.name, p.category, p.cityName, "予約", "ナイトライフ"].join(", "),
-  }),
-  ko: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
-    description:
+      `จองโต๊ะ ${p.name} — ${cat} ใน${city} ${pricePart}ดูที่อยู่ เวลาเปิดปิด และจองด่วนผ่าน WhatsApp 24 ชั่วโมงกับ Asia Night Life`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${cat} ${city} จองโต๊ะ | Asia Night Life`,
+        `${p.name} – ${cat} ${city} | Asia Night Life`,
+        `${p.name} – ${cat} ${city}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${cat} ${city}`, `ไนท์ไลฟ์ ${city}`, `จองโต๊ะ ${p.name}`, "จองผ่าน WhatsApp"].join(", "),
+    };
+  },
+  id: (p) => {
+    const cat = locCategory("id", p.category);
+    const city = locCity("id", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `Mulai ${p.price}. ` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `${p.cityName} ${p.name} 예약. ${hasIndicativePrice(p.price) ? `${p.price}부터. ` : ""}WhatsApp 24/7.`,
-    keywords: [p.name, p.category, p.cityName, "예약", "나이트라이프"].join(", "),
-  }),
-  ru: (p) => ({
-    title: buildVenueTitle(p.name, p.category, p.cityName, "in"),
-    description:
+      `Booking ${p.name} — ${cat} di ${city}. ${pricePart}Cek alamat, jam buka, dan reservasi cepat via WhatsApp 24/7 di Asia Night Life.`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${cat} di ${city} | Asia Night Life`,
+        `${p.name} – ${cat} ${city} | Asia Night Life`,
+        `${p.name} – ${cat} di ${city}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${cat} ${city}`, `nightlife ${city}`, `booking ${p.name}`, "reservasi WhatsApp"].join(", "),
+    };
+  },
+  ru: (p) => {
+    const cat = locCategory("ru", p.category);
+    const city = locCity("ru", p.cityName);
+    const pricePart = hasIndicativePrice(p.price) ? `От ${p.price}. ` : "";
+    const desc =
       cleanVenueDescription(p.description, p.name) ||
-      `Бронируйте ${p.name} — ${shortCategory(p.category)} в ${p.cityName}. ${hasIndicativePrice(p.price) ? `От ${p.price}. ` : ""}WhatsApp 24/7.`,
-    keywords: [p.name, p.category, p.cityName, "бронирование", "nightlife"].join(", "),
-  }),
+      `Бронирование ${p.name} — ${cat}, ${city}. ${pricePart}Адрес, часы работы и быстрое бронирование через WhatsApp 24/7 в Asia Night Life.`;
+    return {
+      title: fitTitle([
+        `${p.name} – ${cat}, ${city} | Asia Night Life`,
+        `${p.name} – ${cat}, ${city}`,
+        `${p.name} – ${city}`,
+      ]),
+      description: desc,
+      keywords: [p.name, `${cat} ${city}`, `ночная жизнь ${city}`, `бронирование ${p.name}`, "WhatsApp"].join(", "),
+    };
+  },
 };
 
 export function venueSEOForLocale(locale: string, params: VenueSEOParams): VenueSEOResult {

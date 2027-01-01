@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { GuideDetailClient } from "@/components/guides/GuideDetailClient";
 import { GUIDE_SLUGS, getGuideBySlug } from "@/lib/guides";
+import { getLocalizedGuideOverride, getGuideAvailableLocales } from "@/lib/guides-i18n";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
-import { generatePageMetadata, SITE_URL } from "@/lib/seo";
+import { buildLocaleUrl, generatePageMetadata, localeToLanguage, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
 import {
   buildSingaporeDirectory,
@@ -24,14 +25,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = getGuideBySlug(slug);
   if (!guide) return { title: "Not Found" };
 
+  const availableLocales = getGuideAvailableLocales(slug);
+  const override = getLocalizedGuideOverride(slug, locale);
+  const titleText = override?.title ?? guide.title;
+  const descText = override?.description ?? guide.description;
+  const keywordsList = override?.keywords ?? guide.keywords;
+
   return generatePageMetadata({
     locale,
     path: `/guides/${slug}`,
-    englishOnlyContent: true,
-    title: guide.title.length > 48 ? guide.title : `${guide.title} | Asia Night Life`,
-    description: guide.description,
-    keywords: guide.keywords.join(", "),
-    openGraph: { title: guide.title, description: guide.description, type: "article" },
+    availableLocales,
+    title: titleText.length > 48 ? titleText : `${titleText} | Asia Night Life`,
+    description: descText,
+    keywords: keywordsList.join(", "),
+    openGraph: { title: titleText, description: descText, type: "article" },
   });
 }
 
@@ -41,23 +48,40 @@ export default async function GuidePage({ params }: Props) {
   const guide = getGuideBySlug(slug);
   if (!guide) notFound();
 
-  const renderedGuide = { ...guide };
-  if (slug === "singapore-ktv-guide") {
+  const availableLocales = getGuideAvailableLocales(slug);
+  const override = getLocalizedGuideOverride(slug, locale);
+  const effectiveLocale = availableLocales.includes(locale) ? locale : "en";
+
+  const renderedGuide = {
+    ...guide,
+    ...(override
+      ? {
+          title: override.title,
+          description: override.description,
+          keywords: override.keywords,
+          readTime: override.readTime ?? guide.readTime,
+          content: override.content,
+        }
+      : {}),
+  };
+
+  if (slug === "singapore-ktv-guide" && renderedGuide.content.includes(SINGAPORE_DIRECTORY_MARKER)) {
     const directory = buildSingaporeDirectory(await fetchSingaporeDirectory());
-    renderedGuide.content = guide.content.replace(SINGAPORE_DIRECTORY_MARKER, () => directory);
+    renderedGuide.content = renderedGuide.content.replace(SINGAPORE_DIRECTORY_MARKER, () => directory);
   }
 
-  const canonicalUrl = `${SITE_URL}/guides/${slug}`;
+  const canonicalUrl = buildLocaleUrl(effectiveLocale, `/guides/${slug}`);
 
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    inLanguage: localeToLanguage[effectiveLocale] || "en",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": canonicalUrl,
     },
-    headline: guide.title,
-    description: guide.description,
+    headline: renderedGuide.title,
+    description: renderedGuide.description,
     image: [
       "https://images.unsplash.com/photo-1738156793840-e7ad46384761?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200",
     ],

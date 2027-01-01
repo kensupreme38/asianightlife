@@ -4,7 +4,7 @@ import { routing } from "@/i18n/routing";
 export const SITE_URL = "https://asianightlife.sg";
 const baseUrl = SITE_URL;
 
-// Map locale codes to BCP 47 language codes for hreflang and <html lang>
+// Map locale codes to BCP 47 language codes for hreflang, <html lang>, and JSON-LD inLanguage
 export const localeToLanguage: Record<string, string> = {
   en: "en",
   vi: "vi",
@@ -14,6 +14,18 @@ export const localeToLanguage: Record<string, string> = {
   ko: "ko",
   ru: "ru",
   th: "th",
+};
+
+// Map locale codes to OpenGraph og:locale format (language_TERRITORY)
+export const localeToOgLocale: Record<string, string> = {
+  en: "en_US",
+  vi: "vi_VN",
+  zh: "zh_CN",
+  id: "id_ID",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  ru: "ru_RU",
+  th: "th_TH",
 };
 
 export function localeToHtmlLang(locale: string): string {
@@ -73,12 +85,13 @@ function stripLocalePrefix(path: string, locale: string): string {
 }
 
 /**
- * Generate self-canonical and hreflang alternates for all locales.
+ * Generate self-canonical and hreflang alternates for all (or a subset of) locales.
  * Respects localePrefix: 'as-needed' — default locale (en) has no prefix.
  */
 export function generateHreflangAlternates(
   path: string = "",
-  explicitLocale?: string
+  explicitLocale?: string,
+  availableLocales?: readonly string[]
 ): Metadata["alternates"] {
   const defaultLocale = routing.defaultLocale;
 
@@ -106,8 +119,13 @@ export function generateHreflangAlternates(
     languages: {},
   };
 
-  // Generate hreflang for each locale
-  routing.locales.forEach((loc) => {
+  const activeLocales =
+    availableLocales && availableLocales.length > 0
+      ? routing.locales.filter((loc) => availableLocales.includes(loc))
+      : routing.locales;
+
+  // Generate reciprocal hreflang for each active localized locale
+  activeLocales.forEach((loc) => {
     const locPath = loc === defaultLocale ? normalizedBare : `/${loc}${normalizedBare}`;
     alternates.languages![localeToLanguage[loc] || loc] = `${baseUrl}${locPath}`;
   });
@@ -130,6 +148,7 @@ export function generatePageMetadata({
   robots,
   canonicalBarePath,
   englishOnlyContent,
+  availableLocales,
   openGraph,
   twitter,
 }: {
@@ -143,6 +162,8 @@ export function generatePageMetadata({
   canonicalBarePath?: string;
   /** When true, content is English-only: canonical points to EN URL and non-EN hreflang alternates are omitted. */
   englishOnlyContent?: boolean;
+  /** Optional subset of locales that have real localized content. When set, only those locales get self-canonical + reciprocal hreflang; other locales canonicalize to EN. */
+  availableLocales?: readonly string[];
   openGraph?: {
     title?: string;
     description?: string;
@@ -161,13 +182,22 @@ export function generatePageMetadata({
     : path;
 
   const targetBare = canonicalBarePath ?? barePath;
-  const fullUrl = englishOnlyContent
-    ? buildLocaleUrl(routing.defaultLocale, targetBare)
-    : buildLocaleUrl(locale, targetBare);
-  const alternates: Metadata["alternates"] = englishOnlyContent
+  const isLocalized = availableLocales
+    ? availableLocales.includes(locale)
+    : !englishOnlyContent;
+
+  const fullUrl = isLocalized
+    ? buildLocaleUrl(locale, targetBare)
+    : buildLocaleUrl(routing.defaultLocale, targetBare);
+
+  const alternates: Metadata["alternates"] = !isLocalized
     ? { canonical: fullUrl }
-    : generateHreflangAlternates(targetBare, locale);
+    : availableLocales && availableLocales.length <= 1
+    ? { canonical: fullUrl }
+    : generateHreflangAlternates(targetBare, locale, availableLocales);
+
   const defaultOgImage = `${baseUrl}/opengraph-image`;
+  const effectiveLocale = isLocalized ? locale : routing.defaultLocale;
 
   return {
     metadataBase: new URL(baseUrl),
@@ -181,7 +211,7 @@ export function generatePageMetadata({
       description: openGraph?.description || description,
       url: fullUrl,
       siteName: "Asia Night Life",
-      locale: localeToLanguage[locale] || locale,
+      locale: localeToOgLocale[effectiveLocale] || "en_US",
       type: openGraph?.type || "website",
       images:
         openGraph?.images && openGraph.images.length > 0
@@ -198,16 +228,4 @@ export function generatePageMetadata({
           : [defaultOgImage],
     },
   };
-}
-
-/**
- * Get all locale paths for a given path
- */
-export function getAllLocalePaths(path: string): string[] {
-  return routing.locales.map((locale) => {
-    if (path.startsWith(`/${locale}`)) {
-      return path;
-    }
-    return `/${locale}${path}`;
-  });
 }

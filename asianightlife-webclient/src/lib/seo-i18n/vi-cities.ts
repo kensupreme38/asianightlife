@@ -3,7 +3,7 @@ import type { LocaleSEOMap } from "./types";
 /** Vietnamese SEO bundles keyed by city slug */
 export const CITY_SEO_VI: LocaleSEOMap = {
   vi: {
-    seoTitle: "Top 10+ Quán Bar & Club Singapore Đỉnh Nhất 2026 | Đặt Bàn Asia Night Life",
+    seoTitle: "Top 10+ Quán Bar & Club Singapore Đỉnh Nhất 2027 | Đặt Bàn Asia Night Life",
     seoDescription:
       "Khám phá quán bar nổi tiếng ở Singapore, club Clarke Quay, KTV Orchard. So sánh giá, đọc review và đặt bàn qua WhatsApp concierge 24/7.",
     seoKeywords: [
@@ -46,7 +46,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   "singapore-nightlife": CITY_SEO_VI,
   "ho-chi-minh-city-nightlife": {
     vi: {
-      seoTitle: "Ăn Chơi Sài Gòn 2026 – KTV & Club Quận 1 Đỉnh Nhất | Asia Night Life",
+      seoTitle: "Ăn Chơi Sài Gòn 2027 – KTV & Club Quận 1 Đỉnh Nhất | Asia Night Life",
       seoDescription:
         "Khám phá nightlife Sài Gòn Quận 1, KTV District 1, live house và VIP lounge. Đặt bàn đã xác minh, giá rõ ràng, concierge WhatsApp 24/7.",
       seoKeywords: [
@@ -81,7 +81,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "bangkok-nightlife": {
     vi: {
-      seoTitle: "Club Bangkok Đỉnh Nhất 2026 – Sukhumvit & RCA | Asia Night Life",
+      seoTitle: "Club Bangkok Đỉnh Nhất 2027 – Sukhumvit & RCA | Asia Night Life",
       seoDescription:
         "Đặt club, KTV và sky bar Bangkok tại Sukhumvit, Thonglor, RCA. Địa điểm xác minh, giá công khai, đặt bàn WhatsApp.",
       seoKeywords: [
@@ -114,7 +114,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "kuala-lumpur-nightlife": {
     vi: {
-      seoTitle: "Ăn Chơi Kuala Lumpur 2026 – KTV & Club Bukit Bintang | Asia Night Life",
+      seoTitle: "Ăn Chơi Kuala Lumpur 2027 – KTV & Club Bukit Bintang | Asia Night Life",
       seoDescription:
         "Khám phá nightlife KL — club Bukit Bintang, KTV cao cấp và rooftop bar. Đặt địa điểm xác minh tại Kuala Lumpur.",
       seoKeywords: ["ăn chơi kuala lumpur", "ktv kl", "club bukit bintang", "nightlife malaysia"],
@@ -136,7 +136,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "johor-bahru-nightlife": {
     vi: {
-      seoTitle: "Ăn Chơi Johor Bahru – KTV Gần Singapore 2026 | Asia Night Life",
+      seoTitle: "Ăn Chơi Johor Bahru – KTV Gần Singapore 2027 | Asia Night Life",
       seoDescription:
         "Hướng dẫn nightlife JB cho khách Singapore. Đặt KTV và giải trí Johor Bahru, qua cửa khẩu thuận tiện.",
       seoKeywords: ["ăn chơi johor bahru", "ktv jb", "jb gần singapore", "đi jb từ singapore"],
@@ -158,7 +158,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "hanoi-nightlife": {
     vi: {
-      seoTitle: "Ăn Chơi Hà Nội 2026 – Bar Phố Cổ & KTV | Asia Night Life",
+      seoTitle: "Ăn Chơi Hà Nội 2027 – Bar Phố Cổ & KTV | Asia Night Life",
       seoDescription:
         "Khám phá nightlife Hà Nội từ Phố Cổ đến Tây Hồ. Đặt KTV, live house và lounge đã xác minh.",
       seoKeywords: ["ăn chơi hà nội", "ktv hà nội", "bar phố cổ", "nightlife hanoi"],
@@ -192,7 +192,7 @@ export const CITY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "kota-kinabalu-nightlife": {
     vi: {
-      seoTitle: "Ăn Chơi Kota Kinabalu – Sabah 2026 | Asia Night Life",
+      seoTitle: "Ăn Chơi Kota Kinabalu – Sabah 2027 | Asia Night Life",
       seoDescription:
         "Đặt nightlife Kota Kinabalu — KTV, club và beach bar Sabah. Phổ biến với khách Singapore.",
       seoKeywords: ["ăn chơi kota kinabalu", "ktv kk", "sabah nightlife"],

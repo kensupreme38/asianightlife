@@ -4,7 +4,7 @@ import type { LocaleSEOMap } from "./types";
 export const COUNTRY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   Singapore: {
     vi: {
-      seoTitle: "Ăn Chơi Singapore 2026 – KTV, Club Clarke Quay & Bar Orchard | Asia Night Life",
+      seoTitle: "Ăn Chơi Singapore 2027 – KTV, Club Clarke Quay & Bar Orchard | Asia Night Life",
       seoDescription:
         "Khám phá quán bar nổi tiếng ở Singapore, club Clarke Quay, KTV Orchard. So sánh giá, review và đặt bàn WhatsApp 24/7 — hỗ trợ tiếng Việt.",
       seoKeywords: [
@@ -40,7 +40,7 @@ export const COUNTRY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   Vietnam: {
     vi: {
-      seoTitle: "Ăn Chơi Việt Nam 2026 – Sài Gòn Quận 1 & Hà Nội KTV | Asia Night Life",
+      seoTitle: "Ăn Chơi Việt Nam 2027 – Sài Gòn Quận 1 & Hà Nội KTV | Asia Night Life",
       seoDescription:
         "Khám phá nightlife Việt Nam — Sài Gòn Quận 1, Hà Nội Phố Cổ, KTV và club. Đặt bàn xác minh, giá rõ ràng, concierge WhatsApp tiếng Việt 24/7.",
       seoKeywords: [
@@ -73,7 +73,7 @@ export const COUNTRY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   Thailand: {
     vi: {
-      seoTitle: "Ăn Chơi Thái Lan 2026 – Club Bangkok & KTV | Asia Night Life",
+      seoTitle: "Ăn Chơi Thái Lan 2027 – Club Bangkok & KTV | Asia Night Life",
       seoDescription:
         "Đặt club, KTV và sky bar Bangkok. Khám phá nightlife Sukhumvit, RCA, Pattaya, Phuket và Chiang Mai.",
       seoKeywords: ["ăn chơi thái lan", "club bangkok", "ktv bangkok", "pattaya nightlife"],
@@ -91,7 +91,7 @@ export const COUNTRY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   Malaysia: {
     vi: {
-      seoTitle: "Ăn Chơi Malaysia 2026 – KL, Penang & Johor KTV | Asia Night Life",
+      seoTitle: "Ăn Chơi Malaysia 2027 – KL, Penang & Johor KTV | Asia Night Life",
       seoDescription:
         "Khám phá nightlife Kuala Lumpur, Penang, Johor Bahru và Đông Malaysia. KTV và club xác minh, đặt bàn WhatsApp.",
       seoKeywords: ["ăn chơi malaysia", "ktv kuala lumpur", "club kl", "ăn chơi penang"],
@@ -109,7 +109,7 @@ export const COUNTRY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   Indonesia: {
     vi: {
-      seoTitle: "Ăn Chơi Indonesia 2026 – Jakarta & Bali | Asia Night Life",
+      seoTitle: "Ăn Chơi Indonesia 2027 – Jakarta & Bali | Asia Night Life",
       seoDescription: "Khám phá nightlife Indonesia — club Jakarta, KTV và venue giải trí. Listing xác minh trên Asia Night Life.",
       seoKeywords: ["ăn chơi jakarta", "club indonesia", "ktv jakarta"],
       heroTitle: "Ăn Chơi Indonesia",

@@ -4,7 +4,7 @@ import type { LocaleSEOMap } from "./types";
 export const CATEGORY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   ktv: {
     vi: {
-      seoTitle: "KTV & Karaoke Châu Á – Đặt Phòng Hát 2026 | Asia Night Life",
+      seoTitle: "KTV & Karaoke Châu Á – Đặt Phòng Hát 2027 | Asia Night Life",
       seoDescription:
         "Duyệt KTV và phòng karaoke tại Singapore, Việt Nam, Thái Lan, Malaysia. So sánh phòng, gói giá và đặt bàn WhatsApp.",
       seoKeywords: ["ktv châu á", "karaoke singapore", "ktv sài gòn", "đặt phòng hát", "ktv bangkok"],
@@ -26,7 +26,7 @@ export const CATEGORY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   nightclub: {
     vi: {
-      seoTitle: "Club & Nightclub Châu Á – Đặt Bàn VIP 2026 | Asia Night Life",
+      seoTitle: "Club & Nightclub Châu Á – Đặt Bàn VIP 2027 | Asia Night Life",
       seoDescription:
         "Khám phá nightclub Bangkok, Singapore, Sài Gòn. Đặt bàn VIP, bottle service và xem DJ hàng đầu.",
       seoKeywords: ["club châu á", "club bangkok", "đặt bàn vip", "club singapore", "đi quẩy club"],
@@ -61,7 +61,7 @@ export const CATEGORY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   lounge: {
     vi: {
-      seoTitle: "Lounge & Speakeasy Bar Châu Á 2026 | Asia Night Life",
+      seoTitle: "Lounge & Speakeasy Bar Châu Á 2027 | Asia Night Life",
       seoDescription:
         "Khám phá lounge cao cấp và speakeasy tại Singapore, Sài Gòn, Bangkok, KL.",
       seoKeywords: ["speakeasy bar", "lounge bar", "bar bí mật singapore"],
@@ -73,7 +73,7 @@ export const CATEGORY_SEO_TRANSLATIONS: Record<string, LocaleSEOMap> = {
   },
   "sky-bar": {
     vi: {
-      seoTitle: "Sky Bar & Rooftop Châu Á – View Đẹp Nhất 2026 | Asia Night Life",
+      seoTitle: "Sky Bar & Rooftop Châu Á – View Đẹp Nhất 2027 | Asia Night Life",
       seoDescription:
         "Duyệt sky bar rooftop view thành phố tại Singapore, Bangkok, KL, Sài Gòn. Đặt bàn WhatsApp.",
       seoKeywords: [

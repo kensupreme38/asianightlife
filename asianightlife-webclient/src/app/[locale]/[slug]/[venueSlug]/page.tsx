@@ -7,6 +7,8 @@ import {
   resolveVenueBySlug,
   resolveVenueRecordBySlug,
   fetchPublishedVenueReviews,
+  getAvailableVenueLocales,
+  getLocalizedVenueDescription,
 } from "@/lib/venue-server";
 import { fetchRelatedVenuesServer, fetchVenuesPage } from "@/lib/venues-server-list";
 import { getVenueUrl } from "@/lib/venue-url";
@@ -58,20 +60,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const availableLocales = getAvailableVenueLocales(v.description_i18n);
+  const locDesc = getLocalizedVenueDescription(v, locale);
   const seo = venueSEOForLocale(locale, {
     name: v.name,
     category: v.category,
     cityName: city.name,
     country: v.country,
     price: v.price,
-    description: v.description,
+    description: locDesc.isLocalized ? locDesc.text : null,
   });
 
   const path = `/${slug}/${v.pathSlug}`;
   return generatePageMetadata({
     locale,
     path,
-    englishOnlyContent: true,
+    availableLocales,
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
@@ -108,7 +112,10 @@ export default async function CityVenuePage({ params }: Props) {
     permanentRedirect(buildLocalePath(locale, canonicalPath));
   }
 
-  const venueUrl = buildLocaleUrl("en", canonicalPath);
+  const availableLocales = getAvailableVenueLocales(v.description_i18n);
+  const locDesc = getLocalizedVenueDescription(v, locale);
+  const effectiveLocale = availableLocales.includes(locale) ? locale : "en";
+  const venueUrl = buildLocaleUrl(effectiveLocale, canonicalPath);
   const homeUrl = buildLocaleUrl(locale, "");
 
   const [reviews, relatedVenues] = await Promise.all([
@@ -126,6 +133,8 @@ export default async function CityVenuePage({ params }: Props) {
     venue: v,
     cityName: city.name,
     venueUrl,
+    locale: effectiveLocale,
+    descriptionOverride: locDesc.text,
     reviews,
   });
 
@@ -176,7 +185,7 @@ export default async function CityVenuePage({ params }: Props) {
       <VenueDetailClient
         id={venueSlug}
         cityCode={slug}
-        initialVenue={venueRecord}
+        initialVenue={{ ...venueRecord, description: locDesc.text }}
         initialRelatedVenues={relatedVenues}
         faqItems={faqItems}
       />

@@ -4,10 +4,13 @@ import { CITIES } from "@/lib/cities";
 import { COUNTRIES } from "@/lib/countries";
 import { CATEGORY_SLUGS } from "@/lib/categories";
 import { GUIDE_SLUGS } from "@/lib/guides";
+import { getGuideAvailableLocales } from "@/lib/guides-i18n";
 import { fetchPublishedBlogPosts } from "@/lib/blog-db";
 import { BLOG_POSTS } from "@/lib/blog";
+import { getBlogAvailableLocales } from "@/lib/blog-i18n";
 import { TRAVEL_SLUGS } from "@/lib/travel-packages";
 import { getVenueUrl } from "@/lib/venue-url";
+import { getAvailableVenueLocales, parseDescriptionI18n } from "@/lib/venue-server";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
@@ -22,7 +25,7 @@ function localeUrl(locale: string, path: string): string {
   return `${SITE_URL}/${locale}${bare === "/" ? "" : bare}`;
 }
 
-type SitemapEntryInput = { path: string; lastModified?: Date };
+type SitemapEntryInput = { path: string; lastModified?: Date; locales?: string[] };
 
 async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
   const seen = new Set<string>();
@@ -32,7 +35,7 @@ async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
     const supabase = await createVenuesReader();
     const { data: venues } = await supabase
       .from("venues")
-      .select("slug, name, country, address, updated_at, created_at")
+      .select("slug, name, country, address, updated_at, created_at, description_i18n")
       .eq("status", "active")
       .or(EXCLUDE_DUPLICATE_VENUES);
 
@@ -46,9 +49,11 @@ async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
       if (seen.has(path)) continue;
       seen.add(path);
       const ts = venue.updated_at ?? venue.created_at;
+      const availableLocales = getAvailableVenueLocales(parseDescriptionI18n(venue.description_i18n));
       entries.push({
         path,
         lastModified: ts ? new Date(ts) : undefined,
+        locales: availableLocales,
       });
     }
   } catch {
@@ -78,6 +83,7 @@ async function collectBlogPaths(): Promise<SitemapEntryInput[]> {
   return Array.from(bySlug.entries()).map(([slug, lastModified]) => ({
     path: `/blog/${slug}`,
     lastModified,
+    locales: getBlogAvailableLocales(slug),
   }));
 }
 
@@ -128,17 +134,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // English-only long-form content (guides, trips, blog posts, venue detail pages):
-  // emit defaultLocale (en) only until localized translations exist.
+  // Guides: emit localized URLs only for locales with real translations
   for (const slug of GUIDE_SLUGS) {
-    entries.push({
-      url: localeUrl(defaultLocale, `/guides/${slug}`),
-      lastModified: new Date(slug === "singapore-ktv-guide" ? "2027-01-01" : "2026-06-19"),
-      changeFrequency: "monthly",
-      priority: 0.75,
-    });
+    const guideLocales = getGuideAvailableLocales(slug);
+    for (const loc of guideLocales) {
+      entries.push({
+        url: localeUrl(loc, `/guides/${slug}`),
+        lastModified: new Date(slug === "singapore-ktv-guide" ? "2027-01-01" : "2026-06-19"),
+        changeFrequency: "monthly",
+        priority: 0.75,
+      });
+    }
   }
 
+  // Trips: EN-only until localized
   for (const slug of TRAVEL_SLUGS) {
     entries.push({
       url: localeUrl(defaultLocale, `/trips/${slug}`),
@@ -148,24 +157,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  // Venues: emit localized URLs only for locales where description_i18n has real content
   const venuePaths = await collectVenuePaths();
-  for (const { path, lastModified } of venuePaths) {
-    entries.push({
-      url: localeUrl(defaultLocale, path),
-      lastModified: lastModified ?? buildDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    });
+  for (const { path, lastModified, locales: vLocales } of venuePaths) {
+    for (const loc of vLocales ?? [defaultLocale]) {
+      entries.push({
+        url: localeUrl(loc, path),
+        lastModified: lastModified ?? buildDate,
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
   }
 
+  // Blog posts: emit localized URLs only for locales with real translations
   const blogPaths = await collectBlogPaths();
-  for (const { path, lastModified } of blogPaths) {
-    entries.push({
-      url: localeUrl(defaultLocale, path),
-      lastModified: lastModified ?? buildDate,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    });
+  for (const { path, lastModified, locales: bLocales } of blogPaths) {
+    for (const loc of bLocales ?? [defaultLocale]) {
+      entries.push({
+        url: localeUrl(loc, path),
+        lastModified: lastModified ?? buildDate,
+        changeFrequency: "weekly",
+        priority: 0.75,
+      });
+    }
   }
 
   try {

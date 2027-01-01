@@ -9,6 +9,7 @@ export type VenueMeta = {
   country: string;
   address?: string | null;
   description?: string | null;
+  description_i18n?: Record<string, string> | null;
   main_image_url?: string | null;
   /** Optional venue logo URL */
   logo_url?: string | null;
@@ -30,6 +31,7 @@ export type VenueRecord = {
   country: string;
   address: string;
   description: string;
+  description_i18n?: Record<string, string> | null;
   main_image_url: string;
   /** Optional venue logo URL (empty when the venue has no logo) */
   logo_url?: string | null;
@@ -51,6 +53,7 @@ function rowToMeta(row: Record<string, unknown>): VenueMeta {
     country: String(row.country ?? ""),
     address: (row.address as string) ?? null,
     description: (row.description as string) ?? null,
+    description_i18n: parseDescriptionI18n(row.description_i18n),
     main_image_url: (row.main_image_url as string) ?? null,
     logo_url: typeof row.logo_url === "string" && row.logo_url.trim() ? row.logo_url.trim() : null,
     images: Array.isArray(images) ? (images as string[]) : [],
@@ -78,6 +81,7 @@ export function rowToVenueRecord(row: Record<string, unknown>): VenueRecord {
     country: String(row.country ?? ""),
     address: String(row.address ?? ""),
     description: String(row.description ?? ""),
+    description_i18n: parseDescriptionI18n(row.description_i18n),
     main_image_url: String(row.main_image_url ?? ""),
     logo_url: typeof row.logo_url === "string" && row.logo_url.trim() ? row.logo_url.trim() : null,
     images: Array.isArray(images) ? (images as string[]) : [],
@@ -231,4 +235,47 @@ export async function fetchPublishedVenueReviews(
   } catch {
     return [];
   }
+}
+
+const MIN_LOCALIZED_DESC_CHARS = 80;
+
+export function parseDescriptionI18n(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof v === "string" && v.trim().length > 0) {
+      out[k] = v.trim();
+    }
+  }
+  return out;
+}
+
+/** Return locales that have real localized content for a venue (always includes "en"). */
+export function getAvailableVenueLocales(
+  descriptionI18n?: Record<string, string> | null
+): string[] {
+  const locales = ["en"];
+  if (!descriptionI18n) return locales;
+  for (const loc of ["vi", "zh", "id", "ja", "ko", "ru", "th"]) {
+    const val = descriptionI18n[loc];
+    if (typeof val === "string" && val.trim().length >= MIN_LOCALIZED_DESC_CHARS) {
+      locales.push(loc);
+    }
+  }
+  return locales;
+}
+
+/** Pick the best description for the requested locale, plus whether it is genuinely localized. */
+export function getLocalizedVenueDescription(
+  venue: { description?: string | null; description_i18n?: Record<string, string> | null },
+  locale: string
+): { text: string; isLocalized: boolean } {
+  if (locale === "en") {
+    return { text: String(venue.description ?? ""), isLocalized: true };
+  }
+  const localized = venue.description_i18n?.[locale];
+  if (typeof localized === "string" && localized.trim().length >= MIN_LOCALIZED_DESC_CHARS) {
+    return { text: localized.trim(), isLocalized: true };
+  }
+  return { text: String(venue.description ?? ""), isLocalized: false };
 }

@@ -10,6 +10,7 @@ export type VenueRow = {
   address?: string | null;
   price?: string | null;
   description?: string | null;
+  description_i18n?: Record<string, string> | null;
   main_image_url?: string | null;
   logo_url?: string | null;
   images?: string[] | null;
