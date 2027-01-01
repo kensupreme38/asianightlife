@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { NextResponse } from "next/server";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 
@@ -13,7 +14,8 @@ export async function GET() {
       const { data, error } = await supabase
         .from("venues")
         .select("category")
-        .eq("status", "active");
+        .eq("status", "active")
+        .or(EXCLUDE_DUPLICATE_VENUES);
 
       if (!error && data != null) {
         fromDatabase = true;

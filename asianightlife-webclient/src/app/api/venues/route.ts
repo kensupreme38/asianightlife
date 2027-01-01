@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { NextResponse } from "next/server";
 import { matchesCity } from "@/lib/cities";
 import { getVenueSlug } from "@/lib/slug-utils";
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
 
     try {
       const supabase = await createVenuesReader();
-      let query = supabase.from("venues").select("*", { count: "exact" }).eq("status", "active");
+      let query = supabase.from("venues").select("*", { count: "exact" }).eq("status", "active").or(EXCLUDE_DUPLICATE_VENUES);
 
       if (search) {
         query = query.or(`name.ilike.%${search}%,address.ilike.%${search}%,description.ilike.%${search}%`);

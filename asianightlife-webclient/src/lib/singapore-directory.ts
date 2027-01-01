@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 import { getVenueUrl } from "@/lib/venue-url";
 
@@ -134,7 +135,8 @@ export async function fetchSingaporeDirectory(): Promise<DirectoryVenue[]> {
     const { data, error } = await supabase
       .from("venues")
       .select("slug, name, country, address")
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
     if (error || !data) throw new Error(error?.message || "No venue data");
 
     const seen = new Set<string>();

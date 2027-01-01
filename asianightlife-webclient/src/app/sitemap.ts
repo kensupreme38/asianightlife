@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import type { MetadataRoute } from "next";
 import { CITIES } from "@/lib/cities";
 import { COUNTRIES } from "@/lib/countries";
@@ -32,7 +33,8 @@ async function collectVenuePaths(): Promise<SitemapEntryInput[]> {
     const { data: venues } = await supabase
       .from("venues")
       .select("slug, name, country, address, updated_at, created_at")
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     for (const venue of venues ?? []) {
       const path = getVenueUrl({
