@@ -11,7 +11,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
       content: "## Hướng dẫn cho người mới bắt đầu\n\nBạn lần đầu trải nghiệm KTV và các quán bar tại Đông Nam Á? Hướng dẫn này sẽ cung cấp mọi thông tin bạn cần biết.\n\n## Trước khi đi\n\n- **Đặt bàn qua nền tảng uy tín** — Tránh các bất ngờ về giá khi đến trực tiếp\n- **Mang theo giấy tờ tùy thân** — Một số địa điểm yêu cầu xuất trình giấy tờ\n- **Lên ngân sách** — Quyết định hạn mức chi tiêu trước khi đến\n- **Trang phục phù hợp** — Phong cách lịch sự (smart casual) cho hầu hết các địa điểm cao cấp\n\n## Tại địa điểm\n\n1. Đến đúng giờ đã đặt bàn\n2. Xuất trình xác nhận qua WhatsApp cho nhân viên\n3. Chọn gói dịch vụ với nhân viên điều phối (mamasan/host)\n4. Tận hưởng buổi tối — các phòng đều riêng tư và thoải mái\n5. Thanh toán hóa đơn trước khi rời đi\n\n## Mẹo an toàn\n\n- Sử dụng các kênh đặt bàn chính thức (WhatsApp/Telegram của Asia Night Life)\n- Bảo quản tư trang cẩn thận\n- Uống rượu bia có trách nhiệm\n- Sử dụng Grab/taxi để di chuyển sau nửa đêm\n\n## Hỗ trợ\n\nĐội ngũ concierge của chúng tôi luôn sẵn sàng hỗ trợ 24/7:\n- **WhatsApp**: +65 8591 8191\n- **Telegram**: @asianightlifeanl",
     },
     zh: {
-      title: "东南亚夜生活与KTV初次体验指南 | Asia Night Life",
+      title: "东南亚夜生活与KTV初次体验指南",
       description: "第一次体验东南亚夜生活或KTV？本指南涵盖了预订技巧、着装要求、安全须知及礼仪，助您轻松享受新加坡、曼谷等地的精彩夜生活。",
       keywords: ["KTV初体验","东南亚夜生活指南","新加坡KTV攻略","曼谷夜店指南","KTV预订技巧"],
       readTime: "7 分钟",
@@ -83,7 +83,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
       content: "## VIPルーム予約の仕組み\n\nKTVやナイトクラブのVIPルームは、優れたプライバシー、広々とした空間、そして充実したスタッフによる接客サービスを提供します。Asia Night Lifeを通じた予約の流れは以下の通りです。\n\n## 予約のステップ\n\n### 1. 店舗を選ぶ\n都市やカテゴリーで絞り込んだ検証済みリストをご覧ください。各店舗ページには料金、営業時間、写真が掲載されています。\n\n### 2. 日時を選ぶ\n週末（金曜日〜土曜日）の枠は特に早く埋まります。確実にご利用いただくために、少なくとも24時間前のご予約をおすすめします。\n\n### 3. 人数を指定する\nお部屋のサイズは人数によって異なります：\n- **小部屋**: 4〜6名様\n- **中部屋**: 8〜12名様\n- **VIP / 大部屋**: 15名様以上\n\n### 4. WhatsAppで確認する\n予約リクエストを送信すると、コンシェルジュが15〜30分以内に以下を確認してご案内します：\n- お部屋の空き状況\n- パッケージプランと料金\n- 店舗の住所とアクセス方法\n\n### 5. ご来店とご体験\n店舗で確認メッセージをご提示ください。お支払いは通常、セッション終了時に行われます。\n\n## パッケージの種類\n\n- **ハッピーアワー** — 20時までの割引料金\n- **スタンダード** — お部屋 ＋ 基本的なドリンク・フルーツ\n- **プレミアム** — お部屋 ＋ ボトルパッケージ\n- **オールナイト** — 固定料金での長時間利用",
     },
     th: {
-      title: "วิธีจองห้อง VIP คาราโอเกะและผับ | Asia Night Life",
+      title: "วิธีจองห้อง VIP คาราโอเกะและผับ",
       description: "คู่มือขั้นตอนการจองห้อง VIP สำหรับคาราโอเกะและผับทั่วเอเชียตะวันออกเฉียงใต้ ทั้งแพ็กเกจ เงินมัดจำ และกระบวนการยืนยันผ่าน WhatsApp",
       keywords: ["จองห้องวีไอพี","คาราโอเกะห้องวีไอพี","วิธีจองห้องวีไอพี ktv","จองห้อง ktv สิงคโปร์ กรุงเทพ","asia night life"],
       readTime: "6 นาที",
@@ -113,7 +113,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
       content: "## Thuật ngữ & Từ viết tắt\n\n| Thuật ngữ | Ý nghĩa |\n|------|---------|\n| **KTV** | Karaoke Television — quán karaoke phòng riêng |\n| **VIP Room** | Phòng riêng cao cấp với tiện ích tốt hơn |\n| **Hostess** | Nhân viên phục vụ đồng hành cùng khách trong phòng KTV |\n| **Bottle Service** | Dịch vụ gọi nguyên chai phục vụ tại bàn hoặc phòng |\n| **Happy Hour** | Khung giờ ưu đãi giá (thường trước 8 giờ tối) |\n| **Minimum Spend** | Mức chi tiêu tối thiểu bắt buộc khi đặt bàn hoặc phòng |\n| **RCA** | Royal City Avenue — khu phốCLB nổi tiếng ở Bangkok |\n| **District 1** | Quận 1 — trung tâm giải trí về đêm tại TP.HCM |\n| **Pax** | Số lượng khách trong nhóm của bạn |\n| **Comp** | Complimentary (miễn phí các món đi kèm trong gói) |\n| **NAW** | Nightlife Asia Wiki — nền tảng tham khảo ngành |\n| **ANL** | Asia Night Life — nền tảng đặt chỗ này |",
     },
     zh: {
-      title: "亚洲夜生活与KTV常用术语及缩写指南 - Asia Night Life",
+      title: "亚洲夜生活与KTV常用术语及缩写指南",
       description: "全面解析新加坡、马来西亚、曼谷及越南夜生活、KTV包厢和夜店中常用的专业术语、缩写及行业黑话。",
       keywords: ["亚洲夜生活术语","新加坡KTV缩写","夜店黑话指南","KTV包厢术语"],
       readTime: "4 分钟",
@@ -127,7 +127,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
       content: "## 나이트라이프 용어 및 약어\n\n| 용어 | 의미 |\n|------|---------|\n| **KTV** | 노래방(Karaoke Television) — 프라이빗 룸 형태의 노래방 라운지 |\n| **VIP Room** | 프리미엄 편의시설이 구비된 고급 프라이빗 룸 |\n| **Hostess** | KTV 룸에서 손님을 응대하는 룸 서비스 직원 |\n| **Bottle Service** | 테이블이나 룸으로 사전 주문한 병 음료를 제공하는 서비스 |\n| **Happy Hour** | 이른 시간대(보통 오후 8시 이전) 할인 요금 적용 시간 |\n| **Minimum Spend** | 테이블 또는 룸 예약 시 요구되는 최소 주문 금액 |\n| **RCA** | 로열 시티 애비뉴(Royal City Avenue) — 방콕의 유명한 클럽가 |\n| **District 1** | 호치민시의 중심 나이트라이프 구역 (1군) |\n| **Pax** | 일행의 인원 수 |\n| **Comp** | 무료(패키지에 포함된 무료 품목) |\n| **NAW** | 나이트라이프 아시아 위키(Nightlife Asia Wiki) — 업계 참고 플랫폼 |\n| **ANL** | 에시아 나이트 라이프(Asia Night Life) — 본 예약 플랫폼 |",
     },
     ja: {
-      title: "ナイトライフ用語・略語集 | Asia Night Life",
+      title: "ナイトライフ用語・略語集",
       description: "シンガポール、ベトナム、タイ、マレーシアのKTV、ナイトクラブ、夜遊びで使われる用語や略語の分かりやすい解説。予約時や現地で役立つ用語集。",
       keywords: ["ナイトライフ用語","KTV 略語","シンガポール 夜遊び 用語","バンコク ナイトクラブ 用語","アジア 夜遊び グロッサリー"],
       readTime: "4分",
@@ -157,7 +157,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
   },
   "thailand-nightlife-guide": {
     vi: {
-      title: "Cẩm nang cuộc sống về đêm Thái Lan | Asia Night Life",
+      title: "Cẩm nang cuộc sống về đêm Thái Lan",
       description: "Khám phá cuộc sống về đêm Bangkok: quán bar Sukhumvit, RCA, giá cả KTV, quy định trang phục và mẹo đặt bàn nhanh chóng.",
       keywords: ["thailand nightlife","bangkok nightlife guide","sukhumvit clubs","karaoke","quán bar"],
       readTime: "9 phút",
@@ -208,7 +208,7 @@ export const GUIDE_TRANSLATIONS_PHASE2: Record<string, Partial<Record<string, Lo
   },
   "vietnam-nightlife-guide": {
     vi: {
-      title: "Hướng dẫn khám phá nightlife Việt Nam | Asia Night Life",
+      title: "Hướng dẫn khám phá nightlife Việt Nam",
       description: "Hướng dẫn chi tiết về nightlife tại Việt Nam, bao gồm TP.HCM, Hà Nội, giá cả, các khu vực giải trí và mẹo đặt bàn cho du khách quốc tế.",
       keywords: ["hướng dẫn nightlife việt nam","karaoke việt nam","nightlife sài gòn","quán bar hà nội","ktv việt nam"],
       readTime: "10 phút",

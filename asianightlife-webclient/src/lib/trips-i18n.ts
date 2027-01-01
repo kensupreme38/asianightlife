@@ -19,7 +19,7 @@ export const TRIP_TRANSLATIONS: Record<string, Partial<Record<string, LocalizedT
       content: "## Cẩm Nang Đêm Bangkok Cho Khách Singapore\n\nBangkok là thủ đô giải trí về đêm của châu Á — và chỉ cách Singapore 2,5 giờ bay.\n\n## Tại Sao Nên Chọn Bangkok?\n\n- Các siêu câu lạc bộ đẳng cấp thế giới (Onyx, Insanity, Route 66)\n- Các quán bar sân thượng huyền thoại\n- Dịch vụ gọi rượu giá trị cao\n- Ngành karaoke và giải trí đang phát triển mạnh tại Sukhumvit\n\n## Các Khu Vực Hàng Đầu Cho Khách Singapore\n\n1. **Sukhumvit Soi 11** — Khách quốc tế, các câu lạc bộ hàng đầu\n2. **Thonglor/Ekkamai** — Cao cấp, ít khách du lịch đại trà\n3. **RCA** — Khu vực nhạc EDM sôi động\n\n## Mẹo Đặt Chỗ\n\n- Đặt bàn VIP trước các chuyến bay ngày Thứ Sáu/Thứ Bảy\n- Sử dụng dịch vụ concierge của Asia Night Life để được hỗ trợ bằng tiếng Anh\n- Ứng dụng Grab hoạt động rất tốt cho việc di chuyển đêm khuya\n\n[Khám phá các địa điểm Bangkok →](/vi/bangkok-nightlife)",
     },
     zh: {
-      title: "新加坡到曼谷夜生活指南 | Asia Night Life",
+      title: "新加坡到曼谷夜生活指南",
       description: "新加坡旅客曼谷夜生活完全指南：涵盖素坤逸夜店、RCA派对区及VIP预订服务。",
       keywords: ["新加坡到曼谷夜生活","曼谷夜店攻略","素坤逸酒吧","曼谷KTV","曼谷夜生活预订"],
       duration: "3–4天",
