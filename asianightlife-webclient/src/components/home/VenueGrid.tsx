@@ -255,7 +255,22 @@ export const VenueGrid = ({
       }
     }
 
-    return pages;
+    // Remove duplicate pages and redundant ellipses at either end.
+    const numbers = Array.from(
+      new Set(pages.filter((page): page is number => typeof page === "number"))
+    )
+      .filter((page) => page >= 1 && page <= totalPages)
+      .sort((a, b) => a - b);
+    const result: (number | string)[] = [];
+    numbers.forEach((page, index) => {
+      if (index > 0) {
+        const previous = numbers[index - 1];
+        if (page - previous === 2) result.push(previous + 1);
+        else if (page - previous > 2) result.push("ellipsis");
+      }
+      result.push(page);
+    });
+    return result;
   };
 
   return (

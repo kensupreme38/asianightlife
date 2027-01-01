@@ -88,7 +88,7 @@ export const RelatedVenues = ({
 
   return (
     <section className="border-t border-border/40 py-8" aria-labelledby="related-venues-heading">
-      <div className="container">
+      <div className="container px-0 md:px-8">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 id="related-venues-heading" className="text-2xl md:text-3xl font-bold mb-2 font-headline">
@@ -116,9 +116,9 @@ export const RelatedVenues = ({
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 items-stretch">
           {displayedVenues.map((venue) => (
-            <VenueCard key={venue.id} venue={venue} />
+            <div key={venue.id} className="h-full min-w-0"><VenueCard venue={venue} /></div>
           ))}
         </div>
 

@@ -32,6 +32,8 @@ export const SimpleImage = ({
 }: SimpleImageProps) => {
   const [imgSrc, setImgSrc] = useState(src || fallback || DEFAULT_PLACEHOLDER);
   const [hasError, setHasError] = useState(false);
+  const [useDirect, setUseDirect] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [shouldLoad, setShouldLoad] = useState(priority || loading === "eager");
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -71,6 +73,24 @@ export const SimpleImage = ({
     };
   }, [shouldLoad, priority, loading]);
 
+  // Reset error state when this component is reused for another image.
+  const [previousSrc, setPreviousSrc] = useState(src);
+  if (previousSrc !== src) {
+    setPreviousSrc(src);
+    setImgSrc(src || fallback || DEFAULT_PLACEHOLDER);
+    setHasError(false);
+    setUseDirect(false);
+    setFailed(false);
+  }
+
+  const errorHandlerRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    const img = containerRef.current?.querySelector("img");
+    if (img && img.complete && img.getAttribute("src") && img.naturalWidth === 0) {
+      errorHandlerRef.current();
+    }
+  }, [imgSrc, useDirect, shouldLoad]);
+
   // Fallback for invalid src
   if (!src || src.trim() === "" || src === "/placeholder-dj.jpg") {
     return (
@@ -99,18 +119,28 @@ export const SimpleImage = ({
   }
 
   const handleError = () => {
-    if (!hasError) {
-      setHasError(true);
-      // Try fallback, otherwise use default placeholder
-      if (fallback && imgSrc !== fallback) {
-        setImgSrc(fallback);
-      } else if (imgSrc !== DEFAULT_PLACEHOLDER) {
-        setImgSrc(DEFAULT_PLACEHOLDER);
-      }
+    const optimized = !imgSrc.startsWith("http") || imgSrc.includes("supabase.co");
+    // If the image optimizer fails, try the original file directly.
+    if (optimized && !useDirect && !hasError) {
+      setUseDirect(true);
+      return;
+    }
+    if (hasError) {
+      setFailed(true);
+      return;
+    }
+    setHasError(true);
+    setUseDirect(true);
+    if (fallback && imgSrc !== fallback) {
+      setImgSrc(fallback);
+    } else {
+      setFailed(true);
     }
   };
 
-  if (hasError && imgSrc === DEFAULT_PLACEHOLDER) {
+  errorHandlerRef.current = handleError;
+
+  if (failed || (hasError && imgSrc === DEFAULT_PLACEHOLDER)) {
     return (
       <div
         className={`bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center ${className}`}
@@ -158,6 +188,7 @@ export const SimpleImage = ({
   return (
     <div ref={containerRef} className={fill ? "relative w-full h-full" : ""}>
       <Image
+        key={JSON.stringify([imgSrc, useDirect])}
         src={imgSrc}
         alt={alt}
         fill={fill}
@@ -169,7 +200,7 @@ export const SimpleImage = ({
         loading={priority ? undefined : loading}
         priority={priority}
         onError={handleError}
-        unoptimized={isExternal && !isSupabase}
+        unoptimized={useDirect || (isExternal && !isSupabase)}
       />
     </div>
   );

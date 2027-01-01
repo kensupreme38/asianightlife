@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -11,6 +11,32 @@ interface VenueGalleryProps {
 export const VenueGallery = ({ images, venueName }: VenueGalleryProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
+  const [useDirect, setUseDirect] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const currentSrc = images?.[0];
+
+  const [previousSrc, setPreviousSrc] = useState(currentSrc);
+  if (previousSrc !== currentSrc) {
+    setPreviousSrc(currentSrc);
+    setIsLoading(true);
+    setHasError(false);
+    setUseDirect(false);
+  }
+
+  // The server-rendered image may finish loading or fail before hydration.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || !img.complete || !img.getAttribute("src")) return;
+    if (img.naturalWidth > 0) {
+      setIsLoading(false);
+    } else if (!useDirect) {
+      setUseDirect(true);
+      setIsLoading(true);
+    } else {
+      setIsLoading(false);
+      setHasError(true);
+    }
+  }, [currentSrc, useDirect]);
 
   if (!images || images.length === 0) {
     return (
@@ -23,6 +49,11 @@ export const VenueGallery = ({ images, venueName }: VenueGalleryProps) => {
   };
 
   const handleError = (e: any) => {
+    if (!useDirect) {
+      setUseDirect(true);
+      setIsLoading(true);
+      return;
+    }
     setIsLoading(false);
     setHasError(true);
   };
@@ -42,6 +73,9 @@ export const VenueGallery = ({ images, venueName }: VenueGalleryProps) => {
         </div>
       ) : (
         <Image
+          key={useDirect ? "direct" : "optimized"}
+          ref={imgRef}
+          unoptimized={useDirect}
           src={images[0]}
           alt={`${venueName} - Main venue image showing interior and atmosphere`}
           fill
