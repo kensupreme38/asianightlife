@@ -9,6 +9,7 @@ import { fetchPublishedBlogPosts } from "@/lib/blog-db";
 import { BLOG_POSTS } from "@/lib/blog";
 import { getBlogAvailableLocales } from "@/lib/blog-i18n";
 import { TRAVEL_SLUGS } from "@/lib/travel-packages";
+import { getTripAvailableLocales } from "@/lib/trips-i18n";
 import { getVenueUrl } from "@/lib/venue-url";
 import { getAvailableVenueLocales, parseDescriptionI18n } from "@/lib/venue-server";
 import { routing } from "@/i18n/routing";
@@ -147,14 +148,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  // Trips: EN-only until localized
+  // Trips: emit localized URLs only for locales with real translations
   for (const slug of TRAVEL_SLUGS) {
-    entries.push({
-      url: localeUrl(defaultLocale, `/trips/${slug}`),
-      lastModified: new Date("2026-12-31"),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    });
+    for (const loc of getTripAvailableLocales(slug)) {
+      entries.push({
+        url: localeUrl(loc, `/trips/${slug}`),
+        lastModified: new Date("2026-12-31"),
+        changeFrequency: "monthly",
+        priority: 0.7,
+      });
+    }
   }
 
   // Venues: emit localized URLs only for locales where description_i18n has real content
