@@ -5,6 +5,13 @@ import { GUIDE_SLUGS, getGuideBySlug } from "@/lib/guides";
 import { staticParamsForSlugs } from "@/lib/i18n-static-params";
 import { generatePageMetadata, SITE_URL } from "@/lib/seo";
 import type { Metadata } from "next";
+import {
+  buildSingaporeDirectory,
+  fetchSingaporeDirectory,
+  SINGAPORE_DIRECTORY_MARKER,
+} from "@/lib/singapore-directory";
+
+export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string; locale: string }> };
 
@@ -34,6 +41,12 @@ export default async function GuidePage({ params }: Props) {
   const guide = getGuideBySlug(slug);
   if (!guide) notFound();
 
+  const renderedGuide = { ...guide };
+  if (slug === "singapore-ktv-guide") {
+    const directory = buildSingaporeDirectory(await fetchSingaporeDirectory());
+    renderedGuide.content = guide.content.replace(SINGAPORE_DIRECTORY_MARKER, () => directory);
+  }
+
   const canonicalUrl = `${SITE_URL}/guides/${slug}`;
 
   const articleLd = {
@@ -49,7 +62,7 @@ export default async function GuidePage({ params }: Props) {
       "https://images.unsplash.com/photo-1738156793840-e7ad46384761?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200",
     ],
     datePublished: "2026-01-01",
-    dateModified: "2026-06-19",
+    dateModified: slug === "singapore-ktv-guide" ? "2027-01-01" : "2026-06-19",
     author: {
       "@type": "Organization",
       name: "Asia Night Life Team",
@@ -67,7 +80,7 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <>
-      <GuideDetailClient guide={guide} />
+      <GuideDetailClient guide={renderedGuide} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
