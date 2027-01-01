@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES, canonicalVenueSlug, duplicateOriginalSlug } from "@/lib/duplicate-venues";
 import { NextResponse } from "next/server";
 import { getVenueSlug, generateSlug, legacyGenerateSlug } from "@/lib/slug-utils";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
@@ -9,7 +10,8 @@ export async function GET(
   { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
-    const { slug } = await params;
+    const { slug: requestedSlug } = await params;
+    const slug = canonicalVenueSlug(requestedSlug);
 
     let venueWithSlug: any = null;
     let dbError: unknown = null;
@@ -29,6 +31,14 @@ export async function GET(
       }
 
       if (!dbError && dbResult.data) {
+        const original = duplicateOriginalSlug(dbResult.data.slug);
+        if (original) {
+          dbResult = await supabase.from("venues").select("*").eq("status", "active").eq("slug", original).maybeSingle();
+          if (dbResult.error) dbError = dbResult.error;
+        }
+      }
+
+      if (!dbError && dbResult.data) {
         venueWithSlug = {
           ...dbResult.data,
           id: String(dbResult.data.id),
@@ -39,7 +49,8 @@ export async function GET(
         const { data: activeVenues } = await supabase
           .from("venues")
           .select("*")
-          .eq("status", "active");
+          .eq("status", "active")
+          .or(EXCLUDE_DUPLICATE_VENUES);
 
         const matched = activeVenues?.find(
           (row) =>

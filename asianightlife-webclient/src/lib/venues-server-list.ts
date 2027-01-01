@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { CITIES, matchesCity } from "@/lib/cities";
 import { getVenueSlug } from "@/lib/slug-utils";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
@@ -54,7 +55,8 @@ export async function fetchVenuesPage({
     let query = supabase
       .from("venues")
       .select("*", { count: "exact" })
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     if (search) {
       query = query.or(
@@ -118,7 +120,8 @@ export async function fetchVenueCountsSummary(): Promise<VenueCountsSummary> {
     const { data, error } = await supabase
       .from("venues")
       .select("country, address")
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
     if (error || !data) return { total: 0, byCountry, byCitySlug };
 
     total = data.length;
@@ -177,6 +180,7 @@ export async function fetchRelatedVenuesServer({
       .from("venues")
       .select("*")
       .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES)
       .neq("id", currentVenueId);
 
     if (country && country !== "Unknown") {

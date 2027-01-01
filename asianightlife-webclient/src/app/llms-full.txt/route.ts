@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { NextResponse } from "next/server";
 import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
@@ -23,6 +24,7 @@ export async function GET() {
       .from("venues")
       .select("name, slug, category, country, address, price, hours, updated_at")
       .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES)
       .order("country", { ascending: true })
       .order("name", { ascending: true });
 

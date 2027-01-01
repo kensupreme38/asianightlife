@@ -105,6 +105,67 @@ const nextConfig: NextConfig = {
         destination: "https://asianightlife.sg/:path*",
         permanent: true,
       },
+      // Duplicate venue pages redirect to the retained original venue.
+      {
+        source: "/hanoi/m-village-hotel-kim-ma-2",
+        destination: "/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/hanoi/m-village-hotel-kim-ma-2",
+        destination: "/:locale/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/en/hanoi/m-village-hotel-kim-ma-2",
+        destination: "/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/venue/m-village-hotel-kim-ma-2",
+        destination: "/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/venue/m-village-hotel-kim-ma-2",
+        destination: "/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/en/venue/m-village-hotel-kim-ma-2",
+        destination: "/hanoi/m-village-hotel-kim-ma",
+        permanent: true,
+      },
+      {
+        source: "/ho-chi-minh-city/1127-ktv-2",
+        destination: "/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/ho-chi-minh-city/1127-ktv-2",
+        destination: "/:locale/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
+      {
+        source: "/en/ho-chi-minh-city/1127-ktv-2",
+        destination: "/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
+      {
+        source: "/venue/1127-ktv-2",
+        destination: "/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
+      {
+        source: "/:locale(vi|zh|id|ja|ko|ru|th)/venue/1127-ktv-2",
+        destination: "/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
+      {
+        source: "/en/venue/1127-ktv-2",
+        destination: "/ho-chi-minh-city/1127-ktv",
+        permanent: true,
+      },
       {
         source: "/en",
         destination: "/",

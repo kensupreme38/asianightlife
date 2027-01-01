@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES } from "@/lib/duplicate-venues";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 
 export type VenueRow = {
@@ -26,7 +27,8 @@ export async function fetchActiveVenues(
     const { data, error } = await supabase
       .from("venues")
       .select(columns)
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     if (error || data == null) {
       return { venues: [], fromDatabase: false };

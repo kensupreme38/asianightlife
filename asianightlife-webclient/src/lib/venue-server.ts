@@ -1,3 +1,4 @@
+import { EXCLUDE_DUPLICATE_VENUES, canonicalVenueSlug, duplicateOriginalSlug } from "@/lib/duplicate-venues";
 import { generateSlug, getVenueSlug, legacyGenerateSlug } from "@/lib/slug-utils";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 
@@ -91,7 +92,8 @@ function isNumericId(slug: string): boolean {
 /**
  * Resolve venue for server components from Supabase.
  */
-export async function resolveVenueBySlug(slug: string): Promise<VenueMeta | null> {
+export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMeta | null> {
+  const slug = canonicalVenueSlug(requestedSlug);
   try {
     const supabase = await createVenuesReader();
     const bySlug = await supabase
@@ -108,7 +110,8 @@ export async function resolveVenueBySlug(slug: string): Promise<VenueMeta | null
     const { data: activeVenues, error: listError } = await supabase
       .from("venues")
       .select("*")
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     if (!listError && activeVenues?.length) {
       const matched = activeVenues.find(
@@ -129,6 +132,8 @@ export async function resolveVenueBySlug(slug: string): Promise<VenueMeta | null
         .eq("id", slug)
         .maybeSingle();
       if (!byId.error && byId.data) {
+        const original = duplicateOriginalSlug(byId.data.slug);
+        if (original) return resolveVenueBySlug(original);
         return rowToMeta(byId.data as Record<string, unknown>);
       }
     }
@@ -167,7 +172,8 @@ export async function resolveVenueRecordBySlug(slug: string): Promise<VenueRecor
     const { data: activeVenues } = await supabase
       .from("venues")
       .select("*")
-      .eq("status", "active");
+      .eq("status", "active")
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     const matched = activeVenues?.find(
       (row) =>
