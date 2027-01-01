@@ -8,6 +8,7 @@ interface LazyVenueCardProps {
     slug: string;
     name: string;
     main_image_url: string;
+    logo_url?: string | null;
     imageHint?: string;
     category: string;
     address: string;

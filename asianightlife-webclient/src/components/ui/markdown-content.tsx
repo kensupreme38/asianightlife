@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 
 const markdownComponents: Components = {
   a: ({ href, children }) => {
@@ -25,6 +26,21 @@ const markdownComponents: Components = {
         {children}
       </a>
     );
+  },
+  img: ({ src, alt, title }) => {
+    if (title === "venue-logo" && typeof src === "string") {
+      return (
+        <VenueLogo
+          src={src}
+          venueName={(alt || "").replace(/ logo$/, "")}
+          size={32}
+          round
+          className="my-0 mr-1 align-middle"
+        />
+      );
+    }
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={typeof src === "string" ? src : undefined} alt={alt || ""} title={title} />;
   },
   table: ({ children }) => (
     <div className="not-prose my-8 overflow-x-auto rounded-xl border border-border/60 shadow-sm">

@@ -14,6 +14,7 @@ export interface BrowseVenueHighlight {
   cityName: string;
   href: string;
   rating: number;
+  logo_url?: string | null;
 }
 
 interface UseBrowseHighlightsOptions {
@@ -54,6 +55,7 @@ async function fetchHighlights(
         address,
       }),
       rating: Number(venue.rating || 0),
+      logo_url: typeof venue.logo_url === "string" ? venue.logo_url : null,
     };
     return highlight;
   });

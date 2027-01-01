@@ -7,6 +7,7 @@ export interface Venue {
   slug: string;
   name: string;
   main_image_url: string;
+  logo_url?: string | null;
   imageHint?: string;
   category: string;
   address: string;
@@ -111,6 +112,7 @@ export const useVenues = ({
           slug: venue.slug,
           name: venue.name,
           main_image_url: venue.main_image_url,
+          logo_url: venue.logo_url || null,
           imageHint: "ktv lounge",
           category: venue.category,
           address: venue.address || "",

@@ -4,6 +4,7 @@ import { Star, Clock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 import type { BrowseVenueHighlight } from "@/hooks/use-browse-highlights";
 
 interface BrowseWidgetsProps {
@@ -79,7 +80,10 @@ export function BrowseWidgets({
                   href={venue.href}
                   className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-secondary/40 transition-colors"
                 >
-                  <span className="text-sm font-medium truncate">{venue.name}</span>
+                  <span className="flex items-center gap-2 min-w-0">
+                    <VenueLogo src={venue.logo_url} venueName={venue.name} size={32} round />
+                    <span className="text-sm font-medium truncate">{venue.name}</span>
+                  </span>
                   <span className="text-xs text-muted-foreground shrink-0">{venue.cityName}</span>
                 </Link>
               </li>
@@ -101,7 +105,10 @@ export function BrowseWidgets({
                   href={venue.href}
                   className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-secondary/40 transition-colors"
                 >
-                  <span className="text-sm font-medium truncate">{venue.name}</span>
+                  <span className="flex items-center gap-2 min-w-0">
+                    <VenueLogo src={venue.logo_url} venueName={venue.name} size={32} round />
+                    <span className="text-sm font-medium truncate">{venue.name}</span>
+                  </span>
                   <span className="text-xs text-muted-foreground shrink-0 capitalize">
                     {shortenCategory(venue.category)}
                   </span>

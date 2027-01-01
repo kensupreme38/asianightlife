@@ -21,6 +21,7 @@ function mapApiVenueToVenue(venue: any): Venue {
     slug: venue.slug,
     name: venue.name,
     main_image_url: venue.main_image_url || "",
+    logo_url: venue.logo_url || null,
     imageHint: "ktv lounge",
     category: venue.category,
     address: venue.address || "",

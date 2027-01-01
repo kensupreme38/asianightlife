@@ -6,6 +6,7 @@ export interface DirectoryVenue {
   name: string;
   address: string;
   path: string;
+  logo_url?: string | null;
 }
 
 // Snapshot used only if the venue database cannot be read.
@@ -134,7 +135,7 @@ export async function fetchSingaporeDirectory(): Promise<DirectoryVenue[]> {
     const supabase = await createVenuesReader();
     const { data, error } = await supabase
       .from("venues")
-      .select("slug, name, country, address")
+      .select("slug, name, country, address, logo_url")
       .eq("status", "active")
       .or(EXCLUDE_DUPLICATE_VENUES);
     if (error || !data) throw new Error(error?.message || "No venue data");
@@ -152,7 +153,7 @@ export async function fetchSingaporeDirectory(): Promise<DirectoryVenue[]> {
       });
       if (!path.startsWith("/singapore/") || seen.has(path)) continue;
       seen.add(path);
-      venues.push({ name, address, path });
+      venues.push({ name, address, path, logo_url: typeof row.logo_url === "string" && row.logo_url.trim() ? row.logo_url.trim() : null });
     }
     return venues.sort((a, b) => a.name.localeCompare(b.name, "en"));
   } catch (error) {
@@ -191,7 +192,12 @@ export function buildSingaporeDirectory(venues: DirectoryVenue[]): string {
   for (const [title, items] of groups) {
     if (!items.length) continue;
     const rows = items.map(
-      (v) => "| [" + displayVenueName(v.name) + "](" + v.path + ") | " + clean(v.address) + " |"
+      (v) => {
+        const logo = v.logo_url
+          ? "![" + displayVenueName(v.name) + ' logo](' + v.logo_url + ' "venue-logo") '
+          : "";
+        return "| " + logo + "[" + displayVenueName(v.name) + "](" + v.path + ") | " + clean(v.address) + " |";
+      }
     );
     parts.push(
       "### " + title + "\n\n| Venue | Address |\n|-------|---------|\n" + rows.join("\n")

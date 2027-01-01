@@ -9,6 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { VenueGallery } from "@/components/venue/VenueGallery";
 import { VenueInfo } from "@/components/venue/VenueInfo";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 import { RelatedVenues } from "@/components/venue/RelatedVenues";
 import { PageBreadcrumbBar } from "@/components/layout/Breadcrumbs";
 import { venueBreadcrumbs } from "@/lib/breadcrumbs";
@@ -272,6 +273,15 @@ const VenueDetailClient = ({
 
         {/* Main Content */}
         <article id="venue-content" itemScope itemType="https://schema.org/LocalBusiness">
+          {typeof venue.logo_url === "string" && venue.logo_url.trim() && (
+            <div className="flex items-center gap-3 md:gap-4 mb-5">
+              <VenueLogo src={venue.logo_url} venueName={venue.name} size={72} round eager />
+              <p className="min-w-0 text-xl md:text-2xl font-bold font-headline leading-tight break-words">
+                {venue.name}
+              </p>
+            </div>
+          )}
+
           {/* Gallery Section */}
           <section className="mb-8" aria-label="Venue gallery">
             <VenueGallery images={galleryImages} venueName={venue.name} />

@@ -12,6 +12,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { useDebounce } from "@/hooks/use-debounce";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 import { useVenueStats } from "@/hooks/use-venue-stats";
 
 interface SearchSectionProps {
@@ -23,6 +24,7 @@ interface Suggestion {
   type: 'venue' | 'category' | 'city' | 'country';
   text: string;
   count?: number;
+  logo_url?: string | null;
 }
 
 export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProps) => {
@@ -30,7 +32,7 @@ export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProp
   const [inputValue, setInputValue] = useState(searchQuery);
   const [isOpen, setIsOpen] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
-  const [venueHits, setVenueHits] = useState<Array<{ name: string; address?: string }>>([]);
+  const [venueHits, setVenueHits] = useState<Array<{ name: string; address?: string; logo_url?: string | null }>>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const debouncedInput = useDebounce(inputValue, 200);
   const stats = useVenueStats();
@@ -53,9 +55,10 @@ export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProp
       .then((data) => {
         if (!cancelled) {
           setVenueHits(
-            (data.venues || []).map((venue: { name: string; address?: string }) => ({
+            (data.venues || []).map((venue: { name: string; address?: string; logo_url?: string | null }) => ({
               name: venue.name,
               address: venue.address,
+              logo_url: venue.logo_url || null,
             }))
           );
         }
@@ -91,7 +94,7 @@ export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProp
 
     venueHits.forEach((venue) => {
       if (venue.name && venue.name.toLowerCase().includes(query) && !seen.has(venue.name)) {
-        suggestions.push({ type: 'venue', text: venue.name });
+        suggestions.push({ type: 'venue', text: venue.name, logo_url: venue.logo_url || null });
         seen.add(venue.name);
       }
     });
@@ -290,9 +293,13 @@ export const SearchSection = ({ searchQuery, onSearchChange }: SearchSectionProp
                                 }}
                               >
                                 <div className="flex items-center gap-2 flex-1 min-w-0">
+                                  {"logo_url" in suggestion && suggestion.logo_url?.trim() ? (
+                                    <VenueLogo src={suggestion.logo_url} venueName={suggestion.text} size={28} round />
+                                  ) : (
                                   <span className="text-muted-foreground flex-shrink-0">
                                     {getSuggestionIcon(suggestion.type)}
                                   </span>
+                                  )}
                                   <span className="flex-1 truncate">{suggestion.text}</span>
                                   {suggestion.count !== undefined && (
                                     <span className="text-xs text-muted-foreground flex-shrink-0">

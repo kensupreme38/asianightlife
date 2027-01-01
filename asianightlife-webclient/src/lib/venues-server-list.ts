@@ -22,6 +22,7 @@ function mapRowToVenue(venue: Record<string, unknown>): Venue {
     }),
     name: String(venue.name ?? ""),
     main_image_url: String(venue.main_image_url ?? ""),
+    logo_url: typeof venue.logo_url === "string" && venue.logo_url.trim() ? venue.logo_url.trim() : null,
     imageHint: "ktv lounge",
     category: String(venue.category ?? ""),
     address: String(venue.address ?? ""),

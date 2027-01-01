@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { MapPin, Clock, MessageCircle, DollarSign } from "lucide-react";
 
 import { SimpleImage } from "@/components/ui/simple-image";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 
 import { usePathname } from "@/i18n/routing";
 
@@ -41,6 +42,7 @@ interface VenueCardProps {
     name: string;
 
     main_image_url: string;
+    logo_url?: string | null;
 
     imageHint?: string;
 
@@ -172,7 +174,7 @@ const VenueCardInner = ({ venue, showDistance = false }: VenueCardProps) => {
 
           {showDistance && distanceLabel && (
 
-            <div className="absolute top-3 right-3 hidden md:block">
+            <div className={venue.logo_url?.trim() ? "absolute top-3 right-[76px] hidden md:block" : "absolute top-3 right-3 hidden md:block"}>
 
               <div className="hidden md:flex items-center gap-1.5 text-black font-bold text-xs bg-white px-3 py-1 rounded-xl shadow-sm">
 
@@ -187,6 +189,14 @@ const VenueCardInner = ({ venue, showDistance = false }: VenueCardProps) => {
           )}
 
 
+
+          <VenueLogo
+            src={venue.logo_url}
+            venueName={venue.name}
+            size={52}
+            round
+            className="!absolute top-2 right-2 md:top-3 md:right-3 z-10"
+          />
 
           <div className="absolute bottom-3 left-3 right-3 flex justify-between items-end">
 

@@ -11,6 +11,7 @@ export type VenueRow = {
   price?: string | null;
   description?: string | null;
   main_image_url?: string | null;
+  logo_url?: string | null;
   images?: string[] | null;
   hours?: string | null;
   phone?: string | null;

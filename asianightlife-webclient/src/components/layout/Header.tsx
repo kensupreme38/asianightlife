@@ -1,4 +1,5 @@
 "use client";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 import { Link } from "@/i18n/routing";
 import { Button } from "@/components/ui/button";
 import {
@@ -55,6 +56,7 @@ interface Suggestion {
   type: "venue" | "category" | "city" | "country";
   text: string;
   count?: number;
+  logo_url?: string | null;
 }
 
 const POPULAR_SUGGESTIONS: Suggestion[] = [
@@ -176,9 +178,10 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
       .then((r) => r.json())
       .then((data) => {
         setVenueSearchResults(
-          (data.venues || []).map((venue: { name: string }) => ({
+          (data.venues || []).map((venue: { name: string; logo_url?: string | null }) => ({
             type: "venue" as const,
             text: venue.name,
+            logo_url: venue.logo_url || null,
           }))
         );
       })
@@ -475,9 +478,13 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
                             }}
                           >
                             <div className="flex items-center gap-2 flex-1 min-w-0">
+                              {suggestion.logo_url?.trim() ? (
+                                <VenueLogo src={suggestion.logo_url} venueName={suggestion.text} size={28} round />
+                              ) : (
                               <span className="text-muted-foreground flex-shrink-0">
                                 {getSuggestionIcon(suggestion.type)}
                               </span>
+                              )}
                               <span className="flex-1 truncate">
                                 {suggestion.text}
                               </span>
@@ -834,9 +841,13 @@ export const Header = ({ searchQuery, onSearchChange }: HeaderProps) => {
                           }}
                         >
                           <div className="flex items-center gap-2 flex-1 min-w-0">
+                            {suggestion.logo_url?.trim() ? (
+                              <VenueLogo src={suggestion.logo_url} venueName={suggestion.text} size={28} round />
+                            ) : (
                             <span className="text-muted-foreground flex-shrink-0">
                               {getSuggestionIcon(suggestion.type)}
                             </span>
+                            )}
                             <span className="flex-1 truncate">
                               {suggestion.text}
                             </span>

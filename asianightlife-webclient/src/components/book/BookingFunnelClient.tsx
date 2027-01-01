@@ -1,5 +1,6 @@
 "use client";
 
+import { VenueLogo } from "@/components/venue/VenueLogo";
 import { useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -198,7 +199,7 @@ export function BookingFunnelClient() {
                     <SimpleImage src={v.main_image_url} alt={v.name} fill className="object-cover" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold truncate">{v.name}</p>
+                    <p className="flex items-center gap-2 font-semibold"><VenueLogo src={v.logo_url} venueName={v.name} size={28} round /><span className="truncate">{v.name}</span></p>
                     <p className="text-xs text-muted-foreground">{v.category} • {v.price}</p>
                   </div>
                   <Building2 className="h-4 w-4 ml-auto shrink-0 text-muted-foreground" />
