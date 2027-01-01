@@ -21,7 +21,8 @@ import { getBrowseCitiesForCountry } from "@/lib/browse-cities";
 import { cityFilterIsSupported } from "@/lib/venue-filters";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
 import { useVenueStats } from "@/hooks/use-venue-stats";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizedPlaceName } from "@/lib/seo-i18n";
 import Image from "next/image";
 import { CountryFlag } from "@/components/ui/country-flag";
 import { PageBreadcrumbBar } from "@/components/layout/Breadcrumbs";
@@ -45,6 +46,7 @@ export function CountryLandingClient({
   initialCityCounts,
 }: CountryLandingClientProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const stats = useVenueStats();
   const [selectedCity, setSelectedCity] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -84,8 +86,8 @@ export function CountryLandingClient({
     selectedTypeName != null
       ? `${selectedTypeName} · ${locationName}`
       : selectedCityName != null
-        ? t("city.venuesIn", { city: selectedCityName })
-        : t("browseLanding.venuesIn", { name: country.name });
+        ? t("city.venuesIn", { city: localizedPlaceName(selectedCityName, locale) })
+        : t("browseLanding.venuesIn", { name: localizedPlaceName(country.name, locale) });
 
   const isVenueTypeSelected = (filterCategoryId: string) =>
     selectedCategory === filterCategoryId;
@@ -250,7 +252,7 @@ export function CountryLandingClient({
           <section className="py-16 bg-secondary/20">
             <div className="container max-w-3xl px-4">
               <h2 className="text-2xl md:text-3xl font-bold font-headline mb-8 text-center">
-                {t("browseLanding.faqTitle", { name: country.name })}
+                {t("browseLanding.faqTitle", { name: localizedPlaceName(country.name, locale) })}
               </h2>
               <div className="space-y-6">
                 {country.faqs.map((faq, i) => (

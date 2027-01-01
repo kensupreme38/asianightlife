@@ -11,7 +11,8 @@ import type { CityConfig } from "@/lib/cities";
 import type { Venue } from "@/hooks/use-venues";
 import { GUIDES } from "@/lib/guides";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizedPlaceName } from "@/lib/seo-i18n";
 import Image from "next/image";
 import { CountryFlag } from "@/components/ui/country-flag";
 import { getImage } from "@/lib/placeholder-images";
@@ -27,6 +28,7 @@ interface CityLandingClientProps {
 
 export function CityLandingClient({ city, initialVenues, initialTotal, initialPage = 1 }: CityLandingClientProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const heroImage = getImage("hero-banner");
 
   const relatedGuides = GUIDES.filter(
@@ -104,7 +106,7 @@ export function CityLandingClient({ city, initialVenues, initialTotal, initialPa
         <section className="py-8 sm:py-12" aria-label={`${city.name} venues`}>
           <div className="container px-4 sm:px-6 mb-6 sm:mb-8">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-headline">
-              {t("city.venuesIn", { city: city.name })}
+              {t("city.venuesIn", { city: localizedPlaceName(city.name, locale) })}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground mt-2">
               {t("city.venuesSubtitle")}
@@ -128,7 +130,7 @@ export function CityLandingClient({ city, initialVenues, initialTotal, initialPa
           <section className="py-16 bg-secondary/20">
             <div className="container max-w-3xl">
               <h2 className="text-2xl md:text-3xl font-bold font-headline mb-8 text-center">
-                {t("city.faqTitle", { city: city.name })}
+                {t("city.faqTitle", { city: localizedPlaceName(city.name, locale) })}
               </h2>
               <div className="space-y-6">
                 {city.faqs.map((faq, i) => (

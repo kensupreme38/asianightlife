@@ -11,7 +11,8 @@ import type { CategoryConfig } from "@/lib/categories";
 import type { Venue } from "@/hooks/use-venues";
 import { COUNTRIES, getCountryHref } from "@/lib/countries";
 import { whatsappMessageUrl, TELEGRAM_URL } from "@/lib/constants";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizedCategoryName } from "@/lib/seo-i18n";
 import Image from "next/image";
 import { PageBreadcrumbBar } from "@/components/layout/Breadcrumbs";
 import { categoryBreadcrumbs } from "@/lib/breadcrumbs";
@@ -25,6 +26,7 @@ interface CategoryLandingClientProps {
 
 export function CategoryLandingClient({ category, initialVenues, initialTotal, initialPage = 1 }: CategoryLandingClientProps) {
   const t = useTranslations();
+  const locale = useLocale();
 
   const whatsappMsg = whatsappMessageUrl(
     `Hi, I'd like to book a ${category.name} venue. Can you help?`
@@ -109,7 +111,7 @@ export function CategoryLandingClient({ category, initialVenues, initialTotal, i
         <section className="py-8 sm:py-12" aria-label={`${category.name} venues`}>
           <div className="container px-4 sm:px-6 mb-6 sm:mb-8">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-bold font-headline">
-              {t("browseLanding.categoryVenues", { name: category.name })}
+              {t("browseLanding.categoryVenues", { name: localizedCategoryName(category.slug, category.name, locale) })}
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground mt-2">
               {t("city.venuesSubtitle")}
@@ -132,7 +134,7 @@ export function CategoryLandingClient({ category, initialVenues, initialTotal, i
           <section className="py-16 bg-secondary/20">
             <div className="container max-w-3xl px-4">
               <h2 className="text-2xl md:text-3xl font-bold font-headline mb-8 text-center">
-                {t("browseLanding.categoryFaq", { name: category.name })}
+                {t("browseLanding.categoryFaq", { name: localizedCategoryName(category.slug, category.name, locale) })}
               </h2>
               <div className="space-y-6">
                 {category.faqs.map((faq, i) => (

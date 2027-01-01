@@ -1,7 +1,7 @@
 import type { CityConfig } from "@/lib/cities";
 import type { CountryConfig } from "@/lib/countries";
 import type { CategoryConfig } from "@/lib/categories";
-import type { LocalizedPageSEO } from "./types";
+import type { LocaleSEOMap, LocalizedPageSEO } from "./types";
 import { resolveLocalizedSEO } from "./resolve";
 import { mergeLocaleMaps } from "./merge";
 import { CITY_SEO_TRANSLATIONS } from "./vi-cities";
@@ -11,10 +11,48 @@ import { INTL_COUNTRY_SEO } from "./intl-countries";
 import { CATEGORY_SEO_TRANSLATIONS } from "./vi-categories";
 import { INTL_CATEGORY_SEO } from "./intl-categories";
 import { venueSEOForLocale as buildVenueSEO } from "./venue-locale";
+import { CATEGORY_TEXT_OVERRIDES, PHNOM_PENH_OVERRIDES } from "./listing-overrides";
+import { LISTING_FAQ_OVERRIDES } from "./listing-faq-overrides";
 
-const MERGED_CITY_SEO = mergeLocaleMaps(CITY_SEO_TRANSLATIONS, INTL_CITY_SEO);
+export { localizedPlaceName, localizedCategoryName } from "./listing-overrides";
+
+const MERGED_CITY_SEO = mergeLocaleMaps(CITY_SEO_TRANSLATIONS, INTL_CITY_SEO, {
+  "phnom-penh-nightlife": PHNOM_PENH_OVERRIDES,
+});
 const MERGED_COUNTRY_SEO = mergeLocaleMaps(COUNTRY_SEO_TRANSLATIONS, INTL_COUNTRY_SEO);
+// Template-generated category texts are replaced, but existing localized FAQs are kept.
 const MERGED_CATEGORY_SEO = mergeLocaleMaps(CATEGORY_SEO_TRANSLATIONS, INTL_CATEGORY_SEO);
+for (const [slug, locales] of Object.entries(CATEGORY_TEXT_OVERRIDES)) {
+  MERGED_CATEGORY_SEO[slug] = { ...(MERGED_CATEGORY_SEO[slug] ?? {}) };
+  for (const [loc, seo] of Object.entries(locales)) {
+    const prev = MERGED_CATEGORY_SEO[slug][loc];
+    MERGED_CATEGORY_SEO[slug][loc] = { ...seo!, faqs: prev?.faqs?.length ? prev.faqs : [] };
+  }
+}
+
+
+// Listing FAQs that previously fell back to English. Existing localized FAQs are kept.
+function applyFaqOverrides(
+  target: Record<string, LocaleSEOMap>,
+  overrides: Record<string, Partial<Record<string, { question: string; answer: string }[]>>>,
+  keyFor: (slug: string) => string = (slug) => slug
+) {
+  for (const [slug, locales] of Object.entries(overrides)) {
+    const id = keyFor(slug);
+    const current = target[id];
+    if (!current) continue;
+    for (const [loc, faqs] of Object.entries(locales)) {
+      const prev = current[loc];
+      if (!prev || !faqs?.length || prev.faqs?.length) continue;
+      current[loc] = { ...prev, faqs };
+    }
+  }
+}
+applyFaqOverrides(MERGED_CITY_SEO, LISTING_FAQ_OVERRIDES.city);
+applyFaqOverrides(MERGED_COUNTRY_SEO, LISTING_FAQ_OVERRIDES.country, (slug) =>
+  slug === "south-korea" ? "South Korea" : slug.charAt(0).toUpperCase() + slug.slice(1)
+);
+applyFaqOverrides(MERGED_CATEGORY_SEO, LISTING_FAQ_OVERRIDES.category);
 
 function cityToSEO(city: CityConfig): LocalizedPageSEO {
   return {
