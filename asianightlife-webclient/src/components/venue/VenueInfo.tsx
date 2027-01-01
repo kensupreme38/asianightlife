@@ -9,6 +9,7 @@ import { formatOpeningHoursRows } from "@/lib/opening-hours";
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import { VenueLogo } from "@/components/venue/VenueLogo";
 
 interface VenueInfoProps {
   venue: {
@@ -25,6 +26,7 @@ interface VenueInfoProps {
     amenities: string[];
     country: string;
     updated_at?: string | null;
+    logo_url?: string | null;
   };
 }
 
@@ -64,9 +66,12 @@ export const VenueInfo = ({ venue }: VenueInfoProps) => {
                 {isOpen ? "Open" : "Closed"}
               </Badge>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-2 font-headline" itemProp="name">
-              {venue.name}
-            </h1>
+            <div className="flex flex-wrap items-center gap-3 mb-2">
+              <h1 className="text-3xl md:text-4xl font-bold font-headline" itemProp="name">
+                {venue.name}
+              </h1>
+              <VenueLogo src={venue.logo_url} venueName={venue.name} size={56} />
+            </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-muted-foreground">
               <div className="flex items-center gap-1">
                 <MapPin className="h-4 w-4" />

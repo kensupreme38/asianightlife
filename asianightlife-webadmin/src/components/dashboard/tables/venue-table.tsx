@@ -62,6 +62,7 @@ const venueFormFields: FormFieldConfig<Venue>[] = [
   { name: "address", label: "Address", type: "text", placeholder: "District 1, HCMC" },
   { name: "price", label: "Price", type: "text", placeholder: "800k - 1.2m" },
   { name: "main_image_url", label: "Main Image URL", type: "text", placeholder: "https://..." },
+  { name: "logo_url", label: "Logo (upload or URL, optional)", type: "text", placeholder: "https://..." },
   { name: "images", label: "Images (one URL per line)", type: "text", placeholder: "https://img1.jpg\nhttps://img2.jpg" } as any,
   { name: "map_embed_url", label: "Map Embed URL", type: "text", placeholder: "https://www.google.com/maps/embed?..." } as any,
   { name: "hours", label: "Hours", type: "text", placeholder: "Daily 4PM - 3AM" } as any,
@@ -147,6 +148,7 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
     name: apiData.name,
     slug: apiData.slug ?? "",
     main_image_url: apiData.main_image_url,
+    logo_url: apiData.logo_url ?? "",
     category: apiData.category,
     address: apiData.address,
     price: apiData.price,
@@ -201,6 +203,7 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
       address: "",
       price: "",
       main_image_url: "",
+      logo_url: "",
       images: "",
       map_embed_url: "",
       hours: "",
@@ -456,6 +459,13 @@ export function VenueTable({ initialData, initialTotal }: VenueTableProps) {
                                   onBlur={formField.onBlur}
                                   placeholder={field.placeholder}
                                   rows={5}
+                                />
+                              ) : field.name === "logo_url" ? (
+                                <ImageUrlField
+                                  value={formField.value || ""}
+                                  onChange={formField.onChange}
+                                  folder={venueMediaFolderPath || VENUES_MEDIA_ROOT}
+                                  browseFolder={venueMediaFolderPath || undefined}
                                 />
                               ) : field.name === "images" ? (
                                 <Textarea

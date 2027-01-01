@@ -95,6 +95,7 @@ export function buildVenueJsonLd({
       cleanTruncate(venue.description, 400) ||
       `${venue.name} - ${venue.category} in ${cityName}`,
     image: venue.main_image_url || undefined,
+    logo: venue.logo_url || undefined,
     address: {
       "@type": "PostalAddress",
       streetAddress: venue.address,

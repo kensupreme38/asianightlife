@@ -10,6 +10,8 @@ export type VenueMeta = {
   address?: string | null;
   description?: string | null;
   main_image_url?: string | null;
+  /** Optional venue logo URL */
+  logo_url?: string | null;
   images?: string[] | null;
   hours?: string | null;
   phone?: string | null;
@@ -29,6 +31,8 @@ export type VenueRecord = {
   address: string;
   description: string;
   main_image_url: string;
+  /** Optional venue logo URL (empty when the venue has no logo) */
+  logo_url?: string | null;
   images: string[];
   hours: string;
   phone: string;
@@ -48,6 +52,7 @@ function rowToMeta(row: Record<string, unknown>): VenueMeta {
     address: (row.address as string) ?? null,
     description: (row.description as string) ?? null,
     main_image_url: (row.main_image_url as string) ?? null,
+    logo_url: typeof row.logo_url === "string" && row.logo_url.trim() ? row.logo_url.trim() : null,
     images: Array.isArray(images) ? (images as string[]) : [],
     hours: (row.hours as string) ?? null,
     phone: (row.phone as string) ?? null,
@@ -74,6 +79,7 @@ export function rowToVenueRecord(row: Record<string, unknown>): VenueRecord {
     address: String(row.address ?? ""),
     description: String(row.description ?? ""),
     main_image_url: String(row.main_image_url ?? ""),
+    logo_url: typeof row.logo_url === "string" && row.logo_url.trim() ? row.logo_url.trim() : null,
     images: Array.isArray(images) ? (images as string[]) : [],
     hours: String(row.hours ?? ""),
     phone: String(row.phone ?? ""),
