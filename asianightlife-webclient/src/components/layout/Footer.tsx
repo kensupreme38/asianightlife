@@ -2,13 +2,25 @@
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { useState } from "react";
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { localizedCategoryName } from "@/lib/seo-i18n/listing-overrides";
 import { CITIES } from "@/lib/cities";
 import { CountryFlag } from "@/components/ui/country-flag";
 import { WHATSAPP_URL, TELEGRAM_URL } from "@/lib/constants";
 
+const FOOTER_CATEGORIES = [
+  { slug: "sky-bar", name: "Sky Bar" },
+  { slug: "night-market", name: "Night Market" },
+  { slug: "spa", name: "Spa & Osen" },
+  { slug: "breakfast", name: "Breakfast" },
+  { slug: "supper", name: "Late-Night Supper" },
+  { slug: "hotel", name: "Hotel" },
+  { slug: "restaurants", name: "Restaurants" },
+];
+
 export const Footer = () => {
   const t = useTranslations();
+  const locale = useLocale();
   const [logoError, setLogoError] = useState(false);
 
   const socialLinks: Array<{
@@ -93,6 +105,7 @@ export const Footer = () => {
               <Link href="/blog" className="text-muted-foreground hover:text-primary block">{t('footer.blog')}</Link>
               <Link href="/trips" className="text-muted-foreground hover:text-primary block">{t('footer.tripPackages')}</Link>
               <Link href="/book" className="text-muted-foreground hover:text-primary block">{t('footer.bookNow')}</Link>
+              <Link href="/dj" prefetch={false} className="text-muted-foreground hover:text-primary block">{t('common.djVoting')}</Link>
             </div>
           </div>
 
@@ -208,6 +221,22 @@ export const Footer = () => {
             </p>
           </div>
         </div>
+
+        <nav aria-label={t('breadcrumbs.categories')} className="mt-10 pt-6 border-t border-border/40">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+            {FOOTER_CATEGORIES.map((category) => (
+              <li key={category.slug}>
+                <Link
+                  href={"/categories/" + category.slug}
+                  prefetch={false}
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {localizedCategoryName(category.slug, category.name, locale)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

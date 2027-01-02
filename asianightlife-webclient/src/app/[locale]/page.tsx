@@ -1,7 +1,8 @@
 import HomeClient from "@/components/home/HomeClient";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { generatePageMetadata, SITE_URL } from "@/lib/seo";
+import { buildLocaleUrl, generatePageMetadata, SITE_URL } from "@/lib/seo";
+import { detectCityFromVenue } from "@/lib/cities";
 import { fetchVenuesPage, fetchVenueCountsSummary } from "@/lib/venues-server-list";
 import { schemaTypeForCategory } from "@/lib/venue-schema";
 import { getVenueUrl } from "@/lib/venue-url";
@@ -103,7 +104,7 @@ export default async function Page({
         country: venue.country,
         address: venue.address,
       });
-      const venueUrl = `${SITE_URL}${venuePath}`;
+      const venueUrl = buildLocaleUrl(locale, venuePath);
       return {
         "@type": "ListItem",
         position: index + 1,
@@ -113,11 +114,13 @@ export default async function Page({
           "@type": schemaTypeForCategory(venue.category),
           name: venue.name,
           url: venueUrl,
+          image: venue.main_image_url || undefined,
           ...(venue.address
             ? {
                 address: {
                   "@type": "PostalAddress",
                   streetAddress: venue.address,
+                  addressLocality: detectCityFromVenue(venue.country ?? "", venue.address)?.name,
                   addressCountry: venue.country,
                 },
               }
@@ -140,10 +143,12 @@ export default async function Page({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
-      />
+      {venues.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
+        />
+      )}
     </>
   );
 }

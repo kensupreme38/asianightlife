@@ -70,7 +70,7 @@ export default async function Page({
     "@type": "ItemList",
     name: "Asia Night Life DJ Rankings",
     numberOfItems: djs.length,
-    itemListElement: djs.slice(0, 20).map((dj, idx) => ({
+    itemListElement: djs.map((dj, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       url: buildLocaleUrl(locale, `/dj/${dj.id}`),
@@ -91,10 +91,12 @@ export default async function Page({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
-      />
+      {djs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }}
+        />
+      )}
     </>
   );
 }

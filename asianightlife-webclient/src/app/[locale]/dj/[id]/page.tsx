@@ -83,10 +83,6 @@ export default async function DJDetailPage({ params }: DJDetailPageProps) {
     jobTitle: "DJ",
     ...(dj.country ? { nationality: dj.country } : {}),
     ...(dj.genres.length > 0 ? { knowsAbout: dj.genres } : {}),
-    worksFor: {
-      "@type": "Organization",
-      name: "Asia Night Life",
-    },
   };
 
   const breadcrumbsLd = {

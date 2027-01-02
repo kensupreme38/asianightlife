@@ -2,7 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import HomeClient from "@/components/home/HomeClient";
-import { buildLocalePath, generatePageMetadata, SITE_URL } from "@/lib/seo";
+import { buildLocalePath, buildLocaleUrl, generatePageMetadata } from "@/lib/seo";
 import { fetchVenuesPage, fetchVenueCountsSummary } from "@/lib/venues-server-list";
 import { schemaTypeForCategory } from "@/lib/venue-schema";
 import { getVenueUrl } from "@/lib/venue-url";
@@ -70,7 +70,7 @@ export default async function HomePaginatedPage({ params }: Props) {
         country: venue.country,
         address: venue.address,
       });
-      const venueUrl = `${SITE_URL}${venuePath}`;
+      const venueUrl = buildLocaleUrl(locale, venuePath);
       return {
         "@type": "ListItem",
         position: (page - 1) * 12 + index + 1,

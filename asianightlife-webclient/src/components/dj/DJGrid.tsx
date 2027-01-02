@@ -8,7 +8,8 @@ import { useAuth } from "@/contexts/auth-context";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from "@/i18n/routing";
 
 interface DJGridProps {
   djs: DJ[];
@@ -28,6 +29,17 @@ interface DJGridProps {
   hasActiveFilters?: boolean;
   onClearFilters?: () => void;
 }
+
+const MORE_DJS: Record<string, string> = {
+  en: "More DJ profiles",
+  vi: "Thêm hồ sơ DJ",
+  zh: "更多 DJ 资料",
+  id: "Profil DJ lainnya",
+  ja: "その他のDJプロフィール",
+  ko: "다른 DJ 프로필",
+  ru: "Другие профили DJ",
+  th: "โปรไฟล์ DJ เพิ่มเติม",
+};
 
 const INITIAL_LIMIT = 12;
 const LOAD_MORE_INCREMENT = 12;
@@ -69,6 +81,7 @@ export const DJGrid = ({
   onClearFilters,
 }: DJGridProps) => {
   const t = useTranslations();
+  const locale = useLocale();
   const [displayLimit, setDisplayLimit] = useState(INITIAL_LIMIT);
   const [votedDJs, setVotedDJs] = useState<Set<string>>(new Set());
   const { currentUser: authUser } = useAuth();
@@ -634,6 +647,26 @@ export const DJGrid = ({
                   </Button>
                 </div>
               </MotionScrollReveal>
+            )}
+            {rankedDJs.length > displayLimit && (
+              <nav aria-labelledby="more-dj-profiles" className="mt-8 border-t border-border/40 pt-6">
+                <h2 id="more-dj-profiles" className="text-lg font-semibold mb-4">
+                  {MORE_DJS[locale] || MORE_DJS.en}
+                </h2>
+                <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-3 text-sm">
+                  {rankedDJs.slice(displayLimit).map((dj) => (
+                    <li key={dj.id}>
+                      <Link
+                        href={"/dj/" + dj.id}
+                        prefetch={false}
+                        className="text-foreground underline underline-offset-4 hover:text-primary"
+                      >
+                        {dj.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             )}
           </>
         ) : (
