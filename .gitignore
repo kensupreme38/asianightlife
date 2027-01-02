@@ -54,3 +54,7 @@ firebase-debug.log
 firestore-debug.log
 
 .supabase-new-db-password.txt
+
+# Cloudflare / OpenNext
+.open-next
+.wrangler

@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { routing } from "@/i18n/routing";
 
+export const dynamic = "force-dynamic";
+
 const privateDisallow = [
   "/api/",
   "/auth/",
@@ -27,6 +29,17 @@ const aiAndSearchAgents = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.STAGING_NOINDEX === "true") {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {

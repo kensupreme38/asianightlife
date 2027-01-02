@@ -77,6 +77,9 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(self)",
           },
+          ...(process.env.STAGING_NOINDEX === "true"
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
         ],
       },
       // Cache static assets
@@ -325,6 +328,7 @@ const nextConfig: NextConfig = {
     return config;
   },
   images: {
+    unoptimized: process.env.NEXT_UNOPTIMIZED_IMAGES === "true",
     formats: ["image/webp"],
     remotePatterns: [
       {

@@ -16,6 +16,13 @@ function isProtectedPath(pathname: string): boolean {
   );
 }
 
+function withStagingNoindex(res: NextResponse): NextResponse {
+  if (process.env.STAGING_NOINDEX === "true") {
+    res.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return res;
+}
+
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
@@ -30,7 +37,7 @@ export async function middleware(request: NextRequest) {
     pathname === "/opengraph-image" ||
     pathname === "/twitter-image"
   ) {
-    return NextResponse.next();
+    return withStagingNoindex(NextResponse.next());
   }
 
   // Skip locale prefixing for /auth routes (OAuth callbacks don't need locale)
@@ -62,7 +69,7 @@ export async function middleware(request: NextRequest) {
       targetUrl.searchParams.delete("page");
       targetUrl.pathname =
         pageNum === 1 ? (cleanPath || "/") : `${cleanPath}/page/${pageNum}`;
-      return NextResponse.redirect(targetUrl, 308);
+      return withStagingNoindex(NextResponse.redirect(targetUrl, 308));
     }
   }
 
@@ -71,7 +78,7 @@ export async function middleware(request: NextRequest) {
 
   // If intl middleware returns a redirect (307/308), use it immediately
   if (intlResponse && (intlResponse.status === 307 || intlResponse.status === 308)) {
-    return intlResponse;
+    return withStagingNoindex(intlResponse);
   }
 
   // Only run Supabase session refresh on protected routes or when user has an auth cookie.
@@ -81,7 +88,7 @@ export async function middleware(request: NextRequest) {
     .some((c) => c.name.startsWith("sb-"));
 
   if (!hasSupabaseCookie && !isProtectedPath(pathname)) {
-    return intlResponse ?? NextResponse.next();
+    return withStagingNoindex(intlResponse ?? NextResponse.next());
   }
 
   const supabaseResponse = await updateSession(request);
@@ -93,7 +100,7 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  return supabaseResponse;
+  return withStagingNoindex(supabaseResponse);
 }
 
 export const config = {

@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "asianightlife-staging",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2027-01-02",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "asianightlife-staging"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "2f25695329f24fe8bb9f7b1559a3fb55"
+    }
+  ],
+  "vars": {
+    "STAGING_NOINDEX": "true",
+    "NEXT_UNOPTIMIZED_IMAGES": "true"
+  }
+}
