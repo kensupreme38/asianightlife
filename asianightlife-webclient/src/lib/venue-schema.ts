@@ -1,3 +1,4 @@
+import { toAbsoluteMediaUrl } from "@/lib/media/store";
 import type { VenueMeta } from "./venue-server";
 import { localeToLanguage } from "./seo";
 import { normalizeOpeningHours } from "./opening-hours";
@@ -100,8 +101,8 @@ export function buildVenueJsonLd({
     description:
       cleanTruncate(descriptionOverride ?? venue.description, 400) ||
       `${venue.name} - ${venue.category} in ${cityName}`,
-    image: venue.main_image_url || undefined,
-    logo: venue.logo_url || undefined,
+    image: toAbsoluteMediaUrl(venue.main_image_url),
+    logo: toAbsoluteMediaUrl(venue.logo_url),
     address: {
       "@type": "PostalAddress",
       streetAddress: venue.address,

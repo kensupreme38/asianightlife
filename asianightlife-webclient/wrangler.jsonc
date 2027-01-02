@@ -3,7 +3,10 @@
   "name": "asianightlife-staging",
   "main": ".open-next/worker.js",
   "compatibility_date": "2027-01-02",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
   "workers_dev": true,
   "assets": {
     "directory": ".open-next/assets",
@@ -13,16 +16,33 @@
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "asianightlife-staging"
+    },
+    {
+      "binding": "MEDIA_SERVICE",
+      "service": "anl-media"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "NEXT_INC_CACHE_KV",
       "id": "2f25695329f24fe8bb9f7b1559a3fb55"
+    },
+    {
+      "binding": "ANL_MEDIA_KV",
+      "id": "2d5e88b6668b4cfdb02035fa3de9392a"
     }
   ],
   "vars": {
     "STAGING_NOINDEX": "true",
-    "NEXT_UNOPTIMIZED_IMAGES": "true"
-  }
+    "NEXT_UNOPTIMIZED_IMAGES": "true",
+    "MEDIA_BACKEND": "d1",
+    "REVALIDATE_SECRET": "anl_reval_a292be199c4842209923156bf0213c77"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "anl-db",
+      "database_id": "9fcfa78c-01b1-4704-b116-1b0db2de2cad"
+    }
+  ]
 }

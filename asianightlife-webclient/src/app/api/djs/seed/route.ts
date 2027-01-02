@@ -94,27 +94,8 @@ export async function POST(request: Request) {
 
     // Get service role key from environment (if available)
     // This allows bypassing RLS for seeding
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    
-    let client = supabase;
-    
-    // If service role key is available, use it to bypass RLS
-    if (serviceRoleKey) {
-      const { createClient: createServiceClient } = await import('@supabase/supabase-js');
-      client = createServiceClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        serviceRoleKey,
-        {
-          auth: {
-            autoRefreshToken: false,
-            persistSession: false,
-          },
-        }
-      ) as any;
-    }
+    const client = supabase;
 
-    // Generate a dummy user_id for each DJ (using a consistent UUID pattern)
-    // In production, you should use actual user IDs
     const insertedDJs: any[] = [];
     const errors: Array<{ dj: string; error: string }> = [];
 

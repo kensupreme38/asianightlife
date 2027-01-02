@@ -29,7 +29,6 @@ import {
 import { CalendarIcon, Clock, Users, Gift } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
-import { createClient } from "@/utils/supabase/client";
 import { useTranslations } from 'next-intl';
 
 interface BookingFormProps {
@@ -89,12 +88,10 @@ export const BookingForm = ({
     let employeeInfo = "";
     if (formData.referralCode) {
       try {
-        const supabase = createClient();
-        const { data: employee, error } = await supabase
-          .from("employee_profiles")
-          .select("full_name, phone")
-          .eq("referral_code", formData.referralCode.toUpperCase())
-          .maybeSingle();
+        const refRes = await fetch(`/api/employees/referral/${encodeURIComponent(formData.referralCode.toUpperCase())}`);
+        const refJson = refRes.ok ? await refRes.json() : null;
+        const employee = refJson?.employee || refJson?.data || null;
+        const error = !employee;
 
         if (!error && employee) {
           employeeInfo = `\n${t('bookingForm.referralEmployee')}: ${employee.full_name}`;

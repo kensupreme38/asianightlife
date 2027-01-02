@@ -1,3 +1,4 @@
+import { toAbsoluteMediaUrl } from "@/lib/media/store";
 import HomeClient from "@/components/home/HomeClient";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
@@ -114,7 +115,7 @@ export default async function Page({
           "@type": schemaTypeForCategory(venue.category),
           name: venue.name,
           url: venueUrl,
-          image: venue.main_image_url || undefined,
+          image: toAbsoluteMediaUrl(venue.main_image_url),
           ...(venue.address
             ? {
                 address: {

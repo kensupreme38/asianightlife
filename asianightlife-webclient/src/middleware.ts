@@ -28,6 +28,7 @@ export async function middleware(request: NextRequest) {
 
   // Skip middleware for static metadata / PWA / GEO files
   if (
+    pathname.startsWith("/media/") ||
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt" ||
     pathname === "/sw.js" ||
@@ -105,6 +106,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon\.ico|api|sitemap\.xml|robots\.txt|sw\.js|manifest\.json|llms\.txt|llms-full\.txt|opengraph-image|twitter-image|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|js|json|txt|xml)$).*)",
+    "/((?!_next/static|_next/image|favicon\.ico|api|media/|sitemap\.xml|robots\.txt|sw\.js|manifest\.json|llms\.txt|llms-full\.txt|opengraph-image|twitter-image|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|js|json|txt|xml)$).*)",
   ],
 };

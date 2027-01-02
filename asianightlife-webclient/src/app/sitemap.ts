@@ -17,7 +17,7 @@ import { SITE_URL } from "@/lib/seo";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
 import { fetchVenueCountsSummary } from "@/lib/venues-server-list";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 const locales = routing.locales;
 const defaultLocale = routing.defaultLocale;

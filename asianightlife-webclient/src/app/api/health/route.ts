@@ -25,7 +25,7 @@ export async function GET() {
         {
           ok: false,
           status: "degraded",
-          supabase: "error",
+          database: "d1", d1: "error",
           error: error.message,
           latencyMs: Date.now() - startedAt,
           timestamp: new Date().toISOString(),
@@ -38,7 +38,7 @@ export async function GET() {
       {
         ok: true,
         status: "ok",
-        supabase: "ok",
+        database: "d1", d1: "ok",
         latencyMs: Date.now() - startedAt,
         timestamp: new Date().toISOString(),
       },
@@ -50,7 +50,7 @@ export async function GET() {
       {
         ok: false,
         status: "error",
-        supabase: "unreachable",
+        database: "d1", d1: "unreachable",
         error: message,
         latencyMs: Date.now() - startedAt,
         timestamp: new Date().toISOString(),

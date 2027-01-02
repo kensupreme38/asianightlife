@@ -23,7 +23,7 @@ export async function GET() {
       if (!error && data != null) {
         fromDatabase = true;
         countries = Array.from(
-          new Set(data.map((venue: any) => venue.country).filter(isNonEmptyString))
+          new Set<string>(data.map((venue: any) => venue.country).filter(isNonEmptyString))
         ).sort();
       }
     } catch {

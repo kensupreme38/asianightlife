@@ -19,7 +19,7 @@ export async function GET() {
 
       if (!error && data != null) {
         fromDatabase = true;
-        categories = Array.from(new Set(data.map((venue: any) => venue.category).filter(Boolean))).sort();
+        categories = Array.from(new Set<string>(data.map((venue: any) => venue.category).filter(Boolean))).sort();
       }
     } catch {
       // Fall back to static data

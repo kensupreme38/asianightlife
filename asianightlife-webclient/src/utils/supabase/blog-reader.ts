@@ -1,11 +1,5 @@
-import { createClient } from "@/utils/supabase/server";
-import { createPublicAnonClient, createServiceRoleClient } from "@/utils/supabase/service";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { createD1Client, type D1Client } from "@/lib/d1/client";
 
-export async function createBlogReader(): Promise<SupabaseClient> {
-  return (
-    createServiceRoleClient() ??
-    createPublicAnonClient() ??
-    (await createClient())
-  );
+export async function createBlogReader(): Promise<D1Client> {
+  return createD1Client();
 }

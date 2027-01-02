@@ -8,7 +8,7 @@ import {
   ReactNode,
 } from "react";
 import { createClient } from "@/utils/supabase/client";
-import type { User } from "@supabase/supabase-js";
+type User = { id: string; email?: string; user_metadata?: Record<string, any> };
 
 const supabase = createClient();
 
