@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { EXCLUDE_DUPLICATE_VENUES, canonicalVenueSlug, duplicateOriginalSlug } from "@/lib/duplicate-venues";
 import { generateSlug, getVenueSlug, legacyGenerateSlug } from "@/lib/slug-utils";
 import { createVenuesReader } from "@/utils/supabase/venues-reader";
@@ -100,9 +101,10 @@ function isNumericId(slug: string): boolean {
 }
 
 /**
- * Resolve venue for server components from Supabase.
+ * Fetch the active venue row once per request. Metadata, the page and the
+ * client hydration record all use the same lookup result.
  */
-export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMeta | null> {
+const fetchVenueRow = cache(async (requestedSlug: string): Promise<Record<string, unknown> | null> => {
   const slug = canonicalVenueSlug(requestedSlug);
   try {
     const supabase = await createVenuesReader();
@@ -114,12 +116,12 @@ export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMe
       .maybeSingle();
 
     if (!bySlug.error && bySlug.data) {
-      return rowToMeta(bySlug.data as Record<string, unknown>);
+      return bySlug.data as Record<string, unknown>;
     }
 
     const { data: activeVenues, error: listError } = await supabase
       .from("venues")
-      .select("*")
+      .select("id, slug, name")
       .eq("status", "active")
       .or(EXCLUDE_DUPLICATE_VENUES);
 
@@ -130,7 +132,13 @@ export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMe
           legacyGenerateSlug(String(row.name ?? "")) === slug
       );
       if (matched) {
-        return rowToMeta(matched as Record<string, unknown>);
+        const full = await supabase
+          .from("venues")
+          .select("*")
+          .eq("status", "active")
+          .eq("id", matched.id)
+          .maybeSingle();
+        if (!full.error && full.data) return full.data as Record<string, unknown>;
       }
     }
 
@@ -143,8 +151,8 @@ export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMe
         .maybeSingle();
       if (!byId.error && byId.data) {
         const original = duplicateOriginalSlug(byId.data.slug);
-        if (original) return resolveVenueBySlug(original);
-        return rowToMeta(byId.data as Record<string, unknown>);
+        if (original) return fetchVenueRow(original);
+        return byId.data as Record<string, unknown>;
       }
     }
   } catch (e) {
@@ -158,49 +166,18 @@ export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMe
   }
 
   return null;
+});
+
+/** Resolve venue for server components from Supabase. */
+export async function resolveVenueBySlug(requestedSlug: string): Promise<VenueMeta | null> {
+  const row = await fetchVenueRow(requestedSlug);
+  return row ? rowToMeta(row) : null;
 }
 
 /** Full venue row for page hydration (same lookup rules as resolveVenueBySlug). */
 export async function resolveVenueRecordBySlug(slug: string): Promise<VenueRecord | null> {
-  const meta = await resolveVenueBySlug(slug);
-  if (!meta) return null;
-
-  try {
-    const supabase = await createVenuesReader();
-    const pathSlug = meta.pathSlug;
-
-    const bySlug = await supabase
-      .from("venues")
-      .select("*")
-      .eq("status", "active")
-      .eq("slug", pathSlug)
-      .maybeSingle();
-    if (!bySlug.error && bySlug.data) {
-      return rowToVenueRecord(bySlug.data as Record<string, unknown>);
-    }
-
-    const { data: activeVenues } = await supabase
-      .from("venues")
-      .select("*")
-      .eq("status", "active")
-      .or(EXCLUDE_DUPLICATE_VENUES);
-
-    const matched = activeVenues?.find(
-      (row) =>
-        getVenueSlug({ slug: row.slug as string | undefined, name: String(row.name ?? "") }) === pathSlug ||
-        generateSlug(String(row.name ?? "")) === pathSlug ||
-        legacyGenerateSlug(String(row.name ?? "")) === pathSlug
-    );
-    if (matched) {
-      return rowToVenueRecord(matched as Record<string, unknown>);
-    }
-  } catch (e) {
-    if (process.env.NODE_ENV === "development") {
-      console.error("[resolveVenueRecordBySlug]", e);
-    }
-  }
-
-  return null;
+  const row = await fetchVenueRow(slug);
+  return row ? rowToVenueRecord(row) : null;
 }
 
 export type VenueReviewForSchema = {

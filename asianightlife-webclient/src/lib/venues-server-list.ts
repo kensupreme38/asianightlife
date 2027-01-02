@@ -177,12 +177,13 @@ export async function fetchRelatedVenuesServer({
 }): Promise<Venue[]> {
   try {
     const supabase = await createVenuesReader();
+    // Use the same query for every venue in a country so renders share cached data.
+    // Fetch one extra row, then remove the current venue below.
     let query = supabase
       .from("venues")
-      .select("*")
+      .select("id, name, slug, main_image_url, logo_url, category, address, price, rating, status, country, hours")
       .eq("status", "active")
-      .or(EXCLUDE_DUPLICATE_VENUES)
-      .neq("id", currentVenueId);
+      .or(EXCLUDE_DUPLICATE_VENUES);
 
     if (country && country !== "Unknown") {
       query = query.eq("country", country);
@@ -190,11 +191,14 @@ export async function fetchRelatedVenuesServer({
 
     const { data, error } = await query
       .order("created_at", { ascending: false })
-      .limit(80);
+      .limit(81);
 
     if (error || !data?.length) return [];
 
-    const mapped = data.map((row) => mapRowToVenue(row as Record<string, unknown>));
+    const mapped = data
+      .filter((row) => String(row.id) !== currentVenueId)
+      .slice(0, 80)
+      .map((row) => mapRowToVenue(row as Record<string, unknown>));
 
     const scored = mapped.map((v) => {
       let score = 0;
