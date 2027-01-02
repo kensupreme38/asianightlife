@@ -55,7 +55,7 @@ export async function fetchVenuesPage({
     const supabase = await createVenuesReader();
     let query = supabase
       .from("venues")
-      .select("*", { count: "exact" })
+      .select("id, slug, name, main_image_url, logo_url, category, address, price, status, country, phone, hours, images", { count: "exact" })
       .eq("status", "active")
       .or(EXCLUDE_DUPLICATE_VENUES);
 

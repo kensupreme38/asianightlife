@@ -328,7 +328,10 @@ const nextConfig: NextConfig = {
     return config;
   },
   images: {
-    unoptimized: process.env.NEXT_UNOPTIMIZED_IMAGES === "true",
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 828, 1080, 1600],
+    imageSizes: [640],
     formats: ["image/webp"],
     remotePatterns: [
       {

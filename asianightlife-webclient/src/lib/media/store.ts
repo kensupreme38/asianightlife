@@ -83,9 +83,10 @@ export async function getMediaObject(key: string): Promise<MediaObject | null> {
       };
     }
   } else if (cfEnv.DB) {
+    const origKey = key.replace(/^__w(?:640|1080)\//, "");
     const row = await cfEnv.DB
-      .prepare("SELECT content_type, data FROM media_objects WHERE key = ?")
-      .bind(key)
+      .prepare("SELECT content_type, data FROM media_objects WHERE key = ? OR key = ? LIMIT 1")
+      .bind(key, origKey)
       .first<{ content_type: string; data: number[] | ArrayBuffer | Uint8Array }>();
     if (row && row.data) {
       const bytes = row.data instanceof Uint8Array

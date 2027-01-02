@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "asianightlife-staging",
-  "main": ".open-next/worker.js",
+  "main": "cf-worker.ts",
   "compatibility_date": "2027-01-02",
   "compatibility_flags": [
     "nodejs_compat",
