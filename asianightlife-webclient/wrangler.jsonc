@@ -32,10 +32,16 @@
       "id": "2d5e88b6668b4cfdb02035fa3de9392a"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "ANL_MEDIA_R2",
+      "bucket_name": "anl-media"
+    }
+  ],
   "vars": {
     "STAGING_NOINDEX": "true",
     "NEXT_UNOPTIMIZED_IMAGES": "true",
-    "MEDIA_BACKEND": "d1",
+    "MEDIA_BACKEND": "r2",
     "REVALIDATE_SECRET": "anl_reval_a292be199c4842209923156bf0213c77"
   },
   "d1_databases": [
